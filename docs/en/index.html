@@ -1812,6 +1812,17 @@ function lemByKanji(ON, q, max){
   if (out.some(x => !FUNC.test(x.e[1]))) out = out.filter(x => !FUNC.test(x.e[1]));   // 送り仮名の字に重なった助動詞などは除く
   return out.sort((a, b) => b.c - a.c).slice(0, max);
 }
+/* r（ローマ字，甲乙を畳んだ形）が，見出しの形 f の活用した形か */
+function inflOk(e, f, r){
+  if (!f || f === r) return false;
+  if (/adjective/.test(e[1])) return r.startsWith(f) && ADJ_END.test(r.slice(f.length));
+  if (!/verb|auxiliary|extension/.test(e[1])) return false;
+  const cj = (e[3] || {}).c || "";
+  if (f.length === r.length && f.length > 1 && f.slice(0, -1) === r.slice(0, -1)) return true;      // yuki → yuku・yuka・yuke
+  if (/^(UM|LM)$/.test(cj) && (r === f + "ru" || r === f + "re" || r === f + "yo")) return true;     // 一段：mi → miru・mire・miyo
+  if (/^(UB|LB|kIrr|sIrr|nIrr|unk|)$/.test(cj) && /[ie]$/.test(f) && f.length >= 2 && (r === f.slice(0, -1) + "uru" || r === f.slice(0, -1) + "ure")) return true;   // 二段・カ変・サ変・ナ変：sugi → suguru，ki → kuru，si → suru
+  return false;
+}
 function lemByKana(ON, q, max){
   if (!/^[\u3041-\u309f\u30a1-\u30fcー]+$/.test(q)) return null;
   const r = kanaToRo(q), out = [];
@@ -1822,8 +1833,7 @@ function lemByKana(ON, q, max){
     for (const f of forms){
       if (!f) continue;
       if (f === r) s = Math.max(s, 4);
-      else if (/verb|auxiliary|extension/.test(e[1]) && f.length === r.length && f.length > 1 && f.slice(0, -1) === r.slice(0, -1)) s = Math.max(s, 3.8);
-      else if (/adjective/.test(e[1]) && r.startsWith(f) && ADJ_END.test(r.slice(f.length))) s = Math.max(s, 3.8);
+      else if (inflOk(e, f, r)) s = Math.max(s, 3.8);
       else if (r.length >= 2 && f.startsWith(r)) s = Math.max(s, 3);
     }
     if (s) out.push({id, e, n:ON.st.lemN.get(id) || 0, s});
@@ -1843,6 +1853,7 @@ function lemCands(ON, q, max = 30){
     if (idq){ if (id.toLowerCase().startsWith(Q)) s = 5; }
     else if (/^-|-$/.test(Q) && e[0].toLowerCase().split(" / ").includes(Q)) s = 4.5;
     else if (orths.includes(Q.replace(/^-|-$/g, ""))) s = 4;
+    else if (/^[a-z]+$/.test(Q) && orths.some(o => inflOk(e, roNorm(o), roNorm(Q)))) s = 3.8;   // yuku → yuki，miru → mi
     else if (orths.some(o => o.startsWith(Q.replace(/^-/, "")))) s = 3;
     else if (new RegExp("(^|[^a-z])" + Q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z]|$)", "i").test(e[2])) s = 2;
     else if (Q.length >= 3 && e[2].toLowerCase().includes(Q)) s = 1;
@@ -2081,7 +2092,7 @@ function explainQuery(){
     } else if (m === "nl"){
       const r = nlParse(q);
       if (r.kind === "none"){ box.innerHTML = `<div class="u warn">${esc(r.read)}</div>`; return; }
-      html = `<div class="u"><b>Reading</b>  ${esc(r.read)}</div><div class="u"><b>Query</b>  <code>${esc(r.q)}</code> (${r.kind === "st" ? "structure" : r.kind === "tok" ? "word sequence" : "transliteration"})</div>`;
+      html = `<div class="u"><b>Reading</b>  ${esc(r.read)}</div><div class="u"><b>Query</b>  <code>${esc(r.q)}</code> (${r.kind === "st" ? "structure" : r.kind === "tok" ? "word sequence" : r.kind === "mg" ? "man'yōgana original" : "transliteration"})</div>`;
       if (r.warn && r.warn.length) html += `<div class="u warn">Could not read: ${r.warn.map(esc).join(", ")}</div>`;
       if (r.kind === "st"){ ON_REF.ON = ON; const e = parseStruct(r.q, jopts()); html += `<div class="pv">${describeStruct(e)}</div>`; }
     } else {
@@ -3144,7 +3155,7 @@ function nlParse(src){
   const s = src.trim().replace(/[。．、，？?！!]/g, " ").replace(/(を|の)?(探す|検索|用例|例)$/g, "").trim();
   // 見出し番号（L000002，L000006a）だけを並べたときは，その見出しの用例を引く
   if (/^(L\d{6}[a-z]?\s*)+$/i.test(s)){
-    const ids = s.split(/\s+/).filter(Boolean).map(x => "L" + x.slice(1));
+    const ids = s.split(/\s+/).filter(Boolean).map(normLid);
     const unk = ids.filter(x => !ON.lex[x]);
     return {kind:"tok", q:ids.map(x => `[id=${x}]`).join(" "), read:ids.map(x => ON.lex[x] ? `${x} ${ON.lex[x][0]}` : x).join(" ＋ ") + (EN ? " (dictionary number)" : "（見出し番号）"),
       warn:unk.length ? [(EN ? "no such dictionary number: " : "辞書にない番号：") + unk.join(" ")] : []};
@@ -3154,6 +3165,19 @@ function nlParse(src){
   if (kx) return kx.st === "none" ? namedNone([kx], s) : {kind:"st", q:namedQ(kx), read:`${s}：${kx.d}`, warn:[], named:[kx]};
   const ojOnly = /^[a-z\s'?*]+$/.test(s), kanaOnly = kanaInputOnly(s) && !NL_RELS.some(([w]) => s.includes(w)) && !Object.keys(NL_TERMS).some(w => s.includes(w)) && !NL_NAMED_JA.some(([w]) => sF.includes(w));
   if (ojOnly) return {kind:"tok", q:s.split(/\s+/).filter(Boolean).join(" "), read:EN ? `Old Japanese word sequence “${s}”` : `上代語の語の並び「${s}」`};
+  // 漢字＋送り仮名（行く・見る）は，原文の字と送り仮名に合う見出しの用例を引く
+  if (/^[\u3400-\u9fff\uf900-\ufaff々]+[\u3041-\u309f\u30a1-\u30fcー]+$/.test(s)){
+    const c = (lemByKanji(ON, s, 5) || []).filter(x => x.s >= 6);
+    if (c.length){
+      const x = c[0], alt = c.slice(1, 4).map(y => `${y.e[0]} ${y.id}`).join(EN ? ", " : "，");
+      return {kind:"tok", q:`[id=${x.id}]`, read:(EN ? `“${s}” → ${x.e[0]} ${x.id} (${x.e[2]})` : `「${s}」→ ${x.e[0]} ${x.id}（${x.e[2]}）`) + (alt ? (EN ? `; other candidates: ${alt}` : `．ほかの候補：${alt}`) : ""), warn:[]};
+    }
+  }
+  // 漢字だけの入力（花・人・鳥など）は万葉仮名の原文から探す
+  if (/^[\u3400-\u9fff\uf900-\ufaff々\s]+$/.test(s)){
+    const kj = s.trim().split(/\s+/).join(".*");   // 空白で区切ると，同じ句の中にこの順で出るもの
+    return {kind:"mg", q:kj, read:EN ? `kanji “${kj}” in the man'yōgana original text` : `漢字「${kj}」を万葉仮名の原文から探す`};
+  }
   if (kanaOnly){
     const k = kanaToOJ(s);
     return {kind:"tr", q:k.re, read:EN ? `kana “${s}” → ${k.ro}: katakana = kō or no distinction, hiragana = otsu, dakuten = voiced; word boundaries ignored` : `かな「${s}」→ ${k.ro}．片仮名は甲類か区別のない音節，平仮名は乙類，濁点は濁音として読み，語の切れ目は問わない`, opts:{nows:true}};
@@ -3264,6 +3288,8 @@ function nlParse(src){
   }
   q = unwrapQ(q.replace(/ \((\S+)\)$/, " $1").replace(/^\(([^()]*)\)( |$)/, "$1$2"));
   if (named.some(([, e]) => e.st === "none")) return namedNone(named.map(x => x[1]), read);
+  // 何も読めなかったときに * （全ノード）で探さない
+  if (q === "*" && warn.length) return {kind:"none", q:"", read:(EN ? `Could not read: ${warn.join(", ")}. Write the word in romanization (pana), kana (ハナ), or kanji alone (花), or use the word-sequence / man'yōgana modes.` : `読めませんでした：${warn.join("，")}．語はローマ字（pana）・かな（ハナ）・漢字だけ（花）で書くか，「語の並び」「万葉仮名の原文」のモードを使ってください．`), warn:[]};
   named.forEach(([w, e]) => { if (read === w) read = `${w}：${e.d}`; else read += `．${w}：${e.d}`; });
   return {kind:"st", q, read, warn, named:named.map(x => x[1])};
 }
@@ -3307,10 +3333,23 @@ function trSearch(texts, re, o, nows){
   }
   return hits;
 }
+function mgSearch(texts, re){
+  const hits = [];
+  for (const T of texts) T.segs.forEach((sg, si) => { if (re.test(sg)){
+    const idx = T.toks.filter(t => t.seg === si).map(t => t.k);
+    hits.push({T, a:idx[0] ?? 0, b:(idx[idx.length - 1] ?? 0) + 1, seg:si, nodes:[]});
+  }});
+  return hits;
+}
 function oncojSearch(ev){
   ev && ev.preventDefault();
   $("#jsug").style.display = "none";
   const q = $("#jq").value.trim(), mode = $("#jmode").value, st = $("#jstat"), o = jopts();
+  if (!q && $("#jlem").value.trim()){   // 「見出し語で用例」だけを入れて［検索］を押したとき
+    const lq = $("#jlem").value.trim(), m = lq.match(/(L\d{6}[a-z]*)$/i);
+    if (m && ON.lex[normLid(m[1])]){ runLemma(normLid(m[1])); return; }
+    const c = lemCands(ON, lq, 1); if (c.length){ runLemma(c[0].id); return; }
+  }
   if (!q){ st.textContent = "Please enter a query."; return; }
   let texts = [], t0 = performance.now();
   let hits = [];
@@ -3322,6 +3361,7 @@ function oncojSearch(ev){
       if (NL.kind === "none") hits = [];
       else if (NL.kind === "st"){ ON_REF.ON = ON; hits = structSearch(ON, texts, parseStruct(NL.q, o)); }
       else if (NL.kind === "tok") hits = tokSearch(ON, texts, compileTokQuery(NL.q, o), o, {});
+      else if (NL.kind === "mg") hits = mgSearch(texts, new RegExp(NL.q));
       else {
         hits = trSearch(texts, new RegExp(normPhonRe(NL.q, o), "g"), o, true);
         /* かなは甲乙を区別して読む（片仮名は甲類，平仮名は乙類）．0 件のときは，区別しなければ何件あるかを添える */
@@ -3334,20 +3374,15 @@ function oncojSearch(ev){
     else if (LQ) hits = lemSearch(texts, LQ.id, LQ.any);
     else if (mode === "tok") hits = tokSearch(ON, texts, compileTokQuery(q, o), o, {oneSeg:$("#j-oneseg").checked});
     else if (mode === "st"){ ON_REF.ON = ON; hits = structSearch(ON, texts, parseStruct(q, o)); }
-    else if (mode === "tr") hits = trSearch(texts, new RegExp(normPhonRe(q, o), "g"), o, $("#j-nows").checked); else {
-      const re = new RegExp(q);
-      for (const T of texts) T.segs.forEach((sg, si) => { if (re.test(sg)){
-        const idx = T.toks.filter(t => t.seg === si).map(t => t.k);
-        hits.push({T, a:idx[0] ?? 0, b:(idx[idx.length - 1] ?? 0) + 1, seg:si, nodes:[]});
-      }});
-    }
+    else if (mode === "tr") hits = trSearch(texts, new RegExp(normPhonRe(q, o), "g"), o, $("#j-nows").checked);
+    else hits = mgSearch(texts, new RegExp(q));
   } catch (e) { st.innerHTML = `<span class="err">Syntax error: ${esc(e.message)}</span>`; explainQuery(); return; }
   ONHits = hits; ONFilter = null;
   saveHash();
   { const L = lemQueryId(); if (!L) $("#jlem").value = ""; else { const e = ON.lex[L.id]; $("#jlem").value = e ? `${e[0]} ${L.id}` : L.id; $("#j-incomp").checked = L.any; } }
   const ms = Math.round(performance.now() - t0);
   st.innerHTML = `<b>${fmt(hits.length)}</b> hits (<b>${fmt(new Set(hits.map(h => h.T.id)).size)}</b> poems) · ${ms} ms`;
-  if (NL) st.innerHTML += `<div class="nlread">Reading: ${esc(NL.read)}  → <code class="mono">${esc(NL.q)}</code> <button type="button" class="sub" id="nlopen">${NL.kind === "st" ? "Open as a structure query" : NL.kind === "tok" ? "Open as a word-sequence query" : "Open as a transliteration query"}</button></div>`;
+  if (NL) st.innerHTML += `<div class="nlread">Reading: ${esc(NL.read)}  → <code class="mono">${esc(NL.q)}</code> <button type="button" class="sub" id="nlopen">${NL.kind === "st" ? "Open as a structure query" : NL.kind === "tok" ? "Open as a word-sequence query" : NL.kind === "mg" ? "Open as a man'yōgana query" : "Open as a transliteration query"}</button></div>`;
   if ($("#nlopen")) $("#nlopen").onclick = () => { $("#jmode").value = NL.kind; if (NL.opts){ $("#j-nows").checked = true; } setMode(); $("#jq").value = NL.q; explainQuery(); oncojSearch(); };
   $("#jresctl").style.display = hits.length ? "" : "none";
   if (hits.length && (mode === "tok" || mode === "tr" || mode === "nl") && $("#jview").value === "kwic")
@@ -4240,13 +4275,15 @@ function renderFrameRev(){
   box.querySelectorAll("[data-fri]").forEach(b => b.onclick = () => { const x = out[+b.dataset.fri]; frShowHits(x.hit, `${frLemLabel(x.id)}：${label}`); });
 }
 /* いまの検索が「ある見出しの用例」なら，その見出しの札を出す */
+/* 見出し番号の書き方をそろえる：L は大文字，枝番（a・b…）は小文字（L030950A → L030950a） */
+const normLid = s => "L" + String(s).slice(1).toLowerCase();
 function lemQueryId(){
   if ($("#jmode").value !== "tok") return null;
   const q = $("#jq").value.trim();
   let m = q.match(/^id[=:](L\d{6}[a-z]*)$/i);
-  if (m) return {id:m[1].toUpperCase(), any:true};
+  if (m) return {id:normLid(m[1]), any:true};
   m = q.match(/^\[\s*id[=:](L\d{6}[a-z]*)\s*&\s*!cid~\.\s*\]$/i);
-  return m ? {id:m[1].toUpperCase(), any:false} : null;
+  return m ? {id:normLid(m[1]), any:false} : null;
 }
 /* 見出しの用例をノードで探す（複合語全体の見出しも，その部分の見出しも拾える） */
 function lemSearch(texts, id, incl){
@@ -4317,7 +4354,7 @@ function lemKey(ev){
     ev.preventDefault();
     const m = $("#jlem").value.trim().match(/(L\d{6}[a-z]*)$/i);
     if (lemSel >= 0) runLemma(lemSug[lemSel].id);
-    else if (m && ON.lex[m[1].toUpperCase()]) runLemma(m[1].toUpperCase());
+    else if (m && ON.lex[normLid(m[1])]) runLemma(normLid(m[1]));
     else if (lemSug.length) runLemma(lemSug[0].id);
     return;
   }
@@ -4358,7 +4395,7 @@ function loadHash(){
     const f = (p.get("f") || "").split(","); HASH_FLAGS.forEach(([k, sel]) => { $(sel).checked = f.includes(k); });
 
   }
-  if (lem){ document.querySelector('nav.tabs button[data-tab="oncoj"]').click(); runLemma(lem.toUpperCase(), p.get("any") !== "0"); return true; }
+  if (lem){ document.querySelector('nav.tabs button[data-tab="oncoj"]').click(); runLemma(normLid(lem), p.get("any") !== "0"); return true; }
   if (q){ document.querySelector('nav.tabs button[data-tab="oncoj"]').click(); if (m && $(`#jmode option[value="${m}"]`)) $("#jmode").value = m; setMode(); $("#jq").value = q; explainQuery(); oncojSearch(); return true; }
   return false;
 }
@@ -5324,12 +5361,46 @@ function fbInit(){
 }
 
 /* ---------------- 見出し語 ---------------- */
+/* 万葉仮名の原文で，字の並び kj が当てられている語：見出し番号 → 回数 */
+const KJLEM = new Map();
+function kanjiLemmas(kj){
+  if (KJLEM.has(kj)) return KJLEM.get(kj);
+  const m = new Map();
+  for (const T of ON.texts) for (const N of T.nodes){
+    if (!N.lem || N.b <= N.a) continue;
+    let s = "";
+    for (let k = N.a; k < N.b; k++){ const x = T.toks[k]; if (x && x.c) s += T.segs[x.seg].slice(x.c[0], x.c[1]); }
+    if (s.includes(kj)) m.set(N.lem, (m.get(N.lem) || 0) + 1);
+  }
+  KJLEM.set(kj, m);
+  return m;
+}
 function lexSearch(ev){
   ev && ev.preventDefault();
   const q = $("#lq").value.trim(), f = $("#lfield").value;
   let re; try { re = new RegExp(q || ".", "i"); } catch (e) { $("#lstat").innerHTML = `<span class="err">${esc(e.message)}</span>`; return; }
+  // かな・漢字で引く（欄が「見出し・語釈・品詞」か「見出し」のとき）
+  //   かな：甲乙を区別せず，見出しの形全体に当てる（はな・ハナ → pana）
+  //   漢字：万葉仮名の原文でその字が当てられている語（花 → pana など）．用例の数の多い順
+  const lexFold = s => s.replace(/w\?/g, "").replace(/([kgpbmtdnszyr])w([ieo])/g, "$1$2").replace(/([kgpbm])y(e)/g, "$1$2");
+  //   ローマ字の語（yuku）：正規表現の当たりに，活用した形として当たる見出しを加える
+  let kanaRe = null, kjN = null, note = "", cand = null, latin = false;
+  if (f === "" || f === "lemma"){
+    const kana = /\S/.test(q) && kanaInputOnly(q), kanji = /^[\u3400-\u9fff\uf900-\ufaff々]+[\u3041-\u309f\u30a1-\u30fcー]*$/.test(q);
+    latin = /^[a-z]+$/i.test(q);
+    if (kana || kanji || latin){
+      const oku = kanji && /[^\u3400-\u9fff\uf900-\ufaff々]$/.test(q);
+      const c = lemCands(ON, kana ? q.replace(/\u{1B0B3}/gu, "へ") : q.toLowerCase(), 1e9).filter(x => oku ? x.s >= 6 : kanji ? x.s >= 5.5 : x.s >= 3.8 && x.s !== 5);
+      cand = new Map(c.map((x, i) => [x.id, kanji ? c.length - i : 1]));   // かな・ローマ字は，見出しの形でも活用した形でも用例の多い順
+      if (kana) note = EN ? `kana “${q}”: lemma forms and inflected forms (kō/otsu not distinguished)` : `かな「${q}」：見出しの形と活用した形で引く（甲乙は区別しない）`;
+      else if (kanji) note = EN ? `“${q}”: words written with this kanji in the man'yōgana original text${oku ? ", matching the okurigana" : ""}` : `「${q}」：万葉仮名の原文でこの字が当てられている語${oku ? "（送り仮名に合うもの）" : ""}`;
+      else if (c.some(x => x.s === 3.8)) note = EN ? `including inflected forms of “${q}”` : `「${q}」の活用した形として当たる見出しも出す`;
+    }
+  }
   const test = (id, e) => {
     const ex = e[3] || {};
+    if (cand && cand.has(id)) return true;
+    if (cand && !latin) return false;
     if (f === "lemma") return e[0].split(" / ").some(o => re.test(o));
     if (f === "gloss") return re.test(e[2]);
     if (f === "lpos") return re.test(e[1]);
@@ -5339,8 +5410,9 @@ function lexSearch(ev){
     if (/^l\d/i.test(q)) return re.test(id);   // 番号（L000002 など）を打ったときは欄を選ばなくても番号で引く
     return e[0].split(" / ").some(o => re.test(o)) || re.test(e[1]) || re.test(e[2]) || re.test(id);
   };
-  const rows = Object.entries(ON.lex).filter(([id, e]) => test(id, e)).map(([id, e]) => ({id, e, n:ON.st.lemN.get(id) || 0})).sort((a, b) => b.n - a.n || a.e[0].localeCompare(b.e[0]));
+  const rows = Object.entries(ON.lex).filter(([id, e]) => test(id, e)).map(([id, e]) => ({id, e, n:ON.st.lemN.get(id) || 0, kn:cand ? cand.get(id) || 0 : 0})).sort((a, b) => b.kn - a.kn || b.n - a.n || a.e[0].localeCompare(b.e[0]));
   $("#lstat").innerHTML = `<b>${fmt(rows.length)}</b> lemmas` + (rows.length > LIMIT ? `. Showing the first ${LIMIT}` : "");
+  if (note) $("#lstat").innerHTML += `<span class="note">　${esc(note)}</span>`;
   let html = `<table class="lex"><tr><th>lemma</th><th>POS</th><th>conj. / trans. / region</th><th>gloss</th><th>tokens</th><th>ID</th><th></th></tr>`;
   rows.slice(0, LIMIT).forEach(r => { const x = r.e[3] || {};
     html += `<tr data-id="${r.id}"><td class="big">${esc(r.e[0])}</td><td>${esc(r.e[1])}</td><td>${esc([x.c ? CONJ_JA[x.c] || x.c : "", x.tr || "", x.g || ""].filter(Boolean).join(", "))}</td><td>${esc(r.e[2])}</td><td class="num">${fmt(r.n)}</td><td class="ref">${r.id}</td><td>${r.n ? `<button type="button" class="sub" data-run="${r.id}">Examples</button>` : ""}${frIndex().byLem.has(r.id) ? ` <button type="button" class="sub" data-lfr="${r.id}">${EN ? "Arguments" : "項構造"}</button>` : ""}${mxIndex().byLem.has(r.id) ? ` <button type="button" class="sub" data-lmx="${r.id}">${EN ? "Inflection" : "活用と接辞"}</button>` : ""}</td></tr>`; });
