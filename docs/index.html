@@ -3147,7 +3147,7 @@ function nlParse(src){
   const s = src.trim().replace(/[。．、，？?！!]/g, " ").replace(/(を|の)?(探す|検索|用例|例)$/g, "").trim();
   // 見出し番号（L000002，L000006a）だけを並べたときは，その見出しの用例を引く
   if (/^(L\d{6}[a-z]?\s*)+$/i.test(s)){
-    const ids = s.split(/\s+/).filter(Boolean).map(x => "L" + x.slice(1));
+    const ids = s.split(/\s+/).filter(Boolean).map(normLid);
     const unk = ids.filter(x => !ON.lex[x]);
     return {kind:"tok", q:ids.map(x => `[id=${x}]`).join(" "), read:ids.map(x => ON.lex[x] ? `${x} ${ON.lex[x][0]}` : x).join(" ＋ ") + (EN ? " (dictionary number)" : "（見出し番号）"),
       warn:unk.length ? [(EN ? "no such dictionary number: " : "辞書にない番号：") + unk.join(" ")] : []};
@@ -3337,6 +3337,11 @@ function oncojSearch(ev){
   ev && ev.preventDefault();
   $("#jsug").style.display = "none";
   const q = $("#jq").value.trim(), mode = $("#jmode").value, st = $("#jstat"), o = jopts();
+  if (!q && $("#jlem").value.trim()){   // 「見出し語で用例」だけを入れて［検索］を押したとき
+    const lq = $("#jlem").value.trim(), m = lq.match(/(L\d{6}[a-z]*)$/i);
+    if (m && ON.lex[normLid(m[1])]){ runLemma(normLid(m[1])); return; }
+    const c = lemCands(ON, lq, 1); if (c.length){ runLemma(c[0].id); return; }
+  }
   if (!q){ st.textContent = "検索語を入れてください．"; return; }
   let texts = [], t0 = performance.now();
   let hits = [];
@@ -4262,13 +4267,15 @@ function renderFrameRev(){
   box.querySelectorAll("[data-fri]").forEach(b => b.onclick = () => { const x = out[+b.dataset.fri]; frShowHits(x.hit, `${frLemLabel(x.id)}：${label}`); });
 }
 /* いまの検索が「ある見出しの用例」なら，その見出しの札を出す */
+/* 見出し番号の書き方をそろえる：L は大文字，枝番（a・b…）は小文字（L030950A → L030950a） */
+const normLid = s => "L" + String(s).slice(1).toLowerCase();
 function lemQueryId(){
   if ($("#jmode").value !== "tok") return null;
   const q = $("#jq").value.trim();
   let m = q.match(/^id[=:](L\d{6}[a-z]*)$/i);
-  if (m) return {id:m[1].toUpperCase(), any:true};
+  if (m) return {id:normLid(m[1]), any:true};
   m = q.match(/^\[\s*id[=:](L\d{6}[a-z]*)\s*&\s*!cid~\.\s*\]$/i);
-  return m ? {id:m[1].toUpperCase(), any:false} : null;
+  return m ? {id:normLid(m[1]), any:false} : null;
 }
 /* 見出しの用例をノードで探す（複合語全体の見出しも，その部分の見出しも拾える） */
 function lemSearch(texts, id, incl){
@@ -4339,7 +4346,7 @@ function lemKey(ev){
     ev.preventDefault();
     const m = $("#jlem").value.trim().match(/(L\d{6}[a-z]*)$/i);
     if (lemSel >= 0) runLemma(lemSug[lemSel].id);
-    else if (m && ON.lex[m[1].toUpperCase()]) runLemma(m[1].toUpperCase());
+    else if (m && ON.lex[normLid(m[1])]) runLemma(normLid(m[1]));
     else if (lemSug.length) runLemma(lemSug[0].id);
     return;
   }
@@ -4380,7 +4387,7 @@ function loadHash(){
     const f = (p.get("f") || "").split(","); HASH_FLAGS.forEach(([k, sel]) => { $(sel).checked = f.includes(k); });
 
   }
-  if (lem){ document.querySelector('nav.tabs button[data-tab="oncoj"]').click(); runLemma(lem.toUpperCase(), p.get("any") !== "0"); return true; }
+  if (lem){ document.querySelector('nav.tabs button[data-tab="oncoj"]').click(); runLemma(normLid(lem), p.get("any") !== "0"); return true; }
   if (q){ document.querySelector('nav.tabs button[data-tab="oncoj"]').click(); if (m && $(`#jmode option[value="${m}"]`)) $("#jmode").value = m; setMode(); $("#jq").value = q; explainQuery(); oncojSearch(); return true; }
   return false;
 }
