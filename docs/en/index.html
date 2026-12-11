@@ -2081,7 +2081,7 @@ function explainQuery(){
     } else if (m === "nl"){
       const r = nlParse(q);
       if (r.kind === "none"){ box.innerHTML = `<div class="u warn">${esc(r.read)}</div>`; return; }
-      html = `<div class="u"><b>Reading</b>  ${esc(r.read)}</div><div class="u"><b>Query</b>  <code>${esc(r.q)}</code> (${r.kind === "st" ? "structure" : r.kind === "tok" ? "word sequence" : "transliteration"})</div>`;
+      html = `<div class="u"><b>Reading</b>  ${esc(r.read)}</div><div class="u"><b>Query</b>  <code>${esc(r.q)}</code> (${r.kind === "st" ? "structure" : r.kind === "tok" ? "word sequence" : r.kind === "mg" ? "man'yōgana original" : "transliteration"})</div>`;
       if (r.warn && r.warn.length) html += `<div class="u warn">Could not read: ${r.warn.map(esc).join(", ")}</div>`;
       if (r.kind === "st"){ ON_REF.ON = ON; const e = parseStruct(r.q, jopts()); html += `<div class="pv">${describeStruct(e)}</div>`; }
     } else {
@@ -3154,6 +3154,11 @@ function nlParse(src){
   if (kx) return kx.st === "none" ? namedNone([kx], s) : {kind:"st", q:namedQ(kx), read:`${s}：${kx.d}`, warn:[], named:[kx]};
   const ojOnly = /^[a-z\s'?*]+$/.test(s), kanaOnly = kanaInputOnly(s) && !NL_RELS.some(([w]) => s.includes(w)) && !Object.keys(NL_TERMS).some(w => s.includes(w)) && !NL_NAMED_JA.some(([w]) => sF.includes(w));
   if (ojOnly) return {kind:"tok", q:s.split(/\s+/).filter(Boolean).join(" "), read:EN ? `Old Japanese word sequence “${s}”` : `上代語の語の並び「${s}」`};
+  // 漢字だけの入力（花・人・鳥など）は万葉仮名の原文から探す
+  if (/^[\u3400-\u9fff\uf900-\ufaff々\s]+$/.test(s)){
+    const kj = s.trim().split(/\s+/).join(".*");   // 空白で区切ると，同じ句の中にこの順で出るもの
+    return {kind:"mg", q:kj, read:EN ? `kanji “${kj}” in the man'yōgana original text` : `漢字「${kj}」を万葉仮名の原文から探す`};
+  }
   if (kanaOnly){
     const k = kanaToOJ(s);
     return {kind:"tr", q:k.re, read:EN ? `kana “${s}” → ${k.ro}: katakana = kō or no distinction, hiragana = otsu, dakuten = voiced; word boundaries ignored` : `かな「${s}」→ ${k.ro}．片仮名は甲類か区別のない音節，平仮名は乙類，濁点は濁音として読み，語の切れ目は問わない`, opts:{nows:true}};
@@ -3264,6 +3269,8 @@ function nlParse(src){
   }
   q = unwrapQ(q.replace(/ \((\S+)\)$/, " $1").replace(/^\(([^()]*)\)( |$)/, "$1$2"));
   if (named.some(([, e]) => e.st === "none")) return namedNone(named.map(x => x[1]), read);
+  // 何も読めなかったときに * （全ノード）で探さない
+  if (q === "*" && warn.length) return {kind:"none", q:"", read:(EN ? `Could not read: ${warn.join(", ")}. Write the word in romanization (pana), kana (ハナ), or kanji alone (花), or use the word-sequence / man'yōgana modes.` : `読めませんでした：${warn.join("，")}．語はローマ字（pana）・かな（ハナ）・漢字だけ（花）で書くか，「語の並び」「万葉仮名の原文」のモードを使ってください．`), warn:[]};
   named.forEach(([w, e]) => { if (read === w) read = `${w}：${e.d}`; else read += `．${w}：${e.d}`; });
   return {kind:"st", q, read, warn, named:named.map(x => x[1])};
 }
@@ -3307,6 +3314,14 @@ function trSearch(texts, re, o, nows){
   }
   return hits;
 }
+function mgSearch(texts, re){
+  const hits = [];
+  for (const T of texts) T.segs.forEach((sg, si) => { if (re.test(sg)){
+    const idx = T.toks.filter(t => t.seg === si).map(t => t.k);
+    hits.push({T, a:idx[0] ?? 0, b:(idx[idx.length - 1] ?? 0) + 1, seg:si, nodes:[]});
+  }});
+  return hits;
+}
 function oncojSearch(ev){
   ev && ev.preventDefault();
   $("#jsug").style.display = "none";
@@ -3322,6 +3337,7 @@ function oncojSearch(ev){
       if (NL.kind === "none") hits = [];
       else if (NL.kind === "st"){ ON_REF.ON = ON; hits = structSearch(ON, texts, parseStruct(NL.q, o)); }
       else if (NL.kind === "tok") hits = tokSearch(ON, texts, compileTokQuery(NL.q, o), o, {});
+      else if (NL.kind === "mg") hits = mgSearch(texts, new RegExp(NL.q));
       else {
         hits = trSearch(texts, new RegExp(normPhonRe(NL.q, o), "g"), o, true);
         /* かなは甲乙を区別して読む（片仮名は甲類，平仮名は乙類）．0 件のときは，区別しなければ何件あるかを添える */
@@ -3334,20 +3350,15 @@ function oncojSearch(ev){
     else if (LQ) hits = lemSearch(texts, LQ.id, LQ.any);
     else if (mode === "tok") hits = tokSearch(ON, texts, compileTokQuery(q, o), o, {oneSeg:$("#j-oneseg").checked});
     else if (mode === "st"){ ON_REF.ON = ON; hits = structSearch(ON, texts, parseStruct(q, o)); }
-    else if (mode === "tr") hits = trSearch(texts, new RegExp(normPhonRe(q, o), "g"), o, $("#j-nows").checked); else {
-      const re = new RegExp(q);
-      for (const T of texts) T.segs.forEach((sg, si) => { if (re.test(sg)){
-        const idx = T.toks.filter(t => t.seg === si).map(t => t.k);
-        hits.push({T, a:idx[0] ?? 0, b:(idx[idx.length - 1] ?? 0) + 1, seg:si, nodes:[]});
-      }});
-    }
+    else if (mode === "tr") hits = trSearch(texts, new RegExp(normPhonRe(q, o), "g"), o, $("#j-nows").checked);
+    else hits = mgSearch(texts, new RegExp(q));
   } catch (e) { st.innerHTML = `<span class="err">Syntax error: ${esc(e.message)}</span>`; explainQuery(); return; }
   ONHits = hits; ONFilter = null;
   saveHash();
   { const L = lemQueryId(); if (!L) $("#jlem").value = ""; else { const e = ON.lex[L.id]; $("#jlem").value = e ? `${e[0]} ${L.id}` : L.id; $("#j-incomp").checked = L.any; } }
   const ms = Math.round(performance.now() - t0);
   st.innerHTML = `<b>${fmt(hits.length)}</b> hits (<b>${fmt(new Set(hits.map(h => h.T.id)).size)}</b> poems) · ${ms} ms`;
-  if (NL) st.innerHTML += `<div class="nlread">Reading: ${esc(NL.read)}  → <code class="mono">${esc(NL.q)}</code> <button type="button" class="sub" id="nlopen">${NL.kind === "st" ? "Open as a structure query" : NL.kind === "tok" ? "Open as a word-sequence query" : "Open as a transliteration query"}</button></div>`;
+  if (NL) st.innerHTML += `<div class="nlread">Reading: ${esc(NL.read)}  → <code class="mono">${esc(NL.q)}</code> <button type="button" class="sub" id="nlopen">${NL.kind === "st" ? "Open as a structure query" : NL.kind === "tok" ? "Open as a word-sequence query" : NL.kind === "mg" ? "Open as a man'yōgana query" : "Open as a transliteration query"}</button></div>`;
   if ($("#nlopen")) $("#nlopen").onclick = () => { $("#jmode").value = NL.kind; if (NL.opts){ $("#j-nows").checked = true; } setMode(); $("#jq").value = NL.q; explainQuery(); oncojSearch(); };
   $("#jresctl").style.display = hits.length ? "" : "none";
   if (hits.length && (mode === "tok" || mode === "tr" || mode === "nl") && $("#jview").value === "kwic")
