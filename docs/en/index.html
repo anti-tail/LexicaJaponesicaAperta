@@ -1812,6 +1812,17 @@ function lemByKanji(ON, q, max){
   if (out.some(x => !FUNC.test(x.e[1]))) out = out.filter(x => !FUNC.test(x.e[1]));   // 送り仮名の字に重なった助動詞などは除く
   return out.sort((a, b) => b.c - a.c).slice(0, max);
 }
+/* r（ローマ字，甲乙を畳んだ形）が，見出しの形 f の活用した形か */
+function inflOk(e, f, r){
+  if (!f || f === r) return false;
+  if (/adjective/.test(e[1])) return r.startsWith(f) && ADJ_END.test(r.slice(f.length));
+  if (!/verb|auxiliary|extension/.test(e[1])) return false;
+  const cj = (e[3] || {}).c || "";
+  if (f.length === r.length && f.length > 1 && f.slice(0, -1) === r.slice(0, -1)) return true;      // yuki → yuku・yuka・yuke
+  if (/^(UM|LM)$/.test(cj) && (r === f + "ru" || r === f + "re" || r === f + "yo")) return true;     // 一段：mi → miru・mire・miyo
+  if (/^(UB|LB|kIrr|sIrr|nIrr|unk|)$/.test(cj) && /[ie]$/.test(f) && f.length >= 2 && (r === f.slice(0, -1) + "uru" || r === f.slice(0, -1) + "ure")) return true;   // 二段・カ変・サ変・ナ変：sugi → suguru，ki → kuru，si → suru
+  return false;
+}
 function lemByKana(ON, q, max){
   if (!/^[\u3041-\u309f\u30a1-\u30fcー]+$/.test(q)) return null;
   const r = kanaToRo(q), out = [];
@@ -1822,8 +1833,7 @@ function lemByKana(ON, q, max){
     for (const f of forms){
       if (!f) continue;
       if (f === r) s = Math.max(s, 4);
-      else if (/verb|auxiliary|extension/.test(e[1]) && f.length === r.length && f.length > 1 && f.slice(0, -1) === r.slice(0, -1)) s = Math.max(s, 3.8);
-      else if (/adjective/.test(e[1]) && r.startsWith(f) && ADJ_END.test(r.slice(f.length))) s = Math.max(s, 3.8);
+      else if (inflOk(e, f, r)) s = Math.max(s, 3.8);
       else if (r.length >= 2 && f.startsWith(r)) s = Math.max(s, 3);
     }
     if (s) out.push({id, e, n:ON.st.lemN.get(id) || 0, s});
@@ -1843,6 +1853,7 @@ function lemCands(ON, q, max = 30){
     if (idq){ if (id.toLowerCase().startsWith(Q)) s = 5; }
     else if (/^-|-$/.test(Q) && e[0].toLowerCase().split(" / ").includes(Q)) s = 4.5;
     else if (orths.includes(Q.replace(/^-|-$/g, ""))) s = 4;
+    else if (/^[a-z]+$/.test(Q) && orths.some(o => inflOk(e, roNorm(o), roNorm(Q)))) s = 3.8;   // yuku → yuki，miru → mi
     else if (orths.some(o => o.startsWith(Q.replace(/^-/, "")))) s = 3;
     else if (new RegExp("(^|[^a-z])" + Q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z]|$)", "i").test(e[2])) s = 2;
     else if (Q.length >= 3 && e[2].toLowerCase().includes(Q)) s = 1;
@@ -3154,6 +3165,14 @@ function nlParse(src){
   if (kx) return kx.st === "none" ? namedNone([kx], s) : {kind:"st", q:namedQ(kx), read:`${s}：${kx.d}`, warn:[], named:[kx]};
   const ojOnly = /^[a-z\s'?*]+$/.test(s), kanaOnly = kanaInputOnly(s) && !NL_RELS.some(([w]) => s.includes(w)) && !Object.keys(NL_TERMS).some(w => s.includes(w)) && !NL_NAMED_JA.some(([w]) => sF.includes(w));
   if (ojOnly) return {kind:"tok", q:s.split(/\s+/).filter(Boolean).join(" "), read:EN ? `Old Japanese word sequence “${s}”` : `上代語の語の並び「${s}」`};
+  // 漢字＋送り仮名（行く・見る）は，原文の字と送り仮名に合う見出しの用例を引く
+  if (/^[\u3400-\u9fff\uf900-\ufaff々]+[\u3041-\u309f\u30a1-\u30fcー]+$/.test(s)){
+    const c = (lemByKanji(ON, s, 5) || []).filter(x => x.s >= 6);
+    if (c.length){
+      const x = c[0], alt = c.slice(1, 4).map(y => `${y.e[0]} ${y.id}`).join(EN ? ", " : "，");
+      return {kind:"tok", q:`[id=${x.id}]`, read:(EN ? `“${s}” → ${x.e[0]} ${x.id} (${x.e[2]})` : `「${s}」→ ${x.e[0]} ${x.id}（${x.e[2]}）`) + (alt ? (EN ? `; other candidates: ${alt}` : `．ほかの候補：${alt}`) : ""), warn:[]};
+    }
+  }
   // 漢字だけの入力（花・人・鳥など）は万葉仮名の原文から探す
   if (/^[\u3400-\u9fff\uf900-\ufaff々\s]+$/.test(s)){
     const kj = s.trim().split(/\s+/).join(".*");   // 空白で区切ると，同じ句の中にこの順で出るもの
@@ -5357,21 +5376,24 @@ function lexSearch(ev){
   //   かな：甲乙を区別せず，見出しの形全体に当てる（はな・ハナ → pana）
   //   漢字：万葉仮名の原文でその字が当てられている語（花 → pana など）．用例の数の多い順
   const lexFold = s => s.replace(/w\?/g, "").replace(/([kgpbmtdnszyr])w([ieo])/g, "$1$2").replace(/([kgpbm])y(e)/g, "$1$2");
-  let kanaRe = null, kjN = null, note = "";
+  //   ローマ字の語（yuku）：正規表現の当たりに，活用した形として当たる見出しを加える
+  let kanaRe = null, kjN = null, note = "", cand = null, latin = false;
   if (f === "" || f === "lemma"){
-    if (/\S/.test(q) && kanaInputOnly(q)){
-      const k = kanaToOJ(q);
-      kanaRe = new RegExp("^(?:" + lexFold(k.re) + ")$");
-      note = EN ? `kana “${q}” → ${lexFold(k.ro)} (kō/otsu not distinguished; whole lemma)` : `かな「${q}」→ ${lexFold(k.ro)}（甲乙は区別しない・見出し全体に当てる）`;
-    } else if (/^[\u3400-\u9fff\uf900-\ufaff々]+$/.test(q)){
-      kjN = kanjiLemmas(q);
-      note = EN ? `words written with “${q}” in the man'yōgana original text` : `万葉仮名の原文で「${q}」が当てられている語`;
+    const kana = /\S/.test(q) && kanaInputOnly(q), kanji = /^[\u3400-\u9fff\uf900-\ufaff々]+[\u3041-\u309f\u30a1-\u30fcー]*$/.test(q);
+    latin = /^[a-z]+$/i.test(q);
+    if (kana || kanji || latin){
+      const oku = kanji && /[^\u3400-\u9fff\uf900-\ufaff々]$/.test(q);
+      const c = lemCands(ON, kana ? q.replace(/\u{1B0B3}/gu, "へ") : q.toLowerCase(), 1e9).filter(x => oku ? x.s >= 6 : kanji ? x.s >= 5.5 : x.s >= 3.8 && x.s !== 5);
+      cand = new Map(c.map((x, i) => [x.id, kanji ? c.length - i : 1]));   // かな・ローマ字は，見出しの形でも活用した形でも用例の多い順
+      if (kana) note = EN ? `kana “${q}”: lemma forms and inflected forms (kō/otsu not distinguished)` : `かな「${q}」：見出しの形と活用した形で引く（甲乙は区別しない）`;
+      else if (kanji) note = EN ? `“${q}”: words written with this kanji in the man'yōgana original text${oku ? ", matching the okurigana" : ""}` : `「${q}」：万葉仮名の原文でこの字が当てられている語${oku ? "（送り仮名に合うもの）" : ""}`;
+      else if (c.some(x => x.s === 3.8)) note = EN ? `including inflected forms of “${q}”` : `「${q}」の活用した形として当たる見出しも出す`;
     }
   }
   const test = (id, e) => {
     const ex = e[3] || {};
-    if (kanaRe) return e[0].split(" / ").some(o => kanaRe.test(lexFold(o.replace(/[^a-z]/g, ""))));
-    if (kjN) return kjN.has(id);
+    if (cand && cand.has(id)) return true;
+    if (cand && !latin) return false;
     if (f === "lemma") return e[0].split(" / ").some(o => re.test(o));
     if (f === "gloss") return re.test(e[2]);
     if (f === "lpos") return re.test(e[1]);
@@ -5381,7 +5403,7 @@ function lexSearch(ev){
     if (/^l\d/i.test(q)) return re.test(id);   // 番号（L000002 など）を打ったときは欄を選ばなくても番号で引く
     return e[0].split(" / ").some(o => re.test(o)) || re.test(e[1]) || re.test(e[2]) || re.test(id);
   };
-  const rows = Object.entries(ON.lex).filter(([id, e]) => test(id, e)).map(([id, e]) => ({id, e, n:ON.st.lemN.get(id) || 0, kn:kjN ? kjN.get(id) : 0})).sort((a, b) => b.kn - a.kn || b.n - a.n || a.e[0].localeCompare(b.e[0]));
+  const rows = Object.entries(ON.lex).filter(([id, e]) => test(id, e)).map(([id, e]) => ({id, e, n:ON.st.lemN.get(id) || 0, kn:cand ? cand.get(id) || 0 : 0})).sort((a, b) => b.kn - a.kn || b.n - a.n || a.e[0].localeCompare(b.e[0]));
   $("#lstat").innerHTML = `<b>${fmt(rows.length)}</b> lemmas` + (rows.length > LIMIT ? `. Showing the first ${LIMIT}` : "");
   if (note) $("#lstat").innerHTML += `<span class="note">　${esc(note)}</span>`;
   let html = `<table class="lex"><tr><th>lemma</th><th>POS</th><th>conj. / trans. / region</th><th>gloss</th><th>tokens</th><th>ID</th><th></th></tr>`;
