@@ -5335,12 +5335,43 @@ function fbInit(){
 }
 
 /* ---------------- 見出し語 ---------------- */
+/* 万葉仮名の原文で，字の並び kj が当てられている語：見出し番号 → 回数 */
+const KJLEM = new Map();
+function kanjiLemmas(kj){
+  if (KJLEM.has(kj)) return KJLEM.get(kj);
+  const m = new Map();
+  for (const T of ON.texts) for (const N of T.nodes){
+    if (!N.lem || N.b <= N.a) continue;
+    let s = "";
+    for (let k = N.a; k < N.b; k++){ const x = T.toks[k]; if (x && x.c) s += T.segs[x.seg].slice(x.c[0], x.c[1]); }
+    if (s.includes(kj)) m.set(N.lem, (m.get(N.lem) || 0) + 1);
+  }
+  KJLEM.set(kj, m);
+  return m;
+}
 function lexSearch(ev){
   ev && ev.preventDefault();
   const q = $("#lq").value.trim(), f = $("#lfield").value;
   let re; try { re = new RegExp(q || ".", "i"); } catch (e) { $("#lstat").innerHTML = `<span class="err">${esc(e.message)}</span>`; return; }
+  // かな・漢字で引く（欄が「見出し・語釈・品詞」か「見出し」のとき）
+  //   かな：甲乙を区別せず，見出しの形全体に当てる（はな・ハナ → pana）
+  //   漢字：万葉仮名の原文でその字が当てられている語（花 → pana など）．用例の数の多い順
+  const lexFold = s => s.replace(/w\?/g, "").replace(/([kgpbmtdnszyr])w([ieo])/g, "$1$2").replace(/([kgpbm])y(e)/g, "$1$2");
+  let kanaRe = null, kjN = null, note = "";
+  if (f === "" || f === "lemma"){
+    if (/\S/.test(q) && kanaInputOnly(q)){
+      const k = kanaToOJ(q);
+      kanaRe = new RegExp("^(?:" + lexFold(k.re) + ")$");
+      note = EN ? `kana “${q}” → ${lexFold(k.ro)} (kō/otsu not distinguished; whole lemma)` : `かな「${q}」→ ${lexFold(k.ro)}（甲乙は区別しない・見出し全体に当てる）`;
+    } else if (/^[\u3400-\u9fff\uf900-\ufaff々]+$/.test(q)){
+      kjN = kanjiLemmas(q);
+      note = EN ? `words written with “${q}” in the man'yōgana original text` : `万葉仮名の原文で「${q}」が当てられている語`;
+    }
+  }
   const test = (id, e) => {
     const ex = e[3] || {};
+    if (kanaRe) return e[0].split(" / ").some(o => kanaRe.test(lexFold(o.replace(/[^a-z]/g, ""))));
+    if (kjN) return kjN.has(id);
     if (f === "lemma") return e[0].split(" / ").some(o => re.test(o));
     if (f === "gloss") return re.test(e[2]);
     if (f === "lpos") return re.test(e[1]);
@@ -5350,8 +5381,9 @@ function lexSearch(ev){
     if (/^l\d/i.test(q)) return re.test(id);   // 番号（L000002 など）を打ったときは欄を選ばなくても番号で引く
     return e[0].split(" / ").some(o => re.test(o)) || re.test(e[1]) || re.test(e[2]) || re.test(id);
   };
-  const rows = Object.entries(ON.lex).filter(([id, e]) => test(id, e)).map(([id, e]) => ({id, e, n:ON.st.lemN.get(id) || 0})).sort((a, b) => b.n - a.n || a.e[0].localeCompare(b.e[0]));
+  const rows = Object.entries(ON.lex).filter(([id, e]) => test(id, e)).map(([id, e]) => ({id, e, n:ON.st.lemN.get(id) || 0, kn:kjN ? kjN.get(id) : 0})).sort((a, b) => b.kn - a.kn || b.n - a.n || a.e[0].localeCompare(b.e[0]));
   $("#lstat").innerHTML = `<b>${fmt(rows.length)}</b> lemmas` + (rows.length > LIMIT ? `. Showing the first ${LIMIT}` : "");
+  if (note) $("#lstat").innerHTML += `<span class="note">　${esc(note)}</span>`;
   let html = `<table class="lex"><tr><th>lemma</th><th>POS</th><th>conj. / trans. / region</th><th>gloss</th><th>tokens</th><th>ID</th><th></th></tr>`;
   rows.slice(0, LIMIT).forEach(r => { const x = r.e[3] || {};
     html += `<tr data-id="${r.id}"><td class="big">${esc(r.e[0])}</td><td>${esc(r.e[1])}</td><td>${esc([x.c ? CONJ_JA[x.c] || x.c : "", x.tr || "", x.g || ""].filter(Boolean).join(", "))}</td><td>${esc(r.e[2])}</td><td class="num">${fmt(r.n)}</td><td class="ref">${r.id}</td><td>${r.n ? `<button type="button" class="sub" data-run="${r.id}">Examples</button>` : ""}${frIndex().byLem.has(r.id) ? ` <button type="button" class="sub" data-lfr="${r.id}">${EN ? "Arguments" : "項構造"}</button>` : ""}${mxIndex().byLem.has(r.id) ? ` <button type="button" class="sub" data-lmx="${r.id}">${EN ? "Inflection" : "活用と接辞"}</button>` : ""}</td></tr>`; });
