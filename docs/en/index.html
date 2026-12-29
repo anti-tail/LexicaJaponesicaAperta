@@ -139,6 +139,82 @@ ul.tree li{margin:1px 0;position:relative}
 .tog{cursor:pointer;color:var(--muted);display:inline-block;width:1em;user-select:none}
 li.closed > ul{display:none}
 .segm{display:inline-block;font:11px var(--gothic);color:#fff;background:#b39c7d;border-radius:8px;padding:0 6px;margin-right:4px}
+/* ---- 構文木の枠 ---- */
+.tagname{font:600 15px var(--gothic)}
+.frbar{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+.frbar button{background:#fffdf8;border:1px solid var(--line);border-radius:4px;padding:3px 9px;font:12.5px var(--gothic);cursor:pointer;color:var(--ink)}
+.frbar button.on{border-color:var(--accent);color:var(--accent)}
+.fr{border:1px solid #cdbfa4;border-radius:6px;margin:4px 0;padding:0 3px 4px 7px;background:#fffdf8}
+.fr.k-節{background:#f8ece6;border-color:#d8b6a8}
+.fr.k-句{background:#faf8e9;border-color:#d3cda2}
+.fr.deep{padding-left:4px;padding-right:1px}
+.fr.hit{outline:2px solid var(--accent);outline-offset:0}
+.frh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.frh button{flex:1 1 auto;text-align:left;background:none;border:0;padding:4px 0;font:600 12.5px var(--gothic);color:var(--ink);cursor:pointer}
+.frv{display:inline-block;width:1.2em;color:var(--muted)}
+.frc{cursor:pointer;line-height:1.7}
+.frd{font-size:12.5px;line-height:1.6;margin:0 0 4px;color:var(--ink)}
+.frw{font-family:var(--mincho)}
+.frconv{display:block;color:var(--muted)}
+.frm{background:none;border:0;padding:0;font:12.5px var(--gothic);color:var(--accent);text-decoration:underline;cursor:pointer}
+.frb{display:flow-root}
+.frt{display:inline-block;vertical-align:top;margin:2px 9px 2px 0;cursor:pointer;line-height:1.35;max-width:100%}
+.frt small{display:block;font:11px/1.35 var(--gothic);color:var(--muted)}
+.frt small.g{color:#8a7d6c}
+.frt.hit{outline:2px solid var(--accent)}
+.frgc{display:block;border-top:1px solid #b9ab90;margin-top:2px;padding-top:1px}
+.frr{display:flex;flex-wrap:wrap}
+.frbar{align-items:center}
+.frl{font-size:12px;color:var(--muted)}
+.frbar button:disabled,.brbar button:disabled{opacity:.45;cursor:default}
+.frsg{display:inline-flex;gap:3px}
+.frsg select{max-width:11em;font:12.5px var(--gothic);border:1px solid var(--line);border-radius:4px;background:#fffdf8;color:var(--ink)}
+.frcr{font-size:12.5px;line-height:1.9;margin:0 0 4px}
+.tw.sg{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.brbar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0 6px}
+.brbar button{background:#fffdf8;border:1px solid var(--line);border-radius:4px;padding:3px 9px;font:12.5px var(--gothic);cursor:pointer;color:var(--ink)}
+.brbar button.on{border-color:var(--accent);color:var(--accent)}
+.brf{display:inline-flex;gap:3px;margin:0}
+.brbar .brf input{flex:none;min-width:0;font:12.5px var(--gothic);border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:#fffdf8;color:var(--ink);width:7.5em}
+.brm{font-size:12px;color:var(--accent)}
+@media (max-width:760px){.brbar button,.brbar .brf input,.frsg select{min-height:36px}.brbar .brf input,.frsg select{font-size:16px}.frbar button{min-height:36px}.frh button{min-height:34px}}
+.term{margin:0 0 8px;font-size:13px;line-height:1.6}
+.term b{font-size:14px}
+.termb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.termg{font:600 14px var(--gothic);color:var(--accent);margin:14px 0 6px}
+.catterm{background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:8px 10px 2px;margin:8px 0}
+.rgbar{margin:4px 0 6px;font-size:12.5px}
+.rgbar>button,.rgq button{background:#fffdf8;border:1px solid var(--line);border-radius:4px;padding:3px 9px;font:12.5px var(--gothic);cursor:pointer;color:var(--ink);margin-right:6px}
+.rgbar>button.on{border-color:var(--accent);color:var(--accent)}
+.rgq{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 2px}
+.rgq button{margin:0}
+.rgn{color:var(--muted);font-variant-numeric:tabular-nums}
+.rgsel{margin-top:5px;line-height:1.7}
+.tr .rgs{background:#cfe0ec;box-shadow:0 0 0 2px #cfe0ec}
+@media (max-width:760px){.rgbar>button,.rgq button{min-height:36px}}
+.rgq{align-items:center}
+#termq{width:100%;padding:6px 10px;font-size:14px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;color:var(--ink)}
+.vbtns{flex-wrap:wrap}
+.vbtns button{white-space:nowrap}
+@media (max-width:760px){#termq{font-size:16px;min-height:36px}}
+.qtabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.qtabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:6px 14px 5px;font:14px var(--gothic);color:var(--muted);cursor:pointer;white-space:nowrap}
+.qtabs button.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:600}
+.qbar{display:flex;gap:8px}
+.qbar .qwrap{flex:1 1 auto;min-width:0}
+.qbar #jq{width:100%;font-size:17px;padding:9px 12px;border:1.5px solid var(--accent);border-radius:6px;background:#fff}
+.qopt{margin:5px 0 6px}
+.qopt #qlead{flex:0 1 auto}
+.flt{border:1px solid var(--line);border-radius:6px;padding:4px 10px;margin:4px 0 6px;font-size:13px}
+.flt summary{cursor:pointer;line-height:1.9}
+.flt .row{padding:4px 0 6px}
+.fchip{display:inline-block;background:var(--hit2);border-radius:10px;padding:0 9px;margin:0 4px 0 0}
+#jfltclr{background:none;border:0;color:var(--accent);text-decoration:underline;font:12.5px var(--gothic);cursor:pointer}
+.qnote{background:var(--hit2);border-radius:4px;padding:3px 9px;margin:0 0 5px;color:var(--ink)}
+.qlems{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0}
+.qlem{background:#fffdf8;border:1px solid var(--line);border-radius:4px;padding:3px 9px;font:12.5px var(--gothic);color:var(--ink);cursor:pointer}
+.explain{max-height:12em;overflow:auto}
+@media (max-width:760px){.qtabs button{flex:1 1 auto;padding:9px 6px 7px}.qlem{min-height:36px}}
 pre.brk{font:12.5px/1.55 var(--mono);background:#fffdf8;border:1px solid var(--line);padding:8px;overflow:auto;white-space:pre}
 pre.brk .lab{padding:0 1px}
 /* ---- タグ ---- */
@@ -474,25 +550,25 @@ h3.pa{font:600 14px var(--gothic);color:var(--accent);margin:14px 0 4px}
   </div>
   <div class="sub on" id="j-search">
   <form class="q" id="fj" autocomplete="off">
-    <div class="row lemrow">
-      <span class="lbl" style="font-size:12.5px;color:var(--muted);white-space:nowrap">Examples of a word</span>
-      <div class="qwrap"><input type="text" id="jlem" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="form, gloss or ID (e.g. pana / flower / -ki- / L050083)"><div id="jlsug" class="sug"></div></div>
-      <label class="ck" title="Untick to leave out occurrences that are parts of compounds (e.g. pana in sakurapana)"><input type="checkbox" id="j-incomp" checked>include parts of compounds</label>
-    </div>
-    <div class="row">
+    <div id="qtabs" class="qtabs" role="radiogroup" aria-label="What to search by"></div>
+    <div class="qbar"><div class="qwrap"><input type="text" id="jq" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. [lemma:ki & lpos:auxiliary] / pos#VB in#REL / ka *{0,3} mo"><div id="jsug" class="sug"></div><div id="jlsug" class="sug"></div></div>
+      <button class="go">Search</button></div>
+    <div class="row qopt"><span id="qlead" class="meta"></span>
       <select id="jmode" title="search mode">
-        <option value="nl">Words (English, Japanese or Old Japanese)</option>
+        <option value="wd" hidden>word</option>
+        <option value="nl" hidden>term</option>
         <option value="tok">Word sequence</option>
         <option value="st">Structure (tree)</option>
         <option value="tr">Transliteration string</option>
         <option value="mg">Original script (man'yōgana)</option>
       </select>
 
-      <div class="qwrap"><input type="text" id="jq" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. [lemma:ki & lpos:auxiliary] / pos#VB in#REL / ka *{0,3} mo"><div id="jsug" class="sug"></div></div>
-      <button class="go">Search</button>
       <button type="button" class="sub" id="jtagbtn" title="Show the list of tags on the right. Choose a tag to see its meaning and buttons that put it into the query. Put the cursor on a tag in the query to see its explanation.">Look up tags</button>
+      <label class="ck" id="j-incomp-l" title="Untick to leave out occurrences that are parts of compounds (e.g. pana in sakurapana)"><input type="checkbox" id="j-incomp" checked>include parts of compounds</label>
+      <button type="button" class="sub" id="qcat">Constructions</button>
+      <button type="button" class="sub" id="qterm">Terms</button>
     </div>
-    <div class="row">
+    <details class="flt" id="jflt"><summary><b>Limit to</b> <span id="jfltsum"></span> <button type="button" class="lk" id="jfltclr" style="display:none">Clear all</button></summary><div class="row">
       <div id="jsrcs" class="srcchips" title="Sources (choose several; none = all)"></div>
       <input type="text" id="jvol" placeholder="Man'yōshū book (e.g. 14, 20)" style="flex:0 1 150px;min-width:120px;font-size:13px">
       <span id="jea-box" style="font-size:13px"></span>
@@ -503,7 +579,7 @@ h3.pa{font:600 14px var(--gothic);color:var(--accent);margin:14px 0 4px}
       <label class="ck" title="Treat g/k, z/s, d/t, b/p as the same"><input type="checkbox" id="j-voi">ignore voicing</label>
       <label class="ck" id="j-oneseg-l" title="Only sequences within one segment of the original text"><input type="checkbox" id="j-oneseg">within one segment</label>
       <label class="ck" id="j-nows-l" title="Remove word boundaries (spaces) before matching"><input type="checkbox" id="j-nows">ignore word boundaries</label>
-    </div>
+    </div></details>
     <div id="jexplain" class="explain"></div>
     <details class="help" id="jhelp"><summary>Syntax and examples</summary><div id="jhelp-body"></div></details>
   </form>
@@ -555,6 +631,7 @@ h3.pa{font:600 14px var(--gothic);color:var(--accent);margin:14px 0 4px}
       <button data-tsub="tg-comp">Components</button>
       <button data-tsub="tg-nest">Nesting table</button>
       <button data-tsub="tg-doc">Data model</button>
+      <button data-tsub="tg-term">Terms</button>
     </div>
     <div class="tsub" id="tg-list">
       <div class="row" style="margin-bottom:8px">
@@ -568,6 +645,7 @@ h3.pa{font:600 14px var(--gothic);color:var(--accent);margin:14px 0 4px}
     <div class="tsub" id="tg-comp" style="display:none"></div>
     <div class="tsub" id="tg-nest" style="display:none"></div>
     <div class="tsub" id="tg-doc" style="display:none"></div>
+    <div class="tsub" id="tg-term" style="display:none"></div>
   </div>
 </div>
 </section>
@@ -704,10 +782,45 @@ function compInfo(c){
   if (sub.length > 1 && sub.every(x => COMP[x])) return {code:c, ja:EN ? sub.map(x => COMP[x][1]).join(" ") : sub.map(x => COMP[x][0].split("．")[0]).join("・"), en:sub.map(x => COMP[x][1]).join(" "), kind:"語", doc:true};
   return {code:c, ja:EN ? "(no description)" : "説明なし", en:"", kind:"?", doc:false};
 }
+/* ---------- タグの組み合わせごとの名前（枠の表示・構造の型・タグの説明で使う）----------
+   成分の訳をつなぐだけでは，ADV が品詞・句の役割・節の種類のどれか分からない．節と句は組み合わせごとに，はたらきで名づける．
+   表にない組み合わせは成分の訳をつなぐ */
+const TN_CL = {MAT:["主節","main clause"], SUB:["右方転位文の本体","body of a right-dislocation sentence"], REL:["関係節","relative clause"], EMB:["空所のない連体節","gapless adnominal clause"],
+  ADV:["副詞節","adverbial clause"], ARG:["補文","complement clause"], NMZ:["名詞化節","nominalized clause"],
+  PRP:["目的節","purpose clause"], EPT:["枕詞","makurakotoba"], RDP:["動詞重複の前項","first member of verb reduplication"], ZYO:["序詞の節","jokotoba clause"]};
+const TN_FN = {SBJ:["主語","subject"], OB1:["第一目的語","primary object"], OB2:["第二目的語","secondary object"], PRD:["述語","predicate"], VOC:["呼格","vocative"], ARG:["文法関係が未定の項","argument of undetermined relation"],
+  ADV:["付加語","adjunct"], APP:["同格","apposition"], QFR:["数量詞","quantifier"], HST:["数量詞のホスト","quantifier host"], GOL:["着点","goal"], PTH:["経路","path"], SRC:["起点","source"],
+  AGT:["動作主","agent"], CZZ:["被使役者","causee"], XPR:["経験者","experiencer"], MPT:["繰り上げ目的語","raised object"], COM:["随伴者","comitative"], SEM:["様態","semblative"],
+  ZYO:["序詞","jokotoba"], KKE:["掛詞","kakekotoba"]};
+const TN_ONE = {"multi-sentence":["複数の文","sentences in series"], "CP-FINAL":["右方転位文","right-dislocation sentence"], FRAG:["断片","fragment"], CONJP:["等位項","conjunct"], NP:["名詞句","noun phrase"], PP:["助詞句","particle phrase"],
+  "NP-PRD":["述語名詞句","predicate noun phrase"], "PP-PRD":["述語助詞句","predicate particle phrase"], "NP-APP":["同格名詞句","appositive noun phrase"], "IP-NMZ-FRM":["発話を導入する名詞化節","nominalized clause introducing speech"],
+  "*T*":["痕跡","trace"], ACP:["形容詞的繋辞","adjectival copula"], XTN:["叙法的接語","modal clitic"], "PRO-N":["指示代名詞","demonstrative pronoun"], "PRO-ADV":["指示副詞","demonstrative adverb"], "WH-N":["不定代名詞","indeterminate pronoun"], "WH-ADV":["不定副詞","indeterminate adverb"], "P-TOP":["係助詞・主題","topic particle"], "P-FOC":["係助詞・焦点","focus particle"],
+  "P-COMP":["補文標識","complementizer"], "P-CONN":["接続助詞","conjunctive particle"], "P-RES":["副助詞","restrictive particle"], "P-INTJ":["間投助詞","interjectional particle"], "P-FNL":["終助詞","final particle"], "P-CASE":["格助詞","case particle"]};
+const TN_FORM = {ADC:["終止連体同形","conclusive = adnominal"], ADI:["連体連用同形","adnominal = infinitive"], IFC:["連用終止同形","infinitive = conclusive"]};
+const TN_CACHE = new Map();
+function tagName(lab){
+  if (TN_CACHE.has(lab)) return TN_CACHE.get(lab);
+  const L = EN ? 1 : 0, sep = EN ? ", " : "・", l = lab.replace(/;.*$/, ""), short = c => TN_FORM[c] ? TN_FORM[c][L] : !COMP[c] && !c.includes("-") || /^(FRM|IPT)$/.test(c) ? c : compInfo(c).ja.split("．")[0].replace(/（.*?）|\s*\(.*?\)/g, "");
+  const b = labelBase(l), rest = l === b ? [] : l.slice(b.length + 1).split("-");
+  let s = TN_ONE[l] && TN_ONE[l][L];
+  if (!s && b === "IP" && rest[0] === "NMZ"){
+    const ih = rest.includes("IHRC"), fn = rest.slice(1).filter(x => x !== "IHRC");
+    if (fn.every(x => TN_FN[x])){ const nm = ih ? ["主要部内在型関係節", "internally headed relative clause"][L] : TN_CL.NMZ[L]; s = !fn.length ? nm : EN ? [nm, ...fn.map(x => TN_FN[x][1])].join(sep) : fn.map(x => TN_FN[x][0]).join("・") + "の" + nm; }
+  } else if (!s && b === "IP" && TN_CL[rest[0]] && rest.slice(1).every(x => TN_FN[x])) s = [TN_CL[rest[0]][L], ...rest.slice(1).map(x => TN_FN[x][L])].join(sep);
+  else if (!s && (b === "NP" || b === "PP") && rest.length && rest.every(x => TN_FN[x])) s = (rest.includes("MPT") ? rest.filter(x => x !== "OB1") : rest).map(x => TN_FN[x][L]).join(sep);
+  if (!s && BASE_KIND(b) !== "節" && BASE_KIND(b) !== "句"){
+    const two = rest.length ? b + "-" + rest[0] : "";
+    if (TN_ONE[two]) s = [TN_ONE[two][L], ...rest.slice(1).map(short)].join(sep);
+    else if (TN_ONE[b]) s = [TN_ONE[b][L], ...rest.map(short)].join(sep);
+  }
+  if (!s) s = labelParts(l).map(short).join(EN ? " · " : "・");
+  TN_CACHE.set(lab, s);
+  return s;
+}
 function explainLabel(lab){
   const parts = labelParts(lab).map(compInfo);
   return {lab, base:labelBase(lab), kind:BASE_KIND(labelBase(lab)), parts,
-    ja: parts.map(p => p.ja.split("．")[0].replace(/（.*?）|\s*\(.*?\)/g, "")).join(EN ? " · " : "・")};
+    ja: tagName(lab)};
 }
 const SC_JA = EN ? {PHON:"phonographic (kana)", "PHON-ON":"on-gana", "PHON-KUN":"kun-gana", LOG:"logographic", NLOG:"not written (supplied)", PLOG:"conventional place-name writing", NULL:"null element", ILL:"illegible", PHONON:"PHON-ON (typo?)"} : {PHON:"表音（仮名）", "PHON-ON":"音仮名", "PHON-KUN":"訓仮名", LOG:"表語（正訓など）", NLOG:"表記なし（読み添え）",
   PLOG:"地名の慣用表記", NULL:"ゼロ要素", ILL:"判読不能", PHONON:"PHON-ON の誤記か"};
@@ -897,7 +1010,7 @@ function makeMatcher(field, op, val, o){
     if (F.kind !== "tag") throw new Error(`"#" (components) works only with tag attributes (${field})`);
     const want = val.split("+").filter(Boolean).map(x => x.toUpperCase());
     return v => { const ps = labelParts(v).map(x => x.toUpperCase()); const all = v.toUpperCase().split("-");
-      return want.every(w => ps.includes(w) || all.includes(w)); };
+      return want.every(w => w.split("|").some(x => ps.includes(x) || all.includes(x))); };
   }
   if (op === "="){
     if (ci){ const lv = val.toLowerCase(); return v => v.toLowerCase() === lv; }
@@ -1841,7 +1954,8 @@ function qlOpenBox(pre){
 document.addEventListener("click", () => qlClose());
 /* 本文の欄の転写の語（いま開いている歌 curHit） */
 document.getElementById("detail").addEventListener("click", ev => {
-  const w = ev.target.closest(".tr .qw"); if (!w || w.closest("mark.trhit2") || !curHit) return;
+  if (rgTap(ev.target)){ ev.stopPropagation(); return; }
+  const w = ev.target.closest(".tr .qw"), sl = window.getSelection(); if (sl && !sl.isCollapsed && w) return; if (!w || w.closest("mark.trhit2") || !curHit) return;
   ev.stopPropagation(); qlTok(curHit.T, +w.dataset.qk, w);
 });
 document.addEventListener("keydown", ev => {
@@ -1898,6 +2012,9 @@ function lemByKanji(ON, q, max){
   if (out.some(x => !FUNC.test(x.e[1]))) out = out.filter(x => !FUNC.test(x.e[1]));   // 送り仮名の字に重なった助動詞などは除く
   return out.sort((a, b) => b.c - a.c).slice(0, max);
 }
+/* 用例に実際に現れる活用した形 → 見出し（活用と接辞の索引から引く） */
+const NOSURF = new Set();
+const surfOf = r => typeof mxIndex === "function" && typeof document !== "undefined" ? mxIndex().surf.get(r) || NOSURF : NOSURF;
 /* r（ローマ字，甲乙を畳んだ形）が，見出しの形 f の活用した形か */
 function inflOk(e, f, r){
   if (!f || f === r) return false;
@@ -1928,6 +2045,7 @@ function lemByRo(ON, r){
       else if (inflOk(e, f, r)) s = Math.max(s, 3.8);
       else if (r.length >= 2 && f.startsWith(r)) s = Math.max(s, 3);
     }
+    if (s < 3.8 && surfOf(r).has(id)) s = 3.8;
     if (s) out.push({id, e, n:ON.st.lemN.get(id) || 0, s});
   }
   return out;
@@ -1946,7 +2064,7 @@ function lemCands(ON, q, max = 30){
     if (idq){ if (id.toLowerCase().startsWith(Q)) s = 5; }
     else if (/^-|-$/.test(Q) && BOUND_LPOS.test(e[1]) && orths.includes(Q.replace(/^-|-$/g, ""))) s = 4.5;   // -ki- は助動詞・接辞を先に
     else if (orths.includes(Q.replace(/^-|-$/g, ""))) s = 4;
-    else if (/^[a-z]+$/.test(Q) && orths.some(o => inflOk(e, roNorm(o), roNorm(Q)))) s = 3.8;   // yuku → yuki，miru → mi
+    else if (/^[a-z]+$/.test(Q) && (orths.some(o => inflOk(e, roNorm(o), roNorm(Q))) || surfOf(roNorm(Q)).has(id))) s = 3.8;   // yuku → yuki，miru → mi
     else if (orths.some(o => o.startsWith(Q.replace(/^-/, "")))) s = 3;
     else if (new RegExp("(^|[^a-z])" + Q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z]|$)", "i").test(e[2])) s = 2;
     else if (Q.length >= 3 && e[2].toLowerCase().includes(Q)) s = 1;
@@ -2003,7 +2121,7 @@ const jopts = () => ({ko:$("#j-ko").checked, voi:$("#j-voi").checked});
 const kindOfLab = lab => BASE_KIND(labelBase(lab));
 function labTitle(lab){
   const e = explainLabel(lab);
-  return lab + "\n" + e.parts.map(p => `${p.code}: ${p.ja}${p.doc ? "" : " (undocumented)"}`).join("\n");
+  return lab + "\n" + e.ja + "\n" + e.parts.map(p => `${p.code}: ${p.ja}${p.doc ? "" : " (undocumented)"}`).join("\n");
 }
 const labSpan = (lab, extra = "") => `<span class="lab k-${kindOfLab(lab)}${extra}" data-tag="${esc(lab)}" title="${esc(labTitle(lab))}">${esc(lab)}</span>`;
 
@@ -2027,7 +2145,7 @@ const EXAMPLES = {
     ["ひとのこ", "Old Japanese in kana: katakana = kō, hiragana = otsu, dakuten = voiced → structural types and paradigms"],
   ],
   tok: [
-    ["id=L050083", "by lemma ID (pana 'flower'). Easier: type pana or flower in “Examples of a word” above. Compound lemmas work too (L050395 sakurapana)"],
+    ["id=L050083", "by lemma ID (pana 'flower'). Easier: type pana or flower under “Word”. Compound lemmas work too (L050395 sakurapana)"],
     ["[id=L050083 & !cid~.]", "leave out parts of compounds (pana in sakurapana etc.)"],
     ["anyid=L050395", "the parts of the compound sakurapana (sakura and pana)"],
     ["[lemma:ki & lpos:auxiliary]", "the past auxiliary ki (by lemma and part of speech)"],
@@ -2066,11 +2184,15 @@ const EXAMPLES = {
   tr: [["kwopwi", "transliteration string (regex)"], ["\\bko\\b", "the word ko on its own"], ["si$", "si at the end of a poem"]],
   mg: [["鴨", "a character of the original script"], ["^八隅知之", "八隅知之 at the start of a segment"]],
 };
+const HELP_OJ = q => !/[\u4e00-\u9fff]/.test(q) && /^(pito no|[ぁ-ゖァ-ヶ]+)$/.test(q);
+EXAMPLES.wd = [["pana", EN ? "a form in ONCOJ transliteration; the matching dictionary entries are offered above the results" : "ONCOJ の転写．結果の上に，当たる見出し語も出る"], ...EXAMPLES.nl.filter(([q]) => HELP_OJ(q)), ["花", EN ? "kanji in the original text" : "漢字だけなら万葉仮名の原文から探す"], ["行く", EN ? "kanji with okurigana: the matching entry" : "漢字と送り仮名なら，合う見出し語の用例"], ["-ki-", EN ? "auxiliaries and affixes" : "助動詞・接辞"], ["flower", EN ? "an English gloss" : "英語の語釈"], ["L050083", EN ? "a dictionary number" : "見出し番号"]];
+EXAMPLES.nl = [...EXAMPLES.nl.filter(([q]) => !HELP_OJ(q)), EN ? ["raising", "a syntactic term: its meaning and the related constructions"] : ["スクランブリング", "統語論の用語．意味と，関係する構文が出る"]];
 function helpHTML(mode){
   const ex = `<div class="ex">` + EXAMPLES[mode].map(([q, d]) => `<code data-q="${esc(q)}">${esc(q)}</code><span>${esc(d)}</span>`).join("") + `</div>`;
-  if (mode === "nl") return `<p>Describe a tree configuration in plain English (head first: “verb inside relative clause”, “main clause containing focus particle and ending in adnominal”). Japanese phrases (関係節の中の動詞) also work.
-    The reading and the resulting structure query are shown, so you can check and edit them (“Open as a structure query”).
-    An Old Japanese form alone (<code>pito no</code> in ONCOJ transliteration, or kana such as <code>ヒとの</code>: katakana = kō or no distinction, hiragana = otsu, dakuten = voiced, katakana エ = ye and hiragana え = e after their source characters; hiragana へ is displayed in the box as the hentaigana 𛂳, derived from 倍, to tell it from katakana ヘ) shows its examples and how it is represented in the trees (structural types and paradigms).</p>
+  if (mode === "wd") return `<p>${EN ? "Type a word in one script. Choose an entry from the list to see all its examples whatever the inflection; press Search to look for the form as typed. In kana, katakana = kō or no distinction, hiragana = otsu, dakuten = voiced; katakana エ = ye and hiragana え = e. Hiragana へ is shown in the box as the hentaigana 𛂳 to tell it from katakana ヘ. If the word is not found but it is a grammatical term, it is read as a term."
+    : "語を一つの文字の種類で書く．候補から見出し語を選ぶと，活用形を問わずその語の用例が出る．そのまま検索すると，打った語形を探す．かなでは片仮名を甲類か甲乙の区別のない音節，平仮名を乙類として読み，濁点はそのまま濁音とする．エは字源に従い，片仮名の エ をヤ行エ ye，平仮名の え をア行エ e とする．平仮名の へ は片仮名の ヘ と見分けにくいので，入力欄では倍を字源とする変体仮名 𛂳 で表示する．語として見つからず，文法用語にあるときは，用語として読む．"}</p>` + ex;
+  if (mode === "nl") return `<p>${EN ? "Type the name of a construction or a grammatical term, or combine them (head first: “verb inside relative clause”). The reading and the resulting structure query are shown after the search and can be opened and edited. Old Japanese forms can be mixed in; put kana forms in 「」."
+    : "構文の名前か文法用語を書く．「関係節の中の動詞」のように組み合わせてもよい．検索すると解釈と構造検索の式が出るので，開いてそのまま直せる．上代語の語形をまぜるときは，ローマ字で書くか，かなを「」で囲む．"}</p>`+`
     <table><tr><td>clauses</td><td>main clause, relative clause, adverbial clause, nominalized clause, embedded clause, purpose clause, argument clause, internally headed relative clause, pillow word modification, reduplication, right dislocation, clause</td></tr>
     <tr><td>phrases</td><td>noun phrase, particle phrase, coordinated phrase; subject, object, indirect object, predicate, vocative, goal, source, path, agent, experiencer, preface, pivot word</td></tr>
     <tr><td>words</td><td>verb, adjective, noun, place name, personal name, pronoun, adverb, numeral, pillow word, auxiliary, copula, particle, case particle, focus particle, topic particle, final particle, conjunctional particle, restrictive particle, prefix, suffix</td></tr>
@@ -2088,7 +2210,7 @@ function helpHTML(mode){
     <table><tr><td><code>:</code></td><td>full match (regex; the whole value must match: <code>VB.*</code> = starting with VB)</td></tr>
     <tr><td><code>~</code></td><td>partial match (regex; anywhere in the value)</td></tr>
     <tr><td><code>=</code></td><td>literal match (no regex; for values containing <code>.</code> or <code>?</code>)</td></tr>
-    <tr><td><code>#</code></td><td>contains all tag components (<code>pos#VAX+ADN</code> = VAX-SPST-ADN, VAX-NEG-ADN …; tag attributes only)</td></tr></table>
+    <tr><td><code>#</code></td><td>contains all tag components (<code>pos#VAX+ADN</code> = VAX-SPST-ADN, VAX-NEG-ADN …; tag attributes only). Join alternatives with <code>|</code>: <code>pos#ADN|ADC</code>. </td></tr></table>
     <table>${Object.entries(FIELDS).map(([k, v]) => `<tr><td><code>${k}</code></td><td>${esc(v.ja)}</td></tr>`).join("")}</table>
     <p>Tags and lexicon values are case-insensitive. Forms are normalized by the kō/otsu and voicing checkboxes before matching (the query too).
     While you type, the reading of the query and the tags/lemmas each condition matches are shown below. Attributes and tags are suggested as you type (↑↓ and Enter/Tab).</p>` + ex;
@@ -2126,6 +2248,7 @@ function setMode(){
   $("#j-oneseg-l").style.display = m === "tok" ? "" : "none";
   $("#j-nows-l").style.display = m === "tr" ? "" : "none";
   $("#jq").placeholder = {nl:"e.g. verb inside relative clause / subject particle phrase / pito no / ヒとのコ", tok:"e.g. [lemma:ki & lpos:auxiliary] / pos#VB in#REL / ka *{0,3} mo", st:"e.g. IP-REL <- #VB+ADN / PP-SBJ < P-CASE-GEN", tr:"e.g. kwopwi / si$", mg:"e.g. 鴨 / ^八隅知之"}[m];
+  qSync(); qFilterSum();
   explainQuery();
 }
 
@@ -2151,12 +2274,12 @@ function condPhrase(c){
   const f = esc(FIELDS[c.field].ja.split("．")[0].replace(/（.*）$/, "")), v = `<code>${esc(c.val)}</code>`;
   const op = c.op === ":" && FIELDS[c.field].partial ? "~" : c.op;
   const s = op === ":" ? `${f} fully matches ${v} (regex)` : op === "~" ? `${f} contains ${v} (regex)`
-    : op === "=" ? `${f} is literally ${v}` : `${f} contains all of the components ${c.val.split("+").map(x => `<code>${esc(x)}</code>`).join(" + ")}`;
+    : op === "=" ? `${f} is literally ${v}` : `${f} contains all of the components ${c.val.split("+").map(x => x.split("|").map(y => `<code>${esc(y)}</code>`).join(EN ? " or " : " か ")).join(" + ")}`;
   return c.neg ? `<b>NOT</b> [${s}]` : s;
 }
 function explainQuery(){
   const box = $("#jexplain"), q = $("#jq").value.trim(), m = $("#jmode").value;
-  if (!q || !ON){ box.className = "explain"; return; }
+  if (!q || !ON || ((m === "wd" || m === "nl") && Q_DONE === m + "\t" + q)){ box.className = "explain"; return; }
   let html = "";
   try {
     if (m === "tok"){
@@ -2182,12 +2305,14 @@ function explainQuery(){
         html += hit.length ? `<div class="pv">${esc(gsrc)} → ${hit.length} types: ${hit.slice(0, 12).map(([k, v]) => `<span title="${esc(labTitle(k))}">${esc(k)}</span> ${fmt(v)}`).join("，")}${hit.length > 12 ? " …" : ""}</div>`
           : `<div class="pv"><span class="warn">no label matches ${esc(gsrc)}.</span>${suggestFix({field:"pos", val:gsrc})}</div>`;
       }
-    } else if (m === "nl"){
-      const r = nlParse(q);
+    } else if (m === "nl" || m === "wd"){
+      const LQ = lemQueryId();
+      if (LQ){ const e = ON.lex[LQ.id]; box.innerHTML = `<div class="u">${EN ? "dictionary entry" : "見出し語"} <b>${esc(e ? e[0] : LQ.id)}</b>　${esc(e ? e[2] : "")}</div>`; box.className = "explain on"; return; }
+      const r = qRead(q, m);
+      if (r.kind === "term"){ box.innerHTML = termHTML(r.term); box.className = "explain on"; return; }
       if (r.kind === "none"){ box.innerHTML = `<div class="u warn">${esc(r.read)}</div>`; box.className = "explain on"; return; }
       html = `<div class="u"><b>Reading</b>  ${esc(r.read)}</div><div class="u"><b>Query</b>  <code>${esc(r.q)}</code> (${r.kind === "st" ? "structure" : r.kind === "tok" ? "word sequence" : r.kind === "mg" ? "man'yōgana original" : "transliteration"})</div>`;
       if (r.warn && r.warn.length) html += `<div class="u warn">Could not read: ${r.warn.map(esc).join(", ")}</div>`;
-      if (r.kind === "st"){ ON_REF.ON = ON; const e = parseStruct(r.q, jopts()); html += `<div class="pv">${describeStruct(e)}</div>`; }
     } else {
       new RegExp(m === "tr" ? normPhonRe(q, jopts()) : q);
       html = `<div class="u">search the ${m === "tr" ? "transliteration" : "original script"} with the regex <code>${esc(m === "tr" ? normPhonRe(q, jopts()) : q)}</code></div>`;
@@ -2272,6 +2397,59 @@ function sugKey(ev){
   else if (ev.key === "Escape") box.style.display = "none";
 }
 
+/* ---------------- 語形の検索：助動詞などの付いた形を続けて書いても探せるようにする ----------------
+   ONCOJ は apamu を apa・mu の二語に分ける．一つの語（動詞なら助動詞まで）の中では，続けて書いた形とも照合する */
+const WORD_NODE = /^(VB|ADJ|N|PLN|PEN|PRO|ADV|NUM|MK|DVN|COP|P|VAX|XTN|WORD|WH|INTJ|CL)(-|$)/;
+function wordJoin(T){
+  if (T.wj) return T.wj;
+  const j = new Uint8Array(T.toks.length + 1);
+  for (const N of T.nodes){
+    if (N.b - N.a > 1 && WORD_NODE.test(N.lab)) for (let k = N.a + 1; k < N.b; k++) j[k] = 1;
+    if (/^XTN/.test(N.lab) && N.a > 0 && N.b > N.a && N.par >= 0){ const c = T.nodes[N.par].ch, p = c[c.indexOf(N.i) - 1]; if (p !== undefined && /^(VB|ADJ|XTN|COP)/.test(T.nodes[p].lab)) j[N.a] = 1; }
+  }
+  return T.wj = j;
+}
+const wordPlain = q => /^[a-z?.]+(\s+[a-z?.]+)*$/.test(q);
+function wordSearch(texts, q, o){
+  if (!wordPlain(q)) return tokSearch(ON, texts, compileTokQuery(q, o), o, {});
+  const W = q.split(/\s+/).map(w => { const re = new RegExp("^(?:" + normPhonRe(w, o) + ")$"); return s => re.test(s); }), mx = Math.max(...q.split(/\s+/).map(w => w.length)) + 2, hits = [];
+  for (const T of texts){
+    const j = wordJoin(T), F = T.toks.map(t => normPhon(t.f, o));
+    const at = (i, k) => { if (k === W.length) return i; let s = "";
+      for (let e = i; e < F.length && (e === i || j[e]); e++){ s += F[e]; if (s.length > mx) break; if (W[k](s)){ const r = at(e + 1, k + 1); if (r > 0) return r; } }
+      return -1; };
+    for (let i = 0; i < F.length; i++){ const e = at(i, 0); if (e > i) hits.push({T, a:i, b:e, nodes:[]}); }
+  }
+  return hits;
+}
+/* 活用形の名前で探したときに，同じ形になるものの内訳と，ONCOJ が別に注釈している近い形を示す */
+const Q_FORMS = [
+  {re:"ADN|ADC|ADI", ja:"連体形", en:"adnominal", parts:[["ADN", "連体形だけの形", "distinct form"], ["ADC", "終止形と同じ形（四段の 行く など）", "same as the conclusive"], ["ADI", "連用形と同じ形（繋辞の の など）", "same as the infinitive"]], more:[]},
+  {re:"CLS|ADC|IFC", ja:"終止形", en:"conclusive", parts:[["CLS", "終止形だけの形", "distinct form"], ["ADC", "連体形と同じ形（四段の 行く など）", "same as the adnominal"], ["IFC", "連用形と同じ形（ラ変の あり など）", "same as the infinitive"]], more:[]},
+  {re:"INF|IFC", ja:"連用形", en:"infinitive", parts:[["INF", "連用形だけの形", "distinct form"], ["IFC", "終止形と同じ形（ラ変の あり など）", "same as the conclusive"]],
+    more:[["過去・完了などの助動詞が付く連用形（ONCOJ では語幹）", "before past and perfective auxiliaries (stem in ONCOJ)", "STM", " . /^VAX-(PRF|SPST|MPST|STV)/"], ["て の付いた形", "with -te", "GER", ""], ["つつ の付いた形", "with -tutu", "CTT", ""]]},
+  {re:"EXC", ja:"已然形", en:"exclamatory", parts:[], more:[["ば の付いた形", "with -ba", "PRV", ""], ["ど・ども の付いた形", "with -do, -domo", "CSS", ""]]},
+];
+/* 未然形は ONCOJ の成分にないので，む・ず・まし などの前の語幹と，ば・じ・な の付いた形とを合わせて探す */
+const isMzn = ch => !ch.q && ch.c.includes("MZN");
+const mznQ = (ch, spec) => { const c = ch.c.filter(x => x !== "MZN"); return `(${spec({...ch, c:[...c, "STM"]})} . /^VAX-(NEG|CJR|SJV|PASS|CTV|RSP)/ || ${spec({...ch, c:[...c, "CND|NGC|OPT"]})})`; };
+function qFormNote(NL, add){
+  if (!NL || NL.kind !== "st") return;
+  for (const f of Q_FORMS){
+    const key = new RegExp("(pos#(?:[A-Z0-9]+\\+)*)" + f.re.replace(/\|/g, "\\|") + "(?=[\\]+ ])");
+    if (!key.test(NL.q)) continue;
+    const o = jopts(), T = textFilter(), cnt = q => { try { return structSearch(ON, T, parseStruct(q, o)).length; } catch (e) { return 0; } };
+    const ps = f.parts.map(([c, ja, en]) => { const q = NL.q.replace(key, "$1" + c); return {q, t:EN ? en : ja, n:cnt(q)}; }).filter(x => x.n);
+    const one = /^(?:\/[^\/\s]+\/)?\[pos#[A-Z0-9|+]+\]$/.test(NL.q);   // 一つの節点だけの式
+    const ms = one ? f.more.map(([ja, en, c, tail]) => { const q = NL.q.replace(key, "$1" + c) + tail; return {q, t:EN ? en : ja, n:cnt(q)}; }).filter(x => x.n) : [];
+    const row = (h, xs) => xs.length ? `<div class="meta">${h}</div><div class="rgq">` + xs.map(x => `<button type="button" data-fq="${esc(x.q)}">${esc(x.t)} <span class="rgn">${fmt(x.n)}</span></button>`).join("") + `</div>` : "";
+    const h = row(EN ? `Breakdown of the ${f.en}` : `${f.ja}の内訳（同じ形のものは，どちらの活用形で探しても出る）`, ps.length > 1 ? ps : []) + row(EN ? "Annotated separately in ONCOJ" : "ONCOJ が別の形として注釈しているもの", ms);
+    if (!h) continue;
+    const d = add(h, "catterm");
+    d.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => { $("#jmode").value = "st"; setMode(); $("#jq").value = b.dataset.fq; explainQuery(); oncojSearch(); });
+  }
+}
+
 /* ---------------- ことば（日本語・上代語）を式に読みかえる ---------------- */
 /* 語：base（基本カテゴリー）と comps（成分）．base だけ・comps だけでもよい */
 const NL_TERMS = {
@@ -2284,7 +2462,7 @@ const NL_TERMS = {
   "枕詞":{b:"MK"}, "助動詞":{b:"VAX"}, "繋辞":{b:"COP"}, "コピュラ":{b:"COP"}, "形容詞語尾":{b:"ACP"}, "助詞":{b:"P"}, "格助詞":{b:"P", c:["CASE"]},
   "係助詞":{b:"P", c:["FOC"]}, "終助詞":{b:"P", c:["FNL"]}, "接続助詞":{b:"P", c:["CONN"]}, "副助詞":{b:"P", c:["RES"]}, "間投助詞":{b:"P", c:["INTJ"]},
   "補文標識":{b:"P", c:["COMP"]}, "接頭辞":{b:"PFX"}, "接尾辞":{b:"SFX"}, "感動詞":{b:"INTJ"}, "助数詞":{b:"CL"},
-  "連体形":{c:["ADN"]}, "連用形":{c:["INF"]}, "終止形":{c:["CLS"]}, "已然形":{c:["EXC"]}, "命令形":{c:["IMP"]}, "語幹":{c:["STM"]}, "条件形":{c:["CND"]},
+  "連体形":{c:["ADN|ADC|ADI"]}, "連用形":{c:["INF|IFC"]}, "終止形":{c:["CLS|ADC|IFC"]}, "未然形":{c:["MZN"]}, "已然形":{c:["EXC"]}, "命令形":{c:["IMP"]}, "語幹":{c:["STM"]}, "条件形":{c:["CND"]},
   "譲歩形":{c:["CSS"]}, "確定条件形":{c:["PRV"]}, "接続形":{c:["GER"]}, "ク語法":{c:["NML"]}, "名詞形":{c:["NML"]}, "願望形":{c:["OPT"]},
   "過去":{c:["SPST"]}, "回想":{c:["MPST"]}, "完了":{c:["PRF"]}, "推量":{c:["CJR"]}, "否定":{c:["NEG"]}, "存続":{c:["STV"]}, "尊敬":{c:["RSP"]},
   "使役":{c:["CTV"]}, "受身":{c:["PASS"]}, "反実仮想":{c:["SJV"]},
@@ -2813,7 +2991,7 @@ const CATALOG = [
 {id:"gerund-te", cat:"sub", ja:["て節", "接続形の節"], en:["gerund clause", "-te clause"], q:"/^IP-ADV/ <= /-GER$/", st:"def", d:"接続形 -te で終わる副詞節", de:"adverbial clause ending in gerund -te", note:"佐佐木 2016 は，忘れて思へや のように，て の節が後ろの動詞のありさまを限定する上代の言い方が，中古の歌にはほぼ受け継がれないとする", noteEn:"Sasaki 2016: te-clauses specifying the manner of the following verb, as in wasurete omope ya, are hardly continued in Early Middle Japanese poetry", src:[["FHRS13", ""], ["Vo09", "6.3.1.1.1"], ["SsR", "第Ⅰ部第六章"]]},
 {id:"te-pa", cat:"sub", ja:["ては"], en:["gerund + pa"], q:"P-TOP\"pa\" , /-GER$/", st:"def", d:"て の直後に pa が続くもの", de:"pa right after a gerund", src:[["ONCOJ", ""]]},
 {id:"te-mo", cat:"sub", ja:["ても"], en:["gerund + mo"], q:"P-TOP\"mo\" , /-GER$/", st:"def", d:"て の直後に mo が続くもの", de:"mo right after a gerund", note:"逆接の仮定と，単に も を添えたものとの区別は注釈にない", noteEn:"concessive and merely additive uses are not distinguished in the annotation", src:[["ONCOJ", ""]]},
-{id:"renyo-chushi", cat:"sub", ja:["連用中止法", "連用中止"], en:["infinitive suspension"], q:"/^IP-ADV/ <= /^VB-INF$/", st:"def", d:"動詞の連用形で終わる副詞節", de:"adverbial clause ending in a verb infinitive", note:"佐佐木 1996 は，中止法の連用形そのものは時を表さず，後ろの述語が時を与えるとする", noteEn:"Sasaki 1996: the infinitive itself carries no tense; the following predicate supplies it", src:[["Vo09", "6.2.2.2.1.1"], ["Oda15", "連用形中止法"], ["Ss96", "第Ⅰ部第六章"]]},
+{id:"renyo-chushi", cat:"sub", ja:["連用中止法", "連用中止"], en:["infinitive suspension"], q:"/^IP-ADV/ <= /^VB-(INF|IFC)$/", st:"def", d:"動詞の連用形で終わる副詞節", de:"adverbial clause ending in a verb infinitive", note:"佐佐木 1996 は，中止法の連用形そのものは時を表さず，後ろの述語が時を与えるとする", noteEn:"Sasaki 1996: the infinitive itself carries no tense; the following predicate supplies it", src:[["Vo09", "6.2.2.2.1.1"], ["Oda15", "連用形中止法"], ["Ss96", "第Ⅰ部第六章"]]},
 {id:"monowo", cat:"sub", ja:["ものを", "もの・ものを", "逆接の ものを"], en:["monowo"], q:"P-CONN[id=L000516 & phon~^mono(wo)?$]", st:"def", d:"接続助詞 mono・monowo．ものから・ものゆゑ は別の項目", de:"conjunctional mono, monowo; monokara and monoyuwe have their own entries", note:"青野 2025 は，まし を あらむを の活用し直しから生じたとし，それにつれて を が のに の意の接続助詞に変わったとみる", noteEn:"Aono 2025 derives masi from a re-inflection of aramu wo, with wo becoming a concessive conjunction in the process", src:[["Yg78", ""], ["Vo09", "8.2–8.3"], ["Oda15", "ものの・ものから・ものを・ものゆゑ"], ["Ao25", "第二部第三章"]]},
 {id:"yuwe", cat:"sub", ja:["ゆゑに"], en:["yuwe(ni)"], q:"P-CONN[id=L000539]", st:"def", d:"接続助詞 yuwe・yuweni", de:"conjunctional yuwe(ni)", src:[["Oda15", "ゆゑ"]]},
 {id:"nape", cat:"sub", ja:["なへに"], en:["nape(ni)"], q:"P-CONN[id=L000542]", st:"def", d:"接続助詞 nape・napeni", de:"conjunctional nape(ni)", src:[["Vo09", "8.4"], ["Oda15", "なへ（に）"]]},
@@ -3510,6 +3688,7 @@ function namedSel(e){
   return s;
 }
 const namedQ = e => e.st === "none" ? "/^$/" : e.qf ? e.qf(namedSel(e)) : e.q;
+const NL_AUXC = /^(SPST|MPST|PRF|CJR|NEG|STV|RSP|CTV|PASS|SJV)$/, NL_INFL = /^(ADN|CLS|INF|EXC|IMP|STM|GER|PRV|CND|CSS|CTT|NML|OPT|MZN)\b/;
 const NL_ORS = ["または", "あるいは", "もしくは"];
 const KANA_ONLY_RE = /^[ぁ-ゖァ-ヶー…〜～・\s]+$/u;
 /* 片仮名と平仮名を区別せずに名前を引く（ミ語法＝み語法）．字数は変わらない */
@@ -3607,7 +3786,7 @@ const NLE_TERMS = {
   "case particle":{b:"P", c:["CASE"]}, "focus particle":{b:"P", c:["FOC"]}, "topic particle":{b:"P", c:["TOP"]}, "final particle":{b:"P", c:["FNL"]},
   "conjunctional particle":{b:"P", c:["CONN"]}, "restrictive particle":{b:"P", c:["RES"]}, "particle":{b:"P"}, "prefix":{b:"PFX"}, "suffix":{b:"SFX"},
   "interjection":{b:"INTJ"}, "classifier":{b:"CL"},
-  "adnominal":{c:["ADN"]}, "infinitive":{c:["INF"]}, "conclusive":{c:["CLS"]}, "exclamatory":{c:["EXC"]}, "imperative":{c:["IMP"]}, "stem":{c:["STM"]},
+  "adnominal":{c:["ADN|ADC|ADI"]}, "infinitive":{c:["INF|IFC"]}, "conclusive":{c:["CLS|ADC|IFC"]}, "irrealis":{c:["MZN"]}, "exclamatory":{c:["EXC"]}, "imperative":{c:["IMP"]}, "stem":{c:["STM"]},
   "conditional":{c:["CND"]}, "concessive":{c:["CSS"]}, "provisional":{c:["PRV"]}, "gerund":{c:["GER"]}, "nominal form":{c:["NML"]}, "optative":{c:["OPT"]},
   "simple past":{c:["SPST"]}, "modal past":{c:["MPST"]}, "past":{c:["SPST"]}, "perfective":{c:["PRF"]}, "conjectural":{c:["CJR"]}, "negative":{c:["NEG"]},
   "stative":{c:["STV"]}, "honorific":{c:["RSP"]}, "respect":{c:["RSP"]}, "causative":{c:["CTV"]}, "passive":{c:["PASS"]}, "subjunctive":{c:["SJV"]},
@@ -3648,7 +3827,7 @@ function nlParseEn(src){
   const groups = [[]]; toks.forEach(x => { if (x.and) groups.push([]); else groups[groups.length - 1].push(x); });
   const chunkOf = arr => { const ch = {terms:[], b:null, c:[], form:null}; arr.forEach(x => { if (x.or){ (ch.alts = ch.alts || []).push({b:ch.b, c:ch.c, form:ch.form, q:ch.q}); Object.assign(ch, {b:null, c:[], form:null, q:undefined}); ch.terms.push("or"); } else if (x.q){ ch.q = x.q; ch.terms.push(x.term); } else if (x.term){ if (x.b) ch.b = x.b; if (x.c) ch.c.push(...x.c); ch.terms.push(x.term); } else if (x.form){ ch.form = x.form; ch.terms.push(x.form); } }); return ch; };
   const spec = ch => ch.alts && ch.alts.length ? `(${[...ch.alts, ch].map(spec1).join(" || ")})` : spec1(ch);
-  const spec1 = ch => { if (ch.q) return /\s/.test(ch.q) ? `(${ch.q})` : ch.q; const base = ch.b ? `/^${ch.b}(-|$)/` : ""; const conds = []; if (ch.c.length) conds.push(`pos#${ch.c.join("+")}`); if (ch.form) conds.push(`phon=${ch.form}`);
+  const spec1 = ch => { if (isMzn(ch)) return mznQ(ch, spec1); if (ch.q) return /\s/.test(ch.q) ? `(${ch.q})` : ch.q; const base = ch.b ? `/^${ch.b}(-|$)/` : ""; const conds = []; if (ch.c.length) conds.push(`pos#${ch.c.join("+")}`); if (ch.form) conds.push(`phon=${ch.form}`);
     return (!base && !conds.length) ? "*" : base + (conds.length ? `[${conds.join(" & ")}]` : ""); };
   const seg = arr => { const out = [[]], rs = []; arr.forEach(x => { if (x.rel){ rs.push(x.rel); out.push([]); } else out[out.length - 1].push(x); }); return {chunks:out.map(chunkOf), rs}; };
   const build = (chunks, rs, k) => { if (k === chunks.length - 1) return [spec(chunks[k]), chunks[k].terms.join(" ") || "anything"];
@@ -3668,8 +3847,9 @@ function nlParseEn(src){
   return {kind:"st", q, read, warn, named};
 }
 /* 日本語の文を読んで {kind:"st"|"tok"|"tr", q, read, warn} を返す */
-function nlParse(src){
-  if (!/[\u3040-\u30ff\u3400-\u9fff]/.test(src) && nleDetect(src)) return nlParseEn(src);
+/* word が真なら，文法用語とみなさず上代語の語形としてだけ読む */
+function nlParse(src, word = false){
+  if (!word && !/[\u3040-\u30ff\u3400-\u9fff]/.test(src) && nleDetect(src)) return nlParseEn(src);
   let s = src.trim().replace(/[。．、，？！!]/g, " ").replace(/(を|の)?(探す|検索|用例|例)$/g, "").trim();
   if (/^[A-Za-z\s'?*-]+$/.test(s)) s = s.toLowerCase();   // 転写は小文字
   // 見出し番号（L000002，L000006a）だけを並べたときは，その見出しの用例を引く
@@ -3680,13 +3860,13 @@ function nlParse(src){
       warn:unk.length ? [(EN ? "no such dictionary number: " : "辞書にない番号：") + unk.join(" ")] : []};
   }
   const sF = kfold(s);
-  const kx = NL_NAMED_KANA.get(sF);
+  const kx = !word && NL_NAMED_KANA.get(sF);
   if (kx) return kx.st === "none" ? namedNone([kx], s) : {kind:"st", q:namedQ(kx), read:`${s}：${kx.d}`, warn:[], named:[kx]};
   /* 文法用語・構文の名前・関係を表すことばのどれかを含むか．含むものは語としてではなく文として読む */
-  const hasNL = NL_RELS.some(([w]) => s.includes(w)) || Object.keys(NL_TERMS).some(w => s.includes(w)) || NL_NAMED_JA.some(([w]) => sF.includes(w));
+  const hasNL = !word && (NL_RELS.some(([w]) => s.includes(w)) || Object.keys(NL_TERMS).some(w => s.includes(w)) || NL_NAMED_JA.some(([w]) => sF.includes(w)));
   const ojOnly = /^[a-z\s'?*]+$/.test(s), kanaOnly = kanaInputOnly(s) && !hasNL;
   { /* 大文字やハイフンを含む構文名（OSV，-kar-）は，語の転写より先に見る */
-    const s1 = src.trim(), nx = /[A-Z-]/.test(s1) && NL_NAMED_JA.find(([, , w]) => w === s1);
+    const s1 = src.trim(), nx = !word && /[A-Z-]/.test(s1) && NL_NAMED_JA.find(([, , w]) => w === s1);
     if (nx) return nx[1].st === "none" ? namedNone([nx[1]], s1) : {kind:"st", q:namedQ(nx[1]), read:`${s1}：${nx[1].d}`, warn:[], named:[nx[1]]};
   }
   if (/^-[a-z]+-?$|^[a-z]+-$/.test(s)){   // -ki-：助動詞・接辞の見出し
@@ -3712,6 +3892,7 @@ function nlParse(src){
     const k = kanaToOJ(s);
     return {kind:"tr", q:k.re, read:EN ? `kana “${s}” → ${k.ro}: katakana = kō or no distinction, hiragana = otsu, dakuten = voiced; word boundaries ignored` : `かな「${s}」→ ${k.ro}．片仮名は甲類か区別のない音節，平仮名は乙類，濁点は濁音として読み，語の切れ目は問わない`, opts:{nows:true}};
   }
+  if (word) return {kind:"none", q:"", warn:[], read:EN ? `Could not read “${src.trim()}” as a word. Write it in romanization (pana), kana (ハナ) or kanji (花, 行く) alone.` : `「${src.trim()}」を語として解釈できませんでした．ローマ字（pana）・かな（ハナ）・漢字（花，行く）のどれか一つで書いてください．`};
   // 字句に分ける
   const toks = [], warn = [];
   const terms = Object.keys(NL_TERMS).sort((a, b) => b.length - a.length);
@@ -3776,7 +3957,7 @@ function nlParse(src){
     if (x.no){
       // 「の」：次が成分だけで前に base があれば，または前が成分だけで次に base があればまとめる
       const nx = toks[k + 1] || {}, ch = cur();
-      const mergeable = !nx.q && !ch.q && ((nx.term && !nx.b && (ch.b || ch.form)) || (nx.term && nx.b && !ch.b && !ch.form && ch.c.length));
+      const mergeable = !nx.q && !ch.q && ((nx.term && !nx.b && !ch.b && !ch.form && ch.c.length && ch.c.every(c => NL_AUXC.test(c)) && nx.c && nx.c.every(c => NL_INFL.test(c))) || (nx.term && !nx.b && (ch.b || ch.form)) || (nx.term && nx.b && !ch.b && !ch.form && ch.c.length));
       if (!mergeable && !empty(ch)){ rels.push(">>"); coords.push(false); chunks.push({terms:[], b:null, c:[], form:null}); }
       continue;
     }
@@ -3793,6 +3974,7 @@ function nlParse(src){
   if (chunks.some(empty)) return fail();
   const spec = ch => ch.alts && ch.alts.length ? `(${[...ch.alts, ch].map(spec1).join(" || ")})` : spec1(ch);
   const spec1 = ch => {
+    if (isMzn(ch)) return mznQ(ch, spec1);
     if (ch.q) return /\s/.test(ch.q) ? `(${ch.q})` : ch.q;
     let base = ch.b ? `/^${ch.b}(-|$)/` : "";
     const conds = [];
@@ -3893,25 +4075,20 @@ function oncojSearch(ev){
   ev && ev.preventDefault();
   $("#jsug").style.display = "none";
   const q = $("#jq").value.trim(), mode = $("#jmode").value, st = $("#jstat"), o = jopts();
-  if ((!q || lemDirty) && $("#jlem").value.trim()){   // 見出し語の欄だけを入れたとき，または見出し語の欄を書きかえて［検索］を押したとき
-    const lq = $("#jlem").value.trim(), m = lq.match(/(L\d{6}[a-z]*)$/i);
-    if (m && ON.lex[normLid(m[1])]){ runLemma(normLid(m[1])); return; }
-    const c = lemCands(ON, lq, 1); if (c.length){ runLemma(c[0].id); return; }
-    st.textContent = EN ? `No dictionary entry found for “${lq}”.` : `「${lq}」に該当する見出し語はありません．`; return;
-  }
   if (!q){ st.textContent = "Please enter a query."; return; }
   let texts = [], t0 = performance.now();
   let hits = [];
   let NL = null;
   try {
     texts = textFilter();
-    if (mode === "nl"){
-      NL = nlParse(q);
-      if (NL.kind === "none") hits = [];
+    const LQ = lemQueryId();
+    if ((mode === "nl" || mode === "wd") && !LQ){
+      NL = qRead(q, mode);
+      if (NL.kind === "none" || NL.kind === "term") hits = [];
       else if (NL.kind === "st"){ ON_REF.ON = ON; hits = structSearch(ON, texts, parseStruct(NL.q, o)); }
       else if (NL.kind === "tok"){   // 見出し番号一つなら，複合語全体の見出しも引けるようにノードで探す
         const one = /^\[id=(L\d{6}[a-z]*)\]$/.exec(NL.q);
-        hits = one ? lemSearch(texts, one[1], true) : tokSearch(ON, texts, compileTokQuery(NL.q, o), o, {});
+        hits = one ? lemSearch(texts, one[1], true) : wordSearch(texts, NL.q, o);
       }
       else if (NL.kind === "mg") hits = mgSearch(texts, new RegExp(NL.q));
       else {
@@ -3920,24 +4097,24 @@ function oncojSearch(ev){
         if (!hits.length && !o.ko) NL.koAlt = trSearch(texts, new RegExp(normPhonRe(NL.q, {...o, ko:true}), "g"), {...o, ko:true}, true).length;
       }
       if (!hits.length && NL.kind === "st" && NL.kana && !o.ko) NL.koAlt = structSearch(ON, texts, parseStruct(NL.q, {...o, ko:true})).length;
-      if (NL.kind !== "st") $("#jview").value = "pat";
     }
-    const LQ = lemQueryId();
-    if (mode === "nl"){}
+    if (NL){}
     else if (LQ) hits = lemSearch(texts, LQ.id, LQ.any);
     else if (mode === "tok") hits = tokSearch(ON, texts, compileTokQuery(q, o), o, {oneSeg:$("#j-oneseg").checked});
     else if (mode === "st"){ ON_REF.ON = ON; hits = structSearch(ON, texts, parseStruct(q, o)); }
     else if (mode === "tr") hits = trSearch(texts, new RegExp(normPhonRe(q, o), "g"), o, $("#j-nows").checked); else hits = mgSearch(texts, new RegExp(q));
   } catch (e) { st.innerHTML = `<span class="err">Syntax error: ${esc(e.message)}</span>`; explainQuery(); return; }
-  ONHits = hits; ONFilter = null; lemDirty = false;
+  if (!hits.length && qFallback(mode, q, NL)) return;
+  ONHits = hits; ONFilter = null;
   saveHash();
-  { const L = lemQueryId(); if (!L) $("#jlem").value = ""; else { const e = ON.lex[L.id]; $("#jlem").value = e ? `${e[0]} ${L.id}` : L.id; $("#j-incomp").checked = L.any; } }
+  { const L = lemQueryId(); if (L) $("#j-incomp").checked = L.any; }
+  if (mode === "nl" || mode === "wd"){ $("#jexplain").className = "explain"; Q_DONE = mode + "\t" + q; } else Q_DONE = "";
   const ms = Math.round(performance.now() - t0);
   st.innerHTML = `<b>${fmt(hits.length)}</b> hits (<b>${fmt(new Set(hits.map(h => h.T.id)).size)}</b> poems) · ${ms} ms`;
   if (NL) st.innerHTML += `<div class="nlread">Reading: ${esc(NL.read)}  → <code class="mono">${esc(NL.q)}</code> <button type="button" class="sub" id="nlopen">${NL.kind === "st" ? "Open as a structure query" : NL.kind === "tok" ? "Open as a word-sequence query" : NL.kind === "mg" ? "Open as a man'yōgana query" : "Open as a transliteration query"}</button></div>`;
   if ($("#nlopen")) $("#nlopen").onclick = () => { $("#jmode").value = NL.kind; if (NL.opts){ $("#j-nows").checked = true; } setMode(); $("#jq").value = NL.q; explainQuery(); oncojSearch(); };
   $("#jresctl").style.display = hits.length ? "" : "none";
-  if (hits.length && (mode === "tok" || mode === "tr" || mode === "nl") && $("#jview").value === "kwic")
+  if (hits.length && (mode === "tok" || mode === "tr" || (NL && NL.kind !== "st" && NL.kind !== "none")) && $("#jview").value === "kwic")
     st.innerHTML += `　<a class="xref" id="topat" style="color:var(--accent);cursor:pointer">→ How is this represented in the ONCOJ trees? (structural types &amp; paradigms)</a>`;
   if ($("#topat")) $("#topat").onclick = () => { $("#jview").value = "pat"; renderOncoj(); };
   if (NL && NL.named){
@@ -3973,12 +4150,14 @@ function oncojSearch(ev){
       $("#mgvar").onclick = () => { $("#jq").value = q2; explainQuery(); oncojSearch(); };
     }
   }
-  if (NL && NL.kind === "none" && !NL.named) st.innerHTML = `<div class="nlread">${esc(NL.read)}</div>`;
+  if (NL && NL.kind === "term") st.innerHTML = "";
+  else if (NL && NL.kind === "none" && !NL.named) st.innerHTML = `<div class="nlread">${esc(NL.read)}</div>`;
   else if (NL && NL.kind === "none"){
     st.innerHTML = `<div class="nlread">${esc(NL.read)}</div><div class="row"><button type="button" class="sub" id="nlcat">${EN ? "See in the construction catalogue" : "構文目録で見る"}</button><button type="button" class="sub" id="nlreq">${EN ? "Request or discuss a definition" : "定義の追加を申請する"}</button></div>`;
     $("#nlcat").onclick = () => openCatalog(NL.named[0] && NL.named[0].id);
     $("#nlreq").onclick = () => catRequest(NL.named[0]);
   }
+  qAfter(mode, q, NL, hits);
   renderOncoj();
 }
 function hitKey(h, g){
@@ -4092,7 +4271,7 @@ function frKey(r){
 const frHit = r => { const C = r.T.nodes[r.c]; return {T:r.T, a:C.a, b:C.b, node:r.c, nodes:[r.c]}; };
 function frShowHits(rows, label){
   ONHits = rows.map(frHit); ONFilter = null;
-  $("#jq").value = ""; $("#jlem").value = "";
+  $("#jq").value = "";
   switchSub("j-search"); closeDetail();
   $("#jview").value = "kwic";
   $("#jstat").innerHTML = `<b>${fmt(ONHits.length)}</b> ${EN ? "clauses" : "節"}・<b>${fmt(new Set(ONHits.map(h => h.T.id)).size)}</b> ${EN ? "poems" : "首"}<div class="nlread">${esc(label)}</div>`;
@@ -4432,14 +4611,14 @@ function grBindFind(){ $("#grfres").querySelectorAll("[data-gch]").forEach(tr =>
    まとまり：VB・ADJ で始まるノードのうち，親が同じ種類でないもの．後ろに続く XTN（らむ・らし・べし など）も含める．
    結び付きの強さ：ある語のまとまりのうちその特徴をもつものの割合を，同じ品詞のまとまり全体での割合で割った値（O/E）と，
    対数尤度比 G² で並べる */
-const MX_FORM = EN ? {STM:"stem", INF:"infinitive", CLS:"conclusive", ADN:"adnominal", ADC:"adnominal/conclusive", ADI:"adnominal/infinitive", IFC:"infinitive/conclusive", EXC:"exclamatory (izen)", IMP:"imperative", GER:"gerund (-te)", PRV:"provisional (-eba)", CND:"conditional (-aba)", CSS:"concessive (-edo)", CTT:"continuative (-tutu)", NML:"nominal (-aku)", OPT:"optative", NGC:"negative conjectural (-zi)"}
-  : {STM:"語幹", INF:"連用形", CLS:"終止形", ADN:"連体形", ADC:"終止・連体形", ADI:"連体・連用形", IFC:"連用・終止形", EXC:"已然形", IMP:"命令形", GER:"接続形（て）", PRV:"已然形＋ば", CND:"未然形＋ば", CSS:"已然形＋ど・ども", CTT:"つつ", NML:"ク語法", OPT:"願望形", NGC:"じ"};
+const MX_FORM = EN ? {STM:"stem", INF:"infinitive", CLS:"conclusive", ADN:"adnominal", ADC:"(conclusive = adnominal)", ADI:"(adnominal = infinitive)", IFC:"(infinitive = conclusive)", EXC:"exclamatory (izen)", IMP:"imperative", GER:"gerund (-te)", PRV:"provisional (-eba)", CND:"conditional (-aba)", CSS:"concessive (-edo)", CTT:"continuative (-tutu)", NML:"nominal (-aku)", OPT:"optative", NGC:"negative conjectural (-zi)"}
+  : {STM:"語幹", INF:"連用形", CLS:"終止形", ADN:"連体形", ADC:"（うち 終止・連体が同形）", ADI:"（うち 連体・連用が同形）", IFC:"（うち 連用・終止が同形）", EXC:"已然形", IMP:"命令形", GER:"接続形（て）", PRV:"已然形＋ば", CND:"未然形＋ば", CSS:"已然形＋ど・ども", CTT:"つつ", NML:"ク語法", OPT:"願望形", NGC:"じ"};
 const MX_AUX = EN ? {PRF:"perfective", NEG:"negative", SPST:"past", MPST:"modal past", CJR:"conjectural", STV:"stative", PASS:"passive", CTV:"causative", RSP:"honorific", SJV:"subjunctive", ACP:"adjectival ending", XTN:"auxiliary", PFX:"prefix"}
   : {PRF:"完了", NEG:"打消", SPST:"過去", MPST:"けり", CJR:"推量", STV:"存続", PASS:"受身", CTV:"使役", RSP:"尊敬", SJV:"まし", ACP:"形容詞の語尾", XTN:"助動詞", PFX:"接頭辞"};
 const MX_KINDS = EN ? [["form", "inflected form"], ["aff", "auxiliaries and endings (each)"], ["chain", "string of auxiliaries"], ["pfx", "prefixes"], ["prev", "preceding word"], ["next", "following word"], ["formnext", "form + following word"]]
   : [["form", "活用形"], ["aff", "助動詞・語尾（一つずつ）"], ["chain", "助動詞の並び"], ["pfx", "接頭辞"], ["prev", "前の語"], ["next", "後ろの語"], ["formnext", "活用形＋後ろの語"]];
 let MX = null;
-let MXUI = {inN:false, id:null, kind:"form", val:"", pos:"VB", min:3, ikind:"formnext", ipos:"VB", imin:5, pall:false, rall:false, iall:false, vf:""};
+let MXUI = {inN:false, cmp:true, id:null, kind:"form", val:"", pos:"VB", min:3, ikind:"formnext", ipos:"VB", imin:5, pall:false, rall:false, iall:false, vf:""};
 const MX_TOP = 200, MX_PTOP = 15;   // 既定で出す行数（「すべて表示」で全部）
 function mxDL(name, head, rows){
   const t = [head, ...rows].map(r => r.map(x => String(x ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n");
@@ -4455,40 +4634,68 @@ function mxTokName(T, k){
   const N = T.nodes[t.node], p = N.lab.split("-"), w = N.lem ? mxLemShort(N.lem) : t.f;
   return `${w}〈${p[0] === "VAX" ? (MX_AUX[p[1]] || p[1]) : p[0] === "ACP" || p[0] === "XTN" ? MX_AUX[p[0]] : p[0] === "P" ? p.slice(0, 2).join("-") : p[0]}〉`;
 }
+/* 活用形の名前と ONCOJ の成分．四段の「行く」のように二つの活用形が同じ形になるものは，ONCOJ では別の成分（ADC・ADI・IFC）になる．
+   どちらの名前で探しても出るように，両方の活用形に数える */
+const MX_SYN = {ADC:["CLS", "ADN"], IFC:["INF", "CLS"], ADI:["ADN", "INF"]};
+const mxFormNames = fc => MX_SYN[fc] ? [...MX_SYN[fc].map(x => MX_FORM[x]), MX_FORM[fc]] : [MX_FORM[fc]];
+/* まとまりの中の，見出しをもつ動詞（形容詞）．main は全体を代表する見出し，ほかは複合動詞の後項や補助動詞 */
+function mxHeads(T, U, base){
+  const is = N => N.lem && N.b > N.a && new RegExp("(^|-)" + base + "(-|$)").test(N.lab), all = [], st = [U.i];
+  while (st.length){ const N = T.nodes[st.shift()]; if (is(N)) all.push(N); st.push(...N.ch); }   // 浅いものから
+  let main = all[0];
+  if (!main){ const s2 = [...U.ch]; while (s2.length && !main){ const N = T.nodes[s2.shift()]; if (N.lem && ON.lex[N.lem] && !/^(VAX|ACP|COP|PFX)/.test(N.lab)) main = N; s2.push(...N.ch); } }
+  if (!main) return null;
+  const seen = new Set([main.lem + ":" + main.a]), inner = all.filter(N => { const k = N.lem + ":" + N.a; if (seen.has(k)) return false; seen.add(k); return true; });
+  return {main, inner, starts:[...new Set(all.map(N => N.a))]};
+}
 function mxIndex(){
   if (MX) return MX;
-  MX = {units:[], byLem:new Map(), tots:[{VB:{n:0}, ADJ:{n:0}}, {VB:{n:0}, ADJ:{n:0}}]};
-  for (const T of ON.texts) for (const U of T.nodes){
-    const m = U.lab.match(/^(VB|ADJ)(-|$)/); if (!m || U.b <= U.a) continue;
-    const base = m[1], P = U.par >= 0 ? T.nodes[U.par] : null;
-    if (P && new RegExp("^" + base + "(-|$)").test(P.lab)) continue;
-    let lem = U.lem && ON.lex[U.lem] ? U.lem : null;
-    if (!lem){ const st = [...U.ch]; while (st.length){ const x = st.shift(), N = T.nodes[x]; if (N.lem && N.lab.startsWith(base)){ lem = N.lem; break; } st.push(...N.ch); } }
-    if (!lem) continue;
-    let b = U.b, last = U;
-    if (P){ let i = P.ch.indexOf(U.i) + 1; while (i < P.ch.length && /^XTN/.test(T.nodes[P.ch[i]].lab)){ last = T.nodes[P.ch[i]]; b = Math.max(b, last.b); i++; } }
+  MX = {units:[], byLem:new Map(), tots:{}, surf:new Map()};
+  const add = (T, U, P, base, N, a, b, fc, inner) => {
     const aff = [], pfx = [];
-    for (let k = U.a; k < b; k++){
+    for (let k = a; k < b; k++){
       const L = T.nodes[T.toks[k].node].lab;
       if (/^(VAX|ACP|XTN)/.test(L)) aff.push(mxTokName(T, k));
       else if (/^PFX/.test(L)) pfx.push(mxTokName(T, k));
     }
-    const fc = last.lab.split("-").slice(1).find(x => MX_FORM[x]) || "STM";
-    const u = {T, n:U.i, a:U.a, b, base, lem, inN:!!P && /^(N|PLN|PEN)(-|$)/.test(P.lab), form:MX_FORM[fc], aff, chain:aff.join("＋") || (EN ? "(none)" : "（なし）"), pfx, prev:U.a > 0 ? mxTokName(T, U.a - 1) : (EN ? "(beginning)" : "（歌の頭）"), next:b < T.toks.length ? mxTokName(T, b) : (EN ? "(end)" : "（歌の終わり）")};
-    u.formnext = `${u.form} → ${u.next}`;
+    const forms = mxFormNames(fc), next = b < T.toks.length ? mxTokName(T, b) : (EN ? "(end)" : "（歌の終わり）");
+    const u = {T, n:inner ? N.i : U.i, a, b, base, lem:N.lem, inner, inN:!!P && /^(N|PLN|PEN)(-|$)/.test(P.lab), form:forms, aff, chain:aff.join("＋") || (EN ? "(none)" : "（なし）"), pfx, prev:a > 0 ? mxTokName(T, a - 1) : (EN ? "(beginning)" : "（歌の頭）"), next,
+      formnext:(MX_SYN[fc] ? forms.slice(0, 2) : forms).map(f => `${f} → ${next}`)};
     MX.units.push(u);
-    if (!MX.byLem.has(lem)) MX.byLem.set(lem, []);
-    MX.byLem.get(lem).push(u);
-    for (const tot of u.inN ? [MX.tots[1][base]] : [MX.tots[0][base], MX.tots[1][base]]){
-      tot.n++;
-      for (const [k] of MX_KINDS) for (const v of mxVals(u, k)){ const key = k + "\t" + v; tot[key] = (tot[key] || 0) + 1; }
+    if (!MX.byLem.has(u.lem)) MX.byLem.set(u.lem, []);
+    MX.byLem.get(u.lem).push(u);
+    /* 活用した形 → 見出し．助動詞の並びは途中までの形（yadoreri-si の yadoreri）でも引けるようにする */
+    let s = "";
+    for (let k = a; k < b; k++){ s += T.toks[k].f; if (k + 1 < N.b) continue; const r = roNorm(s); if (!MX.surf.has(r)) MX.surf.set(r, new Set()); MX.surf.get(r).add(u.lem); }
+  };
+  for (const T of ON.texts) for (const U of T.nodes){
+    const m = U.lab.match(/^(?:WH-)?(VB|ADJ)(-|$)/); if (!m || U.b <= U.a) continue;
+    const base = m[1], P = U.par >= 0 ? T.nodes[U.par] : null;
+    if (P && new RegExp("^(WH-)?" + base + "(-|$)").test(P.lab)) continue;
+    const H = mxHeads(T, U, base); if (!H) continue;
+    let b = U.b, last = U;
+    if (P){ let i = P.ch.indexOf(U.i) + 1; while (i < P.ch.length && /^XTN/.test(T.nodes[P.ch[i]].lab)){ last = T.nodes[P.ch[i]]; b = Math.max(b, last.b); i++; } }
+    const fcOf = lab => lab.split("-").slice(1).find(x => MX_FORM[x]) || "STM";
+    add(T, U, P, base, H.main, U.a, b, fcOf(last.lab), false);
+    for (const N of H.inner){
+      const nx = H.starts.filter(x => x >= N.b).sort((x, y) => x - y)[0];
+      if (nx === undefined) add(T, U, P, base, N, N.a, b, fcOf(last.lab), true);   // いちばん後ろの動詞は，全体の活用形をとる
+      else add(T, U, P, base, N, N.a, nx, fcOf(N.lab), true);
     }
   }
   return MX;
 }
-const mxTot = base => MX.tots[MXUI.inN ? 1 : 0][base];
-const mxUs = id => (MX.byLem.get(id) || []).filter(u => MXUI.inN || !u.inN);
-const mxVals = (u, k) => k === "aff" ? [...new Set(u.aff)] : k === "pfx" ? [...new Set(u.pfx)] : [u[k]];
+const mxOk = u => (MXUI.inN || !u.inN) && (MXUI.cmp || !u.inner);
+const mxUs = id => (MX.byLem.get(id) || []).filter(mxOk);
+function mxTot(base){
+  const key = base + (MXUI.inN ? "n" : "") + (MXUI.cmp ? "c" : "");
+  if (MX.tots[key]) return MX.tots[key];
+  const tot = MX.tots[key] = {n:0};
+  for (const u of MX.units){ if (u.base !== base || !mxOk(u)) continue; tot.n++;
+    for (const [k] of MX_KINDS) for (const v of mxVals(u, k)){ const x = k + "\t" + v; tot[x] = (tot[x] || 0) + 1; } }
+  return tot;
+}
+const mxVals = (u, k) => k === "aff" ? [...new Set(u.aff)] : k === "pfx" ? [...new Set(u.pfx)] : Array.isArray(u[k]) ? u[k] : [u[k]];
 function mxG2(a, cl, cf, N){
   const o = [a, cl - a, cf - a, N - cl - cf + a], e = [cl * cf / N, cl * (N - cf) / N, (N - cl) * cf / N, (N - cl) * (N - cf) / N];
   let g = 0; for (let i = 0; i < 4; i++) if (o[i] > 0 && e[i] > 0) g += o[i] * Math.log(o[i] / e[i]);
@@ -4497,7 +4704,7 @@ function mxG2(a, cl, cf, N){
 function mxHits(us, withNext){ return us.map(u => ({T:u.T, a:u.a, b:Math.min(u.T.toks.length, u.b + (withNext ? 1 : 0)), node:u.n, nodes:[u.n]})); }
 function mxShow(us, label, withNext){
   ONHits = mxHits(us, withNext); ONFilter = null;
-  $("#jq").value = ""; $("#jlem").value = "";
+  $("#jq").value = "";
   switchSub("j-search"); closeDetail(); $("#jview").value = "kwic";
   $("#jstat").innerHTML = `<b>${fmt(ONHits.length)}</b> ${EN ? "hits" : "件"}・<b>${fmt(new Set(ONHits.map(h => h.T.id)).size)}</b> ${EN ? "poems" : "首"}<div class="nlread">${esc(label)}</div>`;
   $("#jresctl").style.display = ONHits.length ? "" : "none";
@@ -4550,7 +4757,8 @@ function renderMorph(){
     <h3>${EN ? "Inflection, auxiliaries and neighbours of a verb or adjective" : "動詞・形容詞ごとの活用形・助動詞・前後の語"}</h3>
     <div class="row"><input type="text" id="mxq" placeholder="${EN ? "verb or adjective: form, gloss or ID (e.g. mi / see / L031712a)" : "動詞・形容詞の語形・語釈・番号　例：mi／見る／see／L031712a"}" autocomplete="off" style="flex:1"></div>
     <div id="mxsug" class="frsug"></div>
-    <div class="row frset"><label><input type="checkbox" id="mxinn"${MXUI.inN ? " checked" : ""}>${EN ? "include stems inside compound nouns (momitipa, sirwotape, ...)" : "複合名詞の中の語幹も数える（もみちば・しろたへ など）"}</label></div>
+    <div class="row frset"><label><input type="checkbox" id="mxinn"${MXUI.inN ? " checked" : ""}>${EN ? "include stems inside compound nouns (momitipa, sirwotape, ...)" : "複合名詞の中の語幹も数える（もみちば・しろたへ など）"}</label>
+      <label><input type="checkbox" id="mxcmp"${MXUI.cmp ? " checked" : ""}>${EN ? "count later members of compound verbs and supplementary verbs too (-tamap-, -watar-, ...)" : "複合動詞の後項・補助動詞も数える（〜給ふ・〜渡る など）"}</label></div>
     <div id="mxprof"></div>
   </div>
   <div class="frbox">
@@ -4572,7 +4780,7 @@ function renderMorph(){
   </div>`;
   imeFilter($("#mxq"), v => {
     const c = v.trim() ? lemCands(ON, v, 30).filter(x => mxIndex().byLem.has(x.id)) : [];
-    $("#mxsug").innerHTML = c.slice(0, 12).map(x => `<span class="chip" data-mid="${esc(x.id)}" style="cursor:pointer">${esc(x.e[0].split(" / ")[0])} <span class="meta">${esc(x.e[2].slice(0, 24))}・${fmt(MX.byLem.get(x.id).length)}</span></span>`).join(" ") || (v.trim() ? `<span class="meta">${EN ? "not found as a verb or adjective" : "動詞・形容詞としての用例のある見出しが見つかりません"}</span>` : "");
+    $("#mxsug").innerHTML = c.slice(0, 12).map(x => `<span class="chip" data-mid="${esc(x.id)}" style="cursor:pointer">${esc(x.e[0].split(" / ")[0])} <span class="meta">${esc(x.e[2].slice(0, 24))}・${fmt(mxUs(x.id).length || MX.byLem.get(x.id).length)}</span></span>`).join(" ") || (v.trim() ? `<span class="meta">${EN ? "not found as a verb or adjective" : "動詞・形容詞としての用例のある見出しが見つかりません"}</span>` : "");
     $("#mxsug").querySelectorAll("[data-mid]").forEach(s => s.onclick = () => { MXUI.id = s.dataset.mid; renderMorphProfile(); });
   });
   /* 値の一覧は select にする（datalist はブラウザによって候補が出ない・選べないため）．上の欄で絞り込む */
@@ -4590,7 +4798,7 @@ function renderMorph(){
   $("#mxval").onchange = () => { if ($("#mxval").value) runRev(); };
   $("#mxgo").onclick = runRev;
   $("#mxigo").onclick = () => { MXUI.ikind = $("#mxikind").value; MXUI.ipos = $("#mxipos").value; MXUI.imin = Math.max(2, +$("#mximin").value || 2); MXUI.iall = false; renderMorphIdioms(); };
-  $("#mxinn").onchange = e => { MXUI.inN = e.target.checked; fillVals(); renderMorphProfile(); if ($("#mxrev").innerHTML) renderMorphRev(); if ($("#mxidi").innerHTML) renderMorphIdioms(); };
+  $("#mxinn").onchange = $("#mxcmp").onchange = () => { MXUI.inN = $("#mxinn").checked; MXUI.cmp = $("#mxcmp").checked; fillVals(); renderMorphProfile(); if ($("#mxrev").innerHTML) renderMorphRev(); if ($("#mxidi").innerHTML) renderMorphIdioms(); };
   fillVals();
   renderMorphProfile();
 }
@@ -4602,11 +4810,14 @@ function renderMorphProfile(){
   const id = MXUI.id;
   if (!id){ box.innerHTML = `<div class="note">${EN ? "Type a verb or adjective above, or open this from the card of a word in the search results." : "上の欄に動詞・形容詞を入れて選ぶか，用例検索の見出し情報から開いてください．"}</div>`; return; }
   mxIndex(); const us = mxUs(id), e = ON.lex[id], n = us.length;
-  if (!n){ box.innerHTML = `<div class="note">${EN ? "No occurrences as a verb or adjective." : "動詞・形容詞としての用例がありません．"}</div>`; return; }
-  const base = us[0].base, tot = mxTot(base);
+  const hid = (MX.byLem.get(id) || []).filter(u => !mxOk(u)), hidN = hid.filter(u => u.inN).length, hidT = hid.length ? (EN ? `not counted: ${[hidN ? `${fmt(hidN)} inside compound nouns` : "", hid.length - hidN ? `${fmt(hid.length - hidN)} as a later member of a compound verb` : ""].filter(Boolean).join(", ")}` : `数えていないもの：${[hidN ? `複合名詞の中 ${fmt(hidN)}` : "", hid.length - hidN ? `複合動詞の後項・補助動詞 ${fmt(hid.length - hidN)}` : ""].filter(Boolean).join("，")}`) : "";
+  const hidB = hid.length ? `<div class="meta">${hidT} <button type="button" class="sub" id="mxhid">${EN ? "Count these too" : "これらも数える"}</button></div>` : "";
+  const hidOn = () => { if ($("#mxhid")) $("#mxhid").onclick = () => { if (hidN){ MXUI.inN = true; } if (hid.length - hidN) MXUI.cmp = true; renderMorph(); }; };
+  if (!n){ box.innerHTML = `<div class="note">${e ? `<b>${esc(e[0])}</b>　` : ""}${EN ? "No occurrences as a verb or adjective under the current settings." : "いまの数え方では，動詞・形容詞としての用例がありません．"}</div>${hidB}`; hidOn(); return; }
+  const base = us.filter(u => u.base === "VB").length * 2 >= n ? "VB" : "ADJ", tot = mxTot(base);
   let html = `<div class="lemcard"><h3>${esc(e ? e[0] : id)} <span class="ref">${esc(id)}</span></h3><div>${e ? esc(e[1]) + "　<b>" + esc(e[2]) + "</b>" : ""}</div>
     <div class="status">${EN ? `${fmt(n)} occurrences` : `用例 ${fmt(n)}`} <button type="button" class="sub" id="mxall">${EN ? "Show all" : "用例をすべて見る"}</button>
-    ${frIndex().byLem.has(id) ? `<button type="button" class="sub" id="mxfr">${EN ? "Argument structure" : "項構造"}</button>` : ""}</div></div>`;
+    ${frIndex().byLem.has(id) ? `<button type="button" class="sub" id="mxfr">${EN ? "Argument structure" : "項構造"}</button>` : ""}</div>${hidB}</div>`;
   const groups = [];
   for (const [k, kl] of MX_KINDS){
     const m = new Map();
@@ -4617,9 +4828,10 @@ function renderMorphProfile(){
   const pn = Math.max(...groups.map(g => g[2].length));
   html += mxCtl(MXUI.pall, pn, MX_PTOP, "mxpall", "mxptsv").replace(EN ? `showing the top ${MX_PTOP}` : `上位 ${MX_PTOP} 行を表示しています`, EN ? `showing the top ${MX_PTOP} of each list` : `各表の上位 ${MX_PTOP} 行を表示しています`).replace(EN ? `Show all ${fmt(pn)}` : `すべて表示（${fmt(pn)} 行）`, EN ? "Show all values" : "すべての値を表示");
   html += `<div class="mxgrid">` + groups.map(([k, kl, rows], gi) => `<div><h4>${esc(kl)}</h4>` + mxTable((MXUI.pall ? rows : rows.slice(0, MX_PTOP)).map((r, i) => `<tr data-mg="${gi}" data-mi="${i}" style="cursor:pointer"><td>${esc(r.v)}</td><td class="num">${fmt(r.l.length)}</td><td class="num">${(100 * r.l.length / n).toFixed(0)}%</td><td class="num${r.oe >= 2 && r.g >= 3.84 ? " mxhi" : ""}">${r.oe.toFixed(1)}</td></tr>`), ["", EN ? "n" : "回", "%", "O/E"]) + (!MXUI.pall && rows.length > MX_PTOP ? `<div class="meta">${EN ? `and ${rows.length - MX_PTOP} more` : `ほか ${rows.length - MX_PTOP} 種`}</div>` : "") + `</div>`).join("") + `</div>`;
-  html += `<div class="note">${EN ? "Bold O/E: at least twice as frequent as with verbs (adjectives) in general, with G² ≥ 3.84. Click a row for its examples." : "太字の O/E は，動詞（形容詞）全体の 2 倍以上で，G² が 3.84 以上のもの．行を押すとその用例．"}</div>`;
+  html += `<div class="note">${EN ? "Bold O/E: at least twice as frequent as with verbs (adjectives) in general, with G² ≥ 3.84. Click a row for its examples." : "太字の O/E は，動詞（形容詞）全体の 2 倍以上で，G² が 3.84 以上のもの．行を押すとその用例．"} ${EN ? "Forms identical for two inflections (e.g. quadrigrade yuku, conclusive = adnominal) are counted under both, so percentages can add up to more than 100. The first verb of a compound is given the form of the whole." : "二つの活用形が同じ形になるもの（四段の終止形と連体形など）は両方に数えるので，% の合計は 100 を超えることがある．複合動詞の前項には，全体の活用形を当てている．"}</div>`;
   box.innerHTML = html;
   const lab = frLemLabel(id);
+  hidOn();
   $("#mxall").onclick = () => mxShow(us, lab);
   if ($("#mxpall")) $("#mxpall").onclick = () => { MXUI.pall = !MXUI.pall; renderMorphProfile(); };
   $("#mxptsv").onclick = () => mxDL(`inflection_${mxFile(mxLemShort(id))}_${id}.tsv`, EN ? ["word", "id", "kind", "value", "n", "%", "O/E", "G2"] : ["語", "番号", "種類", "値", "回", "%", "O/E", "G2"],
@@ -4630,20 +4842,23 @@ function renderMorphProfile(){
 function renderMorphRev(){
   mxIndex(); const box = $("#mxrev"), k = MXUI.kind, v = MXUI.val, tot = mxTot(MXUI.pos);
   if (!v){ box.innerHTML = `<div class="note">${EN ? "Choose a value." : "値を選んでください．"}</div>`; return; }
-  const cf = tot[k + "\t" + v] || 0, out = [];
+  const cf = tot[k + "\t" + v] || 0, out = [], low = [];
   for (const [id] of MX.byLem){
-    const us = mxUs(id); if (!us.length || us[0].base !== MXUI.pos) continue;
-    const l = us.filter(u => mxVals(u, k).includes(v));
-    if (l.length < MXUI.min) continue;
+    const us = mxUs(id).filter(u => u.base === MXUI.pos); if (!us.length) continue;
+    const l = us.filter(u => mxVals(u, k).includes(v)); if (!l.length) continue;
+    if (l.length < MXUI.min){ low.push(l); continue; }
     out.push({id, l, n:us.length, oe:(l.length / us.length) / (cf / tot.n), g:mxG2(l.length, us.length, cf, tot.n)});
   }
   out.sort((a, b) => b.g - a.g);
   const kl = MX_KINDS.find(x => x[0] === k)[1];
-  box.innerHTML = `<div class="status">${esc(kl)}「${esc(v)}」：${EN ? `${fmt(cf)} occurrences in all; ${fmt(out.length)} words, strongest association first` : `全体で ${fmt(cf)} 回．${fmt(out.length)} 語を結び付きの強い順に`}</div>` +
+  box.innerHTML = `<div class="status">${esc(kl)}「${esc(v)}」：${EN ? `${fmt(cf)} occurrences in all; ${fmt(out.length)} words, strongest association first` : `全体で ${fmt(cf)} 回．${fmt(out.length)} 語を結び付きの強い順に`} <button type="button" class="sub" id="mxrex">${EN ? "Show all examples" : "用例をすべて見る"}</button></div>` +
+    (low.length ? `<div class="meta">${EN ? `${fmt(low.length)} more words with fewer than ${MXUI.min} (${fmt(low.reduce((n, l) => n + l.length, 0))} examples) are not listed.` : `このほか，${MXUI.min} 回に満たない ${fmt(low.length)} 語（${fmt(low.reduce((n, l) => n + l.length, 0))} 例）は表に出していません．`} <button type="button" class="sub" id="mxrlow">${EN ? "List them too" : "これらも出す"}</button></div>` : "") +
     mxCtl(MXUI.rall, out.length, MX_TOP, "mxrall", "mxrtsv") +
     mxTable((MXUI.rall ? out : out.slice(0, MX_TOP)).map((x, i) => `<tr><td><a class="xref" data-mxid="${esc(x.id)}" style="cursor:pointer;color:var(--accent)">${esc(frLemLabel(x.id))}</a></td><td class="num">${fmt(x.l.length)}／${fmt(x.n)}</td><td class="num">${(100 * x.l.length / x.n).toFixed(0)}%</td><td class="num">${x.oe.toFixed(1)}</td><td class="num">${x.g.toFixed(1)}</td><td><button type="button" class="sub" data-mxr="${i}">${EN ? "examples" : "用例"}</button></td></tr>`), [EN ? "word" : "語", EN ? "with it / all" : "該当／全体", "%", "O/E", "G²", ""]);
   box.querySelectorAll("[data-mxid]").forEach(a => a.onclick = () => { MXUI.id = a.dataset.mxid; renderMorphProfile(); $("#mxprof").scrollIntoView({block:"start"}); });
   box.querySelectorAll("[data-mxr]").forEach(b => b.onclick = () => { const x = out[+b.dataset.mxr]; mxShow(x.l, `${frLemLabel(x.id)}：${kl} ${v}`, /next/.test(k)); });
+  $("#mxrex").onclick = () => mxShow(MX.units.filter(u => u.base === MXUI.pos && mxOk(u) && mxVals(u, k).includes(v)), `${kl} ${v}`, /next/.test(k));
+  if ($("#mxrlow")) $("#mxrlow").onclick = () => { MXUI.min = 1; $("#mxmin").value = 1; renderMorphRev(); };
   if ($("#mxrall")) $("#mxrall").onclick = () => { MXUI.rall = !MXUI.rall; renderMorphRev(); };
   $("#mxrtsv").onclick = () => mxDL(`words_${k}_${mxFile(v)}.tsv`, EN ? ["word", "id", "gloss", "with it", "all", "%", "O/E", "G2"] : ["語", "番号", "語釈", "該当", "全体", "%", "O/E", "G2"],
     out.map(x => [mxLemShort(x.id), x.id, (ON.lex[x.id] || ["", "", ""])[2], x.l.length, x.n, (100 * x.l.length / x.n).toFixed(1), x.oe.toFixed(2), x.g.toFixed(2)]));
@@ -4651,7 +4866,7 @@ function renderMorphRev(){
 function renderMorphIdioms(){
   mxIndex(); const box = $("#mxidi"), k = MXUI.ikind, tot = mxTot(MXUI.ipos), out = [];
   for (const [id] of MX.byLem){
-    const us = mxUs(id); if (!us.length || us[0].base !== MXUI.ipos) continue;
+    const us = mxUs(id).filter(u => u.base === MXUI.ipos); if (!us.length) continue;
     const m = new Map();
     for (const u of us) for (const v of mxVals(u, k)){ if (!m.has(v)) m.set(v, []); m.get(v).push(u); }
     for (const [v, l] of m){
@@ -4842,8 +5057,9 @@ function renderFrameRev(){
 /* 見出し番号の書き方をそろえる：L は大文字，枝番（a・b…）は小文字（L030950A → L030950a） */
 const normLid = s => "L" + String(s).slice(1).toLowerCase();
 function lemQueryId(){
-  if ($("#jmode").value !== "tok") return null;
-  const q = $("#jq").value.trim();
+  const md = $("#jmode").value, q = $("#jq").value.trim();
+  if (md === "wd"){ const w = q.match(/^(?:(.*)\s)?(L\d{6}[a-z]*)$/i); return w && !/L\d{6}/i.test(w[1] || "") && ON.lex[normLid(w[2])] ? {id:normLid(w[2]), any:$("#j-incomp").checked} : null; }
+  if (md !== "tok") return null;
   let m = q.match(/^id[=:](L\d{6}[a-z]*)$/i) || q.match(/^\[\s*id[=:](L\d{6}[a-z]*)\s*\]$/i);
   if (m) return {id:normLid(m[1]), any:true};
   m = q.match(/^\[\s*id[=:](L\d{6}[a-z]*)\s*&\s*!cid~\.\s*\]$/i);
@@ -4893,43 +5109,154 @@ function bindLemCard(box){
   box.querySelectorAll("[data-lid]").forEach(a => a.onclick = () => runLemma(a.dataset.lid, L.any));
 }
 function runLemma(id, any = $("#j-incomp").checked){
-  lemDirty = false;
   $("#j-incomp").checked = any;
-  $("#jmode").value = "tok"; setMode();
-  $("#jq").value = any ? "id=" + id : `[id=${id} & !cid~.]`;
-  const e = ON.lex[id]; $("#jlem").value = e ? `${e[0]} ${id}` : id;
+  $("#jmode").value = "wd"; setMode();
+  const e = ON.lex[id]; $("#jq").value = e ? `${e[0]} ${id}` : id;
   $("#jlsug").style.display = "none";
   switchSub("j-search"); closeDetail(); explainQuery(); oncojSearch();
 }
-/* 見出し語の入力欄の候補 */
-let lemSug = [], lemSel = -1, lemDirty = false;   // lemDirty：最後の検索の後に，検索式の欄より後で見出し語の欄を書きかえた
-function updateLemSug(){
-  const box = $("#jlsug"), q = $("#jlem").value.trim();
-  lemSug = q && !/^\S+ L\d{6}[a-z]*$/.test(q) ? lemCands(ON, q, 40) : []; lemSel = -1;
-  if (!lemSug.length){ box.style.display = "none"; return; }
-  const strong = {1:"in gloss", 2:"gloss", 3:"form (start)", 3.8:"inflected form", 4:"form", 4.5:"form", 5:"ID", 5.5:"kanji", 6:"kanji"};
-  box.innerHTML = lemSug.map((x, i) => `<div data-i="${i}"><span class="c">${esc(x.e[0])}</span><span class="ref">${esc(x.id)}</span><span class="j">${esc(x.e[1])}　${esc(x.e[2])}</span><span class="s2">${strong[x.s]}</span><span class="n">${x.n ? fmt(x.n) + " tokens" : "no examples"}</span></div>`).join("");
-  box.style.display = "block";
-  box.querySelectorAll("div").forEach(d => d.addEventListener("pointerdown", ev => { ev.preventDefault(); runLemma(lemSug[+d.dataset.i].id); }));
+/* ---------------- 検索欄 ----------------
+   入力欄は一つ．何で探すかを三つから選ぶ：語（wd），構文・文法用語（nl），検索式（tok・st・tr・mg・ym）．
+   どれを選んだかは #jmode の値がもつ．かなを上代語と読むのは「語」のときだけ */
+const Q_KIND = m => m === "wd" ? "wd" : m === "nl" ? "nl" : "ex";
+let Q_DONE = "", Q_LASTEX = "st", Q_NOTE = "", Q_MOVED = false;
+const Q_TABS = [["wd", "語", "Word"], ["nl", "構文・文法用語", "Construction or term"], ["ex", "検索式", "Query language"]];
+const Q_LEAD = {wd:["上代語をローマ字・かな・漢字で，または英語の語釈・見出し番号で", "An Old Japanese word in romanization, kana or kanji, an English gloss, or a dictionary number"],
+  nl:["構文の名前や，統語論・日本語学の用語で", "Names of constructions and grammatical terms, alone or combined"], ex:["タグや条件を式で書いて", "Tags and conditions written as a formula"]};
+const Q_PH = {wd:["例：pana　pito no　ハナ　花　行く　flower", "e.g. pana / pito no / ハナ / 花 / flower"], nl:["例：係り結び　補文　スクランブリング　関係節の中の動詞の連体形", "e.g. genitive subject / raising / verb inside relative clause"]};
+function qSync(){
+  const m = $("#jmode").value, k = Q_KIND(m), L = EN ? 1 : 0;
+  if (k === "ex") Q_LASTEX = m;
+  $("#qtabs").innerHTML = Q_TABS.map(([x, ja, en]) => `<button type="button" role="radio" aria-checked="${x === k}" class="${x === k ? "on" : ""}" data-qk="${x}">${EN ? en : ja}</button>`).join("");
+  $("#qtabs").querySelectorAll("button").forEach(b => b.onclick = () => qPick(b.dataset.qk));
+  $("#qlead").textContent = Q_LEAD[k][L];
+  if (Q_PH[k]) $("#jq").placeholder = Q_PH[k][L];
+  $("#jmode").style.display = $("#jtagbtn").style.display = k === "ex" ? "" : "none";
+  $("#j-incomp-l").style.display = k === "wd" ? "" : "none";
+  $("#qcat").style.display = $("#qterm").style.display = k === "nl" ? "" : "none";
 }
-function lemKey(ev){
-  if (ev.isComposing || ev.keyCode === 229) return;
-  const box = $("#jlsug");
-  if (ev.key === "Enter"){
-    ev.preventDefault();
-    const m = $("#jlem").value.trim().match(/(L\d{6}[a-z]*)$/i);
-    if (lemSel >= 0) runLemma(lemSug[lemSel].id);
-    else if (m && ON.lex[normLid(m[1])]) runLemma(normLid(m[1]));
-    else if (lemSug.length) runLemma(lemSug[0].id);
-    return;
+/* 種類を選びかえる．打ってあるものは残すが，式と語のあいだでは書き方が違うので，式のときだけ消す */
+function qPick(k){
+  const inp = $("#jq"), from = Q_KIND($("#jmode").value);
+  if (from === k){ inp.focus(); return; }
+  if (from === "ex" || k === "ex") inp.value = "";
+  $("#jmode").value = k === "ex" ? Q_LASTEX : k;
+  setMode(); inp.focus(); qSug();
+}
+/* 絞り込みの欄．たたんだままでも，何で絞っているかが分かるようにする */
+const Q_FLT = ["#jvol", "#jrng", "#jzikou"], Q_SEL = ["#jea", "#jvar"], Q_CK = ["#j-ko", "#j-voi", "#j-oneseg", "#j-nows"];
+function qFilterSum(){
+  const box = $("#jfltsum"); if (!box) return;
+  const out = [], T = s => { const e = $(s); return e && e.style.display !== "none" ? e : null; };
+  if (typeof SRCSEL !== "undefined" && SRCSEL.size) out.push([...SRCSEL].map(s => SRC[s] || s).join(EN ? ", " : "・"));
+  Q_FLT.forEach(s => { const e = T(s); if (e && e.value.trim()) out.push((s === "#jvol" ? (EN ? "book " : "巻 ") : "") + e.value.trim()); });
+  Q_SEL.forEach(s => { const e = $(s); if (e && e.value) out.push(e.selectedOptions[0].textContent.trim()); });
+  Q_CK.forEach(s => { const e = $(s), l = e && e.closest("label"); if (e && e.checked && l.style.display !== "none") out.push(l.textContent.trim()); });
+  box.innerHTML = out.length ? out.map(x => `<span class="fchip">${esc(x)}</span>`).join("") : `<span class="meta">${EN ? "sources, books, poem numbers, spelling" : "資料・巻・歌番号・甲乙や清濁の扱い"}</span>`;
+  $("#jfltclr").style.display = out.length ? "" : "none";
+}
+function qFilterClear(){
+  SRCSEL.clear(); renderSrcChips(); [...Q_FLT, ...Q_SEL].forEach(s => { if ($(s)) $(s).value = ""; }); Q_CK.forEach(s => { $(s).checked = false; });
+  qFilterSum(); explainQuery(); if ($("#jq").value.trim()) oncojSearch();
+}
+function qInit(){
+  $("#qcat").onclick = () => openCatalog();
+  $("#qterm").onclick = () => { switchSub("j-tags"); switchTsub("tg-term"); if (!$("#termq")) termView(); };
+  $("#jfltclr").onclick = ev => { ev.preventDefault(); qFilterClear(); };
+  const f = $("#jflt"); ["input", "change", "click"].forEach(t => f.addEventListener(t, () => setTimeout(qFilterSum, 0)));
+  const inp = $("#jq");
+  inp.addEventListener("input", qSug); inp.addEventListener("focus", qSug); inp.addEventListener("keydown", qSugKey);
+  inp.addEventListener("blur", () => setTimeout(() => $("#jlsug").style.display = "none", 150));
+  $("#j-incomp").onchange = () => { const L = lemQueryId(); if (L) runLemma(L.id, $("#j-incomp").checked); };
+}
+/* 打たれたものを，選んだ種類にしたがって読む．用語だけで式にならないものは kind:"term" */
+function qTermExact(q){ const x = termFind(q)[0]; return x && !x[0] ? x[1] : null; }
+function qRead(q, mode){
+  if (mode === "wd") return nlParse(q, true);
+  const t = qTermExact(q), r = nlParse(q);
+  const ok = r.kind === "st" && !(r.warn || []).length && !(EN && /\[phon=/.test(r.q));   // 英語の文では，知らない語は語形とみなされている
+  if ((r.named || []).length || ok || (r.kind === "st" && !t)) return r;
+  if (EN && t && t.re) return {kind:"st", q:`/${t.re.source}/`, read:t.name, warn:[]};
+  if (EN && t && t.re) return {kind:"st", q:`/${t.re.source}/`, read:t.name, warn:[]};
+  if (t) return {kind:"term", q:"", term:t, read:t.name, warn:[]};
+  if (r.kind === "st") return r;
+  return {kind:"none", q:"", warn:[], noterm:true, read:EN ? `“${q}” was not found among construction names and grammatical terms.` : `「${q}」という構文名・文法用語は見つかりません．`};
+}
+/* 選んだ種類では見つからず，もう一方の読み方なら見つかるときに，読み方を切り替える */
+function qMove(to, q, note){ $("#jmode").value = to; setMode(); $("#jq").value = q; Q_NOTE = note; Q_MOVED = true; try { oncojSearch(); } finally { Q_MOVED = false; } }
+function qCountWord(q){ const r = nlParse(q, true), o = jopts(); try { return r.kind === "tok" ? wordSearch(ON.texts, r.q, o).length : r.kind === "mg" ? mgSearch(ON.texts, new RegExp(r.q)).length : r.kind === "tr" ? trSearch(ON.texts, new RegExp(normPhonRe(r.q, o), "g"), o, true).length : 0; } catch (e) { return 0; } }
+/* 0 件だったときの読み替え．読み替えて検索したら true */
+function qFallback(mode, q, NL){
+  if (Q_MOVED) return false;
+  if (mode === "wd"){
+    if (lemQueryId() || (NL && NL.koAlt) || qCountWord(q)) return false;
+    const g = qRead(q, "nl");
+    if (g.kind === "st" || g.kind === "term" || g.named){ qMove("nl", q, EN ? `“${q}” does not occur as a word, so it was read as a grammatical term.` : `「${q}」は語としては見つからないので，文法用語として読みました．`); return true; }
+    const c = lemCands(ON, q, 1)[0];
+    if (c){ Q_NOTE = EN ? `No such form; showing the entry that matches “${q}”.` : `この語形の用例はないので，「${q}」に当たる見出し語を出しています．`; Q_MOVED = true; try { runLemma(c.id); } finally { Q_MOVED = false; } return true; }
+  } else if (mode === "nl" && NL && NL.noterm && qCountWord(q)){
+    qMove("wd", q, EN ? `“${q}” is not a grammatical term, so it was searched as a word.` : `「${q}」は文法用語にないので，語として探しました．`); return true;
   }
-  if (box.style.display !== "block") return;
-  if (ev.key === "ArrowDown" || ev.key === "ArrowUp"){
-    ev.preventDefault();
-    lemSel = (lemSel + (ev.key === "ArrowDown" ? 1 : -1) + lemSug.length) % lemSug.length;
-    box.querySelectorAll("div").forEach((d, i) => d.classList.toggle("on", i === lemSel));
-    box.querySelectorAll("div")[lemSel].scrollIntoView({block:"nearest"});
-  } else if (ev.key === "Escape") box.style.display = "none";
+  return false;
+}
+/* 結果の上に出す知らせと案内 */
+function qAfter(mode, q, NL, hits){
+  const st = $("#jstat");
+  const add = (h, cls = "nlread") => { const d = document.createElement("div"); d.className = cls; d.innerHTML = h; st.appendChild(d); return d; };
+  if (Q_NOTE){ const d = document.createElement("div"); d.className = "qnote"; d.textContent = Q_NOTE; st.prepend(d); Q_NOTE = ""; }
+  if (mode === "wd" && !lemQueryId() && !/\s/.test(q)){
+    const c = lemCands(ON, q, 24).filter(x => x.n && x.s >= 3.8).slice(0, 6);
+    if (c.length){ const d = add(`<span class="meta">${EN ? "By dictionary entry:" : "見出し語で探す："}</span> ` + c.map(x => `<button type="button" class="qlem" data-ql="${esc(x.id)}"><b>${esc(x.e[0])}</b> ${esc(x.e[2].slice(0, 28))} <span class="rgn">${fmt(x.n)}</span></button>`).join(""), "qlems"); d.querySelectorAll("[data-ql]").forEach(b => b.onclick = () => runLemma(b.dataset.ql)); }
+    const t = qTermExact(q), g = nlParse(q);
+    if (hits.length && (t || (g.kind === "st" && !(g.warn || []).length) || g.named)){ const d = add(`${EN ? `“${esc(q)}” is also a grammatical term.` : `「${esc(q)}」は文法用語・構文名でもあります．`} <button type="button" class="sub">${EN ? "Search as a term" : "用語として探す"}</button>`); d.querySelector("button").onclick = () => qMove("nl", q, ""); }
+  }
+  if (mode === "nl"){
+    qFormNote(NL, add);
+    const t = qTermExact(q);
+    if (t){ const d = add(termHTML(t, {tags:false}), "catterm"), items = t.ids.map(id => CATALOG.find(e => e.id === id)).filter(e => e && e.st !== "none");
+      const bs = (NL && NL.kind === "term" && t.re ? [`<button type="button" data-qre="1">${EN ? "All nodes with the tag" : "このタグの節点すべて"}</button>`] : []).concat(items.map(e => `<button type="button" data-qc="${esc(e.id)}">${esc(catName(e))}</button>`));
+      if (bs.length) d.insertAdjacentHTML("beforeend", `<div class="meta">${EN ? "Related constructions" : "関係する構文"}</div><div class="rgq">${bs.join("")}</div>`);
+      d.querySelectorAll("[data-qc]").forEach(b => b.onclick = () => { $("#jq").value = catName(CATALOG.find(e => e.id === b.dataset.qc)); explainQuery(); oncojSearch(); });
+      const r = d.querySelector("[data-qre]"); if (r) r.onclick = () => { $("#jmode").value = "st"; setMode(); $("#jq").value = `/${t.re.source}/`; explainQuery(); oncojSearch(); };
+    } else if (NL && NL.noterm){
+      const s = qNames(q, 8);
+      if (s.length){ const d = add(`<span class="meta">${EN ? "Did you mean:" : "近い名前："}</span> ` + s.map((x, i) => `<button type="button" class="qlem" data-qn="${i}">${esc(x.c)}</button>`).join(""), "qlems"); d.querySelectorAll("[data-qn]").forEach(b => b.onclick = () => { $("#jq").value = s[+b.dataset.qn].c; explainQuery(); oncojSearch(); }); }
+      const d2 = add(`<button type="button" class="sub">${EN ? "Search as an Old Japanese word" : "上代語の語として探す"}</button>`); d2.querySelector("button").onclick = () => { $("#jmode").value = "wd"; setMode(); $("#jq").value = q; oncojSearch(); };
+    }
+  }
+}
+/* 構文名と用語の候補 */
+function qNames(q, max = 12){
+  const f = termFold(q); if (!f || (f.length < 2 && /^[a-zぁ-ん]$/.test(f))) return [];
+  const out = [], seen = new Set();
+  const put = (names, j, kind) => { let best = null; names.forEach(n => { const x = termFold(n), s = x === f ? 0 : x.startsWith(f) ? 1 : x.includes(f) ? 2 : f.length > 3 && x.length > 3 && x.slice(0, 4) === f.slice(0, 4) ? 3 : 9; if (s < 9 && (!best || s < best.s)) best = {c:n, s}; }); if (best && !seen.has(termFold(best.c))){ seen.add(termFold(best.c)); out.push({...best, j, kind}); } };
+  TERM_LIST.forEach(t => put(EN ? t.en : [...t.ja, ...t.en], t.d, EN ? "term" : "用語"));
+  CATALOG.filter(e => e.st !== "none").forEach(e => put(EN ? e.en : [...e.ja, ...e.en], EN ? e.de : e.d, EN ? "construction" : "構文"));
+  return out.sort((a, b) => a.s - b.s || a.c.length - b.c.length).slice(0, max);
+}
+/* 入力中の候補：語では見出し語，構文・文法用語では構文名と用語 */
+let qItems = [], qSel = -1;
+function qSug(){
+  const box = $("#jlsug"), inp = $("#jq"), q = inp.value.trim(), k = Q_KIND($("#jmode").value);
+  qItems = []; qSel = -1;
+  if (ON && q && document.activeElement === inp){
+    if (k === "wd" && !/L\d{6}[a-z]*$/.test(q) && !/\s/.test(q)) qItems = lemCands(ON, q, 40).map(x => ({c:x.e[0], ref:x.id, j:`${x.e[1]}　${x.e[2]}`, n:x.n ? (EN ? fmt(x.n) : fmt(x.n) + " 回") : (EN ? "none" : "用例なし"), go:() => runLemma(x.id)}));
+    else if (k === "nl") qItems = qNames(q).map(x => ({c:x.c, j:x.j, n:x.kind, go:() => { inp.value = x.c; box.style.display = "none"; explainQuery(); oncojSearch(); }}));
+  }
+  if (!qItems.length){ box.style.display = "none"; return; }
+  box.innerHTML = qItems.map((x, i) => `<div data-i="${i}"><span class="c">${esc(x.c)}</span>${x.ref ? `<span class="ref">${esc(x.ref)}</span>` : ""}<span class="j">${esc(x.j)}</span><span class="n">${esc(x.n)}</span></div>`).join("");
+  box.style.display = "block"; box.scrollTop = 0;
+  box.querySelectorAll("div").forEach(d => d.addEventListener("pointerdown", ev => { ev.preventDefault(); ev.stopPropagation(); }));
+  box.querySelectorAll("div").forEach(d => d.addEventListener("click", ev => { ev.stopPropagation(); qItems[+d.dataset.i].go(); }));
+}
+function qSugKey(ev){
+  if (ev.isComposing || ev.keyCode === 229) return;
+  const box = $("#jlsug"); if (box.style.display !== "block") return;
+  if (ev.key === "Enter" && qSel >= 0){ ev.preventDefault(); qItems[qSel].go(); }
+  else if (ev.key === "ArrowDown" || ev.key === "ArrowUp"){
+    ev.preventDefault(); qSel = (qSel + (ev.key === "ArrowDown" ? 1 : -1) + qItems.length) % qItems.length;
+    box.querySelectorAll("div").forEach((d, i) => d.classList.toggle("on", i === qSel)); box.querySelectorAll("div")[qSel].scrollIntoView({block:"nearest"});
+  } else if (ev.key === "Escape"){ box.style.display = "none"; }
 }
 /* URL の # に検索を残す（ブックマーク・共有用） */
 /* URL に残す選択：既定（外れている）でないものだけ書く */
@@ -4937,6 +5264,7 @@ const HASH_FLAGS = [["ko", "#j-ko"], ["voi", "#j-voi"], ["seg", "#j-oneseg"], ["
 function saveHash(){
   const p = {m:$("#jmode").value, q:$("#jq").value.trim()};
   if (SRCSEL.size) p.s = [...SRCSEL].join(",");
+  if (p.m === "wd" && !$("#j-incomp").checked) p.a = "0";
   if (p.m === "nl" && Object.keys(NL_SEL).length) p.o = JSON.stringify(NL_SEL);
   if (Object.keys(SCF.rows).length) p.w = JSON.stringify({r:SCF.rows, m:SCF.mix});
   const vol = $("#jvol").value.trim(); if (vol) p.v = vol;
@@ -4965,7 +5293,7 @@ function loadHash(){
 
   }
   if (lem){ document.querySelector('nav.tabs button[data-tab="oncoj"]').click(); runLemma(normLid(lem), p.get("any") !== "0"); return true; }
-  if (q){ document.querySelector('nav.tabs button[data-tab="oncoj"]').click(); if (m && $(`#jmode option[value="${m}"]`)) $("#jmode").value = m; setMode(); $("#jq").value = q; explainQuery(); oncojSearch(); return true; }
+  if (q){ document.querySelector('nav.tabs button[data-tab="oncoj"]').click(); if (m && $(`#jmode option[value="${m}"]`)) $("#jmode").value = m === "nl" && ["tok", "tr", "mg"].includes(nlParse(q).kind) && !nlParse(q).named ? "wd" : m; $("#j-incomp").checked = p.get("a") !== "0"; setMode(); $("#jq").value = q; explainQuery(); oncojSearch(); return true; }
   return false;
 }
 window.addEventListener("hashchange", () => { if (ON && ON.st){ if (!new URLSearchParams(location.hash.slice(1)).get("s")){ SRCSEL.clear(); renderSrcChips(); } switchSub("j-search"); loadHash(); } });   // 検索を写した URL を同じタブで開いたとき
@@ -5083,6 +5411,7 @@ function renderTools(){
   box.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => openTool(b.dataset.tl));
   box.querySelectorAll("[data-tc]").forEach(b => b.onclick = () => { toolClr[b.dataset.tc](); saveHash(); renderOncoj(); });
 }
+const ONPG = {src:null, key:"", p:0};   // 用例の一覧の，いま見ているところ
 function renderOncoj(){
   syncCapOpts();
   const box = $("#jres");
@@ -5106,13 +5435,18 @@ function renderOncoj(){
     const rows = [...m].sort((a, b) => b[1].n - a[1].n);
     let html = `<div class="status">${fmt(rows.length)} types. Click a row to show only those examples.</div><table class="lex"><tr><th>${esc($("#jgroup").selectedOptions[0].text)}</th><th>hits</th><th>poems</th><th></th></tr>`;
     const max = rows[0][1].n;
-    rows.slice(0, LIMIT).forEach(([k, e], i) => html += `<tr data-i="${i}"><td class="big">${g === "pos" || g === "head" || /^cap:.*:lab$/.test(g) ? k.split(" ").map(x => labSpan(x)).join(" ") : g === "skel" || g === "skelf" ? skelHTMLfromQuery(k) : esc(k)}</td><td class="num">${fmt(e.n)}</td><td class="num">${fmt(e.texts.size)}</td><td style="width:30%"><div class="bar" style="height:8px;background:#d9c49c;width:${(100 * e.n / max).toFixed(1)}%"></div></td></tr>`);
+    rows.forEach(([k, e], i) => html += `<tr data-i="${i}"><td class="big">${g === "pos" || g === "head" || /^cap:.*:lab$/.test(g) ? k.split(" ").map(x => labSpan(x)).join(" ") : g === "skel" || g === "skelf" ? skelHTMLfromQuery(k) : esc(k)}</td><td class="num">${fmt(e.n)}</td><td class="num">${fmt(e.texts.size)}</td><td style="width:30%"><div class="bar" style="height:8px;background:#d9c49c;width:${(100 * e.n / max).toFixed(1)}%"></div></td></tr>`);
     box.innerHTML = html + `</table>`;
     box.querySelectorAll("tr[data-i]").forEach(tr => tr.onclick = () => { ONFilter = [g, rows[+tr.dataset.i][0]]; $("#jview").value = "kwic"; renderOncoj(); });
     return;
   }
-  let html = lemCardHTML() + (ONShown.length > LIMIT ? `<div class="status">Showing the first ${fmt(LIMIT)} (export TSV for all)</div>` : "") + `<table class="kwic">`;
-  ONShown.slice(0, LIMIT).forEach((h, i) => {
+  const pgKey = ONShown.length + "\t" + (ONFilter ? ONFilter[1] : "");
+  if (ONPG.src !== ONHits || ONPG.key !== pgKey) Object.assign(ONPG, {src:ONHits, key:pgKey, p:0});
+  const pgN = Math.ceil(ONShown.length / LIMIT), pg0 = ONPG.p * LIMIT;
+  const pager = pgN > 1 ? `<div class="status pager"><button type="button" class="sub" data-pg="-1"${ONPG.p ? "" : " disabled"}>${EN ? "Previous" : "前へ"}</button> ${fmt(pg0 + 1)}–${fmt(Math.min(pg0 + LIMIT, ONShown.length))} ／ ${fmt(ONShown.length)}${EN ? "" : " 件"} <button type="button" class="sub" data-pg="1"${ONPG.p < pgN - 1 ? "" : " disabled"}>${EN ? "Next" : "次へ"}</button></div>` : "";
+  let html = lemCardHTML() + pager + `<table class="kwic">`;
+  ONShown.slice(pg0, pg0 + LIMIT).forEach((h, pi) => {
+    const i = pg0 + pi;
     const T = h.T.toks;
     if (SCR !== "lat"){
       const o = origHit(h), seg = T.slice(h.a, h.b).map(x => x.f).join(" ");
@@ -5128,7 +5462,8 @@ function renderOncoj(){
     const info = h.node !== undefined ? `<span class="ps">${esc(h.T.nodes[h.node].lab)}</span> ` : (h.b - h.a <= 3 ? `<span class="ps">${esc(T.slice(h.a, h.b).map(x => h.T.nodes[x.node].lab).join(" "))}</span> ` : "");
     html += `<tr data-i="${i}"><td class="ref">${esc(h.T.id)}</td><td class="l"><span>${L}</span></td><td class="m">${M}</td><td class="r">${R}</td><td class="k">${info}${esc(seg)}</td></tr>` + fullOrigRow(h, i);
   });
-  box.innerHTML = html + `</table>`;
+  box.innerHTML = html + `</table>` + pager;
+  box.querySelectorAll("[data-pg]").forEach(b => b.onclick = () => { ONPG.p += +b.dataset.pg; renderOncoj(); const f = $("#jres .pager"); if (f) f.scrollIntoView({block:"center"}); });
   smpMarks(box);
   box.querySelectorAll("tr[data-i]").forEach(tr => tr.onclick = ev => {
     const h = ONShown[+tr.dataset.i], w = ev.target.closest(".qw");
@@ -5169,10 +5504,11 @@ function catEntryHTML(e){
     ${q ? `<div class="cq">${esc(q)}</div>` : ""}${e.st === "none" ? "" : ckHTML(e)}<div class="cs">${EN ? "Sources: " : "出典："}${src || "—"}</div>
     <div class="cb">${q ? `<button type="button" class="sub" data-cgo="${esc(e.id)}">${EN ? "Search" : "検索"}</button><button type="button" class="lk" data-cst="${esc(e.id)}">${EN ? "Open as query" : "式を開く"}</button>` : ""}<button type="button" class="lk" data-creq="${esc(e.id)}">${EN ? "Suggest a correction" : "定義の修正を申請"}</button>${e.opts ? `<span class="meta">${EN ? "Options can be chosen after searching" : "検索したあとに種類を選べる"}</span>` : ""}</div></div></details>`;
 }
+let CAT_TERM = new Set();   // 打たれた用語に対応する項目
 function catMatch(e, f){
   if (CATUI.st && e.st !== CATUI.st) return false;
   if (CATUI.ck && (e.st === "none" || CK_GRP[ckOf(e)] !== CATUI.ck)) return false;
-  if (!f) return true;
+  if (!f || CAT_TERM.has(e.id)) return true;
   const hay = [e.id, ...e.ja, ...e.en, e.d, e.de, e.note || "", e.noteEn || "", ...(e.src || []).map(([k, l]) => refFull(CAT_REFS[k] || {ja:k}) + " " + l)].join(" ").toLowerCase();
   const hayF = kfold(hay);
   return kfold(f.toLowerCase()).split(/\s+/).filter(Boolean).every(w => hayF.includes(w));
@@ -5183,7 +5519,7 @@ function renderCatalog(focusId){
   const kn = {a:0, b:0, c:0, u:0, x:0}; CATALOG.forEach(e => { if (e.st !== "none") kn[CK_GRP[ckOf(e)]]++; });
   const ktot = Object.values(kn).reduce((x, y) => x + y, 0), KS = ["a", "b", "c", "u", "x"], k = EN ? 1 : 0;
   box.innerHTML = `<p class="catlead">${EN ? `${CATALOG.length} constructions described in grammars and papers, with the query that finds each in ONCOJ. The names can be typed directly into the search box. Experimental: how reliable the counts are differs from entry to entry.` : `文法書や論文にある構文 ${CATALOG.length} 項目と，それを ONCOJ で探す式．名前は検索欄にそのまま書ける．試験公開中で，件数の確かさは項目ごとに違う．`}</p>
-    <input type="search" class="catq" id="catq" placeholder="${EN ? "Name, description or source (e.g. kakari, Yanagida, wo)" : "名前・説明・出典で探す　例：係り結び，Yanagida，wo"}" value="${esc(f)}">
+    <input type="search" class="catq" id="catq" placeholder="${EN ? "Name, syntactic term or source (e.g. raising, kakari, Yanagida)" : "名前・用語・出典で探す　例：補文，繰り上げ，Yanagida"}" value="${esc(f)}">
     <div class="ckh">${EN ? "How the counts compare with figures in studies" : "文献の用例数と比べた結果"} <button type="button" class="lk" id="ckhow">${EN ? "how this is judged" : "判定のしかた"}</button></div>
     <div class="catlead" id="ckhowtxt" style="display:none">${EN
       ? "“Close match” means a difference of no more than 5% (10% if the study gives a round figure) or one example; “slightly off” up to 20% or two examples; “far off” beyond that. With several studies, the largest difference decides. Similar counts do not prove that the same examples were found. Entries compared only for the eastern poems are listed as not checked. “Not applicable” entries count an ONCOJ annotation category itself, so there is nothing to compare them with."
@@ -5207,7 +5543,9 @@ function renderCatalog(focusId){
 }
 function renderCatBody(focusId){
   const box = $("#catbody"), f = CATUI.filter;
-  let html = "", shown = 0;
+  const tm = termFind(f), tb = tm.length ? tm.filter(x => x[0] === tm[0][0]).slice(0, 3).map(x => x[1]) : [];
+  CAT_TERM = new Set(tb.flatMap(t => t.ids));
+  let html = tb.length ? `<div class="catterm">${tb.map(t => termHTML(t, {tags:true})).join("")}</div>` : "", shown = 0;
   for (const [k, ja, en] of CAT_CATS){
     const es = CATALOG.filter(e => e.cat === k && catMatch(e, f));
     if (!es.length) continue;
@@ -5219,7 +5557,7 @@ function renderCatBody(focusId){
   html += `<details class="catsec"><summary>${EN ? "References" : "文献"} <span class="meta">${Object.keys(CAT_REFS).length}</span></summary><ul class="refs">${Object.entries(CAT_REFS).map(([k, r]) => `<li>${esc(r.ja)}${r.note ? `<span class="meta"> ${esc(r.note)}</span>` : ""}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : ""}</li>`).join("")}</ul>
     <p class="meta">${EN ? "Definitions are by the maintainer of this page, based on the cited descriptions; the sources do not define their constructions in terms of ONCOJ tags." : "定義は，出典の記述にもとづいて言島が ONCOJ のタグで書いたもので，出典自体の定義ではない．"}</p>
     <p class="meta">${EN ? "If you know of work that describes a construction listed here, or a construction missing from this catalog, please let us know." : "ここにある構文を扱った文献や，目録にない構文を論じた文献をご存じでしたら，お知らせください．"} <button type="button" class="sub" id="catref">${EN ? "Suggest a reference" : "文献を紹介する"}</button></p></details>`;
-  box.innerHTML = html;
+  box.innerHTML = html; termBind(box);
   $("#catref").onclick = catRefRequest;
   box.querySelectorAll("details.catsec[data-cat]").forEach(d => d.addEventListener("toggle", () => { if (d.open){ CATUI.open.add(d.dataset.cat); catCounts(d); } else CATUI.open.delete(d.dataset.cat); if (CATUI.lab) CATUI.lab(); }));
   if (CATUI.lab) CATUI.lab();
@@ -5764,29 +6102,31 @@ function exportHits(){
 
 /* ---------------- 本文の詳細（語・木・括弧） ---------------- */
 let curHit = null;
-function showText(h){
-  curHit = h;
+function showText(h, from){
+  curHit = h; BR_FROM = from || null;
   const T = h.T, NT = T.toks.length;
-  const end = x => Math.max(x.b, x.a + 1), inHit = (k, x) => k >= x.a && k < end(x);
+  const end = x => Math.max(x.b, x.a + 1), inHit = (k, x) => !x.browse && k >= x.a && k < end(x);
   let same = ONShown.filter(x => x.T === T).sort((x, y) => x.a - y.a || x.b - y.b);
-  if (!same.includes(h)) same = [h];
+  if (!same.includes(h)) same = h.browse ? [] : [h];
   const si = same.indexOf(h);
   let html = `<div class="card"><h2>${esc(T.id)}</h2><div class="meta">${esc(SRC[T.src] || T.src)}${T.vol ? "  book " + T.vol : ""}  ${fmt(T.toks.length)} words · ${fmt(T.nodes.length)} nodes</div>`;
   const seg0 = T.toks[h.a] ? T.toks[h.a].seg : 0, seg1 = T.toks[end(h) - 1] ? T.toks[end(h) - 1].seg : seg0;
   const segTxt = seg0 === seg1 ? `${seg0 + 1}` : `${seg0 + 1}〜${seg1 + 1}`;
   const ticks = T.segs.map((_, s) => { const f = T.toks.find(x => x.seg === s); return f && f.k ? `<i style="left:${(100 * f.k / NT).toFixed(2)}%"></i>` : ""; }).join("");
-  html += `<div class="hitnav"><span>${EN ? `Hit: segment ${segTxt} of ${T.segs.length}, word ${h.a + 1} of ${NT}` : `該当箇所：第 ${segTxt} 句（全 ${T.segs.length} 句）・${h.a + 1} 語目（全 ${NT} 語）`}</span>` +
+  html += brBar(T);
+  html += `<div class="hitnav"><span>${h.browse ? (EN ? `${T.segs.length} segments, ${NT} words` : `全 ${T.segs.length} 句・${NT} 語`) : EN ? `Hit: segment ${segTxt} of ${T.segs.length}, word ${h.a + 1} of ${NT}` : `該当箇所：第 ${segTxt} 句（全 ${T.segs.length} 句）・${h.a + 1} 語目（全 ${NT} 語）`}</span>` +
     (same.length > 1 ? `<button type="button" data-hn="-1"${si > 0 ? "" : " disabled"}>◀</button><span>${EN ? `${si + 1} of ${same.length} hits in this text` : `この歌の該当箇所 ${si + 1}／${same.length}`}</span><button type="button" data-hn="1"${si < same.length - 1 ? "" : " disabled"}>▶</button>` : "") +
-    `<button type="button" id="tohit">${EN ? "Scroll to the hit" : "該当箇所へ移動"}</button><button type="button" id="ocrep" title="${EN ? "Draft an issue on the ONCOJ GitHub about an error in this text" : "この歌の ONCOJ のデータの誤りを ONCOJ の GitHub に Issue として報告する"}">${EN ? "Report an error to ONCOJ" : "ONCOJ に誤りを報告"}</button>` +
+    `<button type="button" id="tohit"${h.browse ? " hidden" : ""}>${EN ? "Scroll to the hit" : "該当箇所へ移動"}</button><button type="button" id="ocrep" title="${EN ? "Draft an issue on the ONCOJ GitHub about an error in this text" : "この歌の ONCOJ のデータの誤りを ONCOJ の GitHub に Issue として報告する"}">${EN ? "Report an error to ONCOJ" : "ONCOJ に誤りを報告"}</button>` +
     `<div class="mm" title="${EN ? "Position in the whole text. Ticks are segment boundaries; click a mark to move to that hit" : "歌全体の中の位置．目盛りは句の切れ目．印を押すとその箇所に移動する"}">${ticks}${same.map((x, k) => `<span class="${x === h ? "cur" : ""}" data-hk="${k}" style="left:${(100 * x.a / NT).toFixed(2)}%;width:${(100 * (end(x) - x.a) / NT).toFixed(2)}%"></span>`).join("")}</div></div>`;
-  const qw = t => `<span class="qw" data-qk="${t.k}">${esc(t.f)}</span>`;
-  html += `<div class="tr${NT > 50 ? " long" : ""}">${T.toks.map(t => inHit(t.k, h) ? `<mark class="trhit">${qw(t)}</mark>` : same.some(x => x !== h && inHit(t.k, x)) ? `<mark class="trhit2" data-hk="${same.findIndex(x => x !== h && inHit(t.k, x))}">${esc(t.f)}</mark>` : qw(t)).join(" ")}</div>`;
+  const qw = t => `<span class="qw" data-qk="${t.k}" data-rk="${t.k}">${esc(t.f)}</span>`;
+  html += `<div class="tr${NT > 50 ? " long" : ""}">${T.toks.map(t => inHit(t.k, h) ? `<mark class="trhit">${qw(t)}</mark>` : same.some(x => x !== h && inHit(t.k, x)) ? `<mark class="trhit2" data-hk="${same.findIndex(x => x !== h && inHit(t.k, x))}" data-rk="${t.k}">${esc(t.f)}</mark>` : qw(t)).join(" ")}</div><div id="rgbar" class="rgbar"></div>`;
   html += `<div class="vbtns">${[["pat", "Structural type"], ["tok", "Words"], ["tree", "Tree"], ["brk", "Brackets (psd)"]].map(([k, v]) => `<button data-v="${k}" class="${detailView === k ? "on" : ""}">${v}</button>`).join("")}</div><div id="tview"></div>`;
   html += `<p class="meta">Click a tag for its explanation, a word for its meaning in place. Source: Frellesvig, Horn et al. (2026) Oxford-NINJAL Corpus of Old Japanese (as of 2026-11-18), annotation CC BY 4.0.</p></div>`;
   const d = $("#detail"); d.dataset.mode = ""; d.innerHTML = html;
-  d.querySelectorAll(".vbtns button").forEach(b => b.onclick = () => { detailView = b.dataset.v; showText(curHit); });
-  d.querySelectorAll("[data-hn]").forEach(b => b.onclick = () => showText(same[si + +b.dataset.hn]));
-  d.querySelectorAll("[data-hk]").forEach(s => s.onclick = ev => { ev.stopPropagation(); showText(same[+s.dataset.hk]); });
+  d.querySelectorAll(".vbtns button").forEach(b => b.onclick = () => { setDetailView(b.dataset.v); showText(curHit, BR_FROM); });
+  brBind(d, T); rgInit(T);
+  d.querySelectorAll("[data-hn]").forEach(b => b.onclick = () => showText(same[si + +b.dataset.hn], BR_FROM));
+  d.querySelectorAll("[data-hk]").forEach(s => s.onclick = ev => { ev.stopPropagation(); if (rgTap(s)) return; const sl = window.getSelection(); if (sl && !sl.isCollapsed) return; showText(same[+s.dataset.hk], BR_FROM); });
   $("#tohit").onclick = () => scrollToHit(true);
   $("#ocrep").onclick = () => ocReport(h);
   renderTView($("#detail #tview"), h, detailView);
@@ -5893,7 +6233,7 @@ function ocReport(h){
 function scrollToHit(force){
   const d = $("#detail"), tr = d.querySelector(".tr.long"), m = tr && tr.querySelector("mark.trhit");
   if (m) tr.scrollTop = Math.max(0, m.offsetTop - tr.clientHeight / 2 + m.offsetHeight / 2);
-  const el = detailView === "pat" ? null : d.querySelector("#tview .tok.hit, #tview .tw.hit, #tview .lab.hit");
+  const el = detailView === "pat" ? null : d.querySelector("#tview .tok.hit, #tview .fr.hit, #tview .tw.hit, #tview .lab.hit");
   if (el && (force || curHit.T.toks.length > 40)) el.scrollIntoView({block:"center", behavior:force ? "smooth" : "auto"});
   else if (force && m) d.querySelector(".tr").scrollIntoView({block:"center", behavior:"smooth"});
 }
@@ -5904,10 +6244,362 @@ function tokTitle(T, t){
 }
 function compAnc2(T, n){ for (let p = T.nodes[n].par; p >= 0; p = T.nodes[p].par) if (T.nodes[p].lem) return p; return -1; }
 function ancestors(T, n){ const out = []; for (let p = T.nodes[n].par; p >= 0; p = T.nodes[p].par) out.push(T.nodes[p].lab); return out; }
+/* ---------------- 構文木を枠で見せる ----------------
+   一つの枠が木の節点一つ（節・句）．名前は tagName．閉じた枠には中の本文だけを出し，押すと一段開いて説明を出す */
+let TREE_STYLE = "fr", FR_TAGS = false;
+try { TREE_STYLE = localStorage.getItem("kns-tree") === "ul" ? "ul" : "fr"; FR_TAGS = localStorage.getItem("kns-frtags") === "1"; } catch (e) {}
+const frIsFrame = (T, n) => T.nodes[n].tok < 0 && ["節", "句"].includes(kindOfLab(T.nodes[n].lab));
+const frText = (T, n) => n < 0 ? "" : T.toks.slice(T.nodes[n].a, T.nodes[n].b).map(t => t.f).join(" ");
+const frGap = (T, n) => T.nodes[n].b <= T.nodes[n].a;
+/* その枠がどういうまとまりか．語形は木から取る */
+function frDesc(T, n){
+  const N = T.nodes[n], lab = N.lab.replace(/;.*$/, ""), P = N.par >= 0 ? T.nodes[N.par] : null, out = [];
+  const q = s => s ? (EN ? `<i>${esc(s)}</i>` : `「<span class="frw">${esc(s)}</span>」`) : "";
+  const word = m => { let x = m; while (x >= 0 && T.nodes[x].tok < 0 && ["節", "句"].includes(kindOfLab(T.nodes[x].lab))) x = headOf(T, x); return x < 0 ? "" : frText(T, x); };
+  /* 節は述語を語幹の側から：mi ramu，nari kyeri のように，後ろに付く XTN・COP だけを述語としない */
+  const main = m => {
+    if (HD_CLAUSE.test(T.nodes[m].lab) && !/^CP|^multi/.test(T.nodes[m].lab)){
+      const ch = T.nodes[m].ch; let k = ch.length - 1; while (k >= 0 && !HD_PRED.test(T.nodes[ch[k]].lab)) k--;
+      if (k < 0) return "";
+      const e = T.nodes[ch[k]].b; while (k > 0 && /^(XTN|COP)(-|$)/.test(T.nodes[ch[k]].lab) && HD_PRED.test(T.nodes[ch[k - 1]].lab)) k--;
+      const x = T.nodes[ch[k]]; if (["節", "句"].includes(kindOfLab(x.lab))) return word(ch[k]);
+      return T.toks.slice(x.a, e).map(t => t.f).join(" ");
+    }
+    return word(m);
+  };
+  const head0 = main(n), pred0 = P ? main(N.par) : "", head = q(head0), pred = pred0 === head0 ? "" : q(pred0);
+  const pr = head ? `述語は${head}．` : "";
+  let fn = lab.split("-").slice(1).filter(x => TN_FN[x] && !/^(SEM|ZYO|KKE|HST|QFR)$/.test(x)); if (fn.includes("ADV")) fn = []; if (fn.includes("MPT")) fn = ["MPT"];
+  const fnm = fn.map(x => TN_FN[x][EN ? 1 : 0]).join(EN ? ", " : "・");
+  const role = () => !pred || /-(VOC|PRD|ARG|APP|QFR|HST)/.test(lab) && !/-(SBJ|OB1|OB2)/.test(lab) ? "" : fn.length ? (EN ? `${fnm[0].toUpperCase() + fnm.slice(1)} of ${pred}.` : `${pred}の${fnm}．`) : EN ? `Modifies ${pred}.` : `${pred}を修飾する．`;
+  const next = P ? P.ch.slice(P.ch.indexOf(n) + 1) : [];
+  if (frGap(T, n)){
+    let r = N.par; while (r >= 0 && !/^IP-REL/.test(T.nodes[r].lab)) r = T.nodes[r].par;
+    const h = r >= 0 && T.nodes[r].par >= 0 ? q(word(T.nodes[r].par)) : "";
+    out.push(EN ? `Silent element.${h ? ` It corresponds to the head noun ${h}.` : ""}` : `音形のない要素．${h ? `関係節の主要部${h}に対応する．` : ""}`);
+  } else if (/^IP-MAT/.test(lab)) out.push(EN ? `One sentence. Its predicate is ${head}.` : pr);
+  else if (lab === "multi-sentence") out.push(EN ? "Several sentences side by side." : "複数の文が並ぶ．");
+  else if (lab === "CP-FINAL") out.push(EN ? "The body of the sentence and the right-dislocated element." : "文の本体と右方転位要素からなる．");
+  else if (/^IP-SUB/.test(lab)) out.push(EN ? `The body without the right-dislocated element. Its predicate is ${head}.` : `右方転位要素を除いた本体．${pr}`);
+  else if (/^IP-(REL|EMB)/.test(lab)){ const h = pred; out.push(EN ? `${h ? `Head noun: ${h}. ` : ""}${head ? `Predicate: ${head}.` : ""}` : `${h ? `主要部名詞は${h}．` : ""}${pr}`); }
+  else if (/^IP-ADV/.test(lab)) out.push(EN ? `Ends in ${head}${pred ? ` and modifies ${pred}` : ""}.` : `${pr}${pred ? `${pred}を修飾する．` : ""}`);
+  else if (/^IP-ARG/.test(lab)) out.push(EN ? `${pred ? `Complement of ${pred}. ` : ""}${head ? `Predicate: ${head}.` : ""}` : `${pred ? `${pred}の補文．` : ""}${pr}`);
+  else if (/^IP-PRP/.test(lab)) out.push(EN ? `The purpose of ${pred || "the movement"}.` : `${pr}${pred ? `${pred}の目的を表す．` : ""}`);
+  else if (/^IP-EPT/.test(lab)) out.push(next.length ? (EN ? `Attached to ${q(frText(T, next[0]))}.` : `${q(frText(T, next[0]))}にかかる．`) : "");
+  else if (/^PP/.test(lab)){
+    const ps = N.ch.filter(c => /^P-/.test(T.nodes[c].lab)).map(c => frText(T, c)), gen = N.ch.some(c => T.nodes[c].lab === "P-CASE-GEN");
+    if (ps.length) out.push(EN ? `Marked by ${ps.map(q).join(" ")}.` : `助詞は${ps.map(q).join("")}．`);
+    else out.push(EN ? "Tagged as a particle phrase, but it has no particle of its own." : "直下に助詞のない助詞句．");
+    if (pred && (lab !== "PP" || !gen || /^(IP|CP)/.test(P.lab))) out.push(role());
+    else if (pred) out.push(EN ? `Modifies ${pred}.` : `${pred}を修飾する．`);
+  } else if (/^NP/.test(lab)){
+    out.push(EN ? `Its head is ${head}.` : `主要部は${head}．`);
+    if (lab !== "NP" && P && /^(IP|CP)/.test(P.lab)) out.push(role());
+  } else if (/^IP-NMZ/.test(lab)) out.push(EN ? head ? `Predicate: ${head}.` : "" : pr);
+  else if (/^CONJP/.test(lab)) out.push(EN ? "One member of a coordination." : "等位構造の一項．");
+  else if (/^FRAG/.test(lab)) out.push(EN ? "Not a complete sentence, or partly unreadable." : "文をなさない断片，または判読できない語を含む箇所．");
+  else if (/^IP-ZYO/.test(lab)) out.push(EN ? "A jokotoba leading into the words after it." : "後続の語句を導く序詞．");
+  else if (/^IP-RDP/.test(lab)) out.push(EN ? "The first member of the reduplication." : "動詞重複の前項．");
+  else if (HD_CLAUSE.test(lab)) out.push(head ? (EN ? `Ends in ${head}.` : pr) : "");
+  if (!out.some(Boolean)) out.push(!HD_CLAUSE.test(lab) || /^IP-(EPT|IPT)/.test(lab) ? "" : EN ? "The predicate could not be identified automatically." : "述語を自動では特定できない．");
+  const conv = [[/^(CP-FINAL|IP-SUB)/, "右方転位のある文は，全体を CP-FINAL，本体を IP-SUB とする．主節を IP-MAT だけで検索すると，これが漏れる", "right-dislocation sentences are CP-FINAL as a whole and IP-SUB for the body, so a search for IP-MAT alone misses them"],
+    [/-MPT/, "補文の主語が主節の目的語位置に繰り上がったものとみる", "the subject of the complement is taken to be raised to object position"],
+    [/-ARG/, "主語か目的語かを決定できない項に付ける", "used for an argument that cannot be identified as subject or object"],
+    [/^IP-EMB/, "節内に空所のない連体節を IP-REL と区別する．ただし IP-REL とされている例も多い", "kept apart from IP-REL when the clause has no gap, though many such cases are tagged IP-REL"],
+    [/^IP-EPT/, "枕詞は一語でも節として扱う", "a makurakotoba is treated as a clause even when it is one word"],
+    [/-IHRC/, "主要部名詞が節の内部にあるとみる", "the head noun is taken to be inside the clause"],].filter(c => (/^IP-ARG/.test(lab) ? c[0].source !== "-ARG" : true) && c[0].test(lab));
+  if (conv.length) out.push(`<span class="frconv">${EN ? "ONCOJ analysis: " : "ONCOJ の分析："}${esc(conv.map(c => c[EN ? 2 : 1]).join(EN ? "; " : "．"))}${EN ? "." : "．"}</span>`);
+  if (/^(IP-NMZ-FRM|IP-IPT|IP-SBJ|PP-OBJ|PP-MAT|PP-FRM|NP-PRED)$/.test(lab)) out.push(`<span class="frconv">${EN ? "This tag is not described in the ONCOJ legend." : "ONCOJ の凡例に説明のないタグ．"}${lab === "IP-NMZ-FRM" ? (EN ? " The name here is based on the examples." : "名前は用例から付けた．") : ""}</span>`);
+  return out.filter(Boolean).join(EN ? " " : "");
+}
+function renderFrames(box, h){
+  const T = h.T, hitTok = k => k >= h.a && k < h.b, hitNode = new Set(h.nodes || []), open = new Set(), roots = T.nodes.filter(N => N.par < 0).map(N => N.i);
+  let sel = -1, foc = -1, sg = -1;   // foc：見ている範囲の根（-1 は歌全体），sg：選んだ句
+  const canOpen = n => frIsFrame(T, n) && !frGap(T, n);
+  T.nodes.forEach(N => { if (canOpen(N.i) && (N.d < 2 || (h.b > h.a && N.a <= h.a && N.b >= h.b && !hitNode.size))) open.add(N.i); });
+  hitNode.forEach(n => { for (let p = n; p >= 0; p = T.nodes[p].par) if (canOpen(p)) open.add(p); });
+  /* 当たりをちょうど含むいちばん小さい枠 */
+  const hitRoot = (() => {
+    let n = hitNode.size ? Math.min(...hitNode) : h.b > h.a ? T.toks[h.a].node : -1;
+    const b = hitNode.size ? T.nodes[n].b : h.b;
+    while (n >= 0 && (!frIsFrame(T, n) || frGap(T, n) || T.nodes[n].b < b)) n = T.nodes[n].par;
+    return n;
+  })();
+  const upFrame = n => { let p = T.nodes[n].par; while (p >= 0 && !frIsFrame(T, p)) p = T.nodes[p].par; return p; };
+  const nseg = T.segs.length, segToks = s => T.toks.filter(t => t.seg === s);
+  const segm = k => k === 0 || T.toks[k].seg !== T.toks[k - 1].seg ? `<span class="segm" title="${esc(T.segs[T.toks[k].seg] || "")}">${T.toks[k].seg + 1}</span>` : "";
+  const plain = (a, b) => { const one = k => segm(k) + `<span class="tw${hitTok(k) ? " hit" : ""}${T.toks[k].seg === sg ? " sg" : ""}">${esc(T.toks[k].f)}</span>`, r = (x, y) => Array.from({length:y - x}, (_, i) => one(x + i)).join(" ");
+    return b - a > 40 ? r(a, a + 24) + ` <span class="tg">…</span> ` + r(b - 8, b) : r(a, b); };
+  const gl = N => { const e = N.lem ? ON.lex[N.lem] : null; return e && !/^(-|[A-Z.]+)$/.test(e[2] || "-") ? e[2] : ""; };
+  const word = n => {
+    const N = T.nodes[n], cap = `<small>${FR_TAGS ? labSpan(N.lab, hitNode.has(n) ? " hit" : "") : esc(tagName(N.lab))}</small>${gl(N) ? `<small class="g">${esc(gl(N))}</small>` : ""}`, at = N.lem ? ` data-lem="${esc(N.lem)}"` : "";
+    if (N.tok >= 0){ const t = T.toks[N.tok]; return `<span class="frt${hitNode.has(n) ? " hit" : ""}"${at} title="${esc(tokTitle(T, t))}">${segm(t.k)}<span class="tw${hitTok(t.k) ? " hit" : ""}${t.seg === sg ? " sg" : ""}">${esc(t.f)}</span>${cap}</span>`; }
+    if (!N.ch.length) return `<span class="frt"><span class="tw">＿＿</span>${cap}</span>`;
+    return `<span class="frt frg${hitNode.has(n) ? " hit" : ""}"${at}><span class="frr">${N.ch.map(node).join("")}</span><span class="frgc">${cap}</span></span>`;
+  };
+  const node = n => {
+    if (!frIsFrame(T, n)) return word(n);
+    const N = T.nodes[n], gap = frGap(T, n), op = open.has(n), e = N.lem ? ON.lex[N.lem] : null;
+    return `<div class="fr k-${kindOfLab(N.lab)}${hitNode.has(n) ? " hit" : ""}${N.d > 7 ? " deep" : ""}"><div class="frh"><button type="button" data-fr="${n}" ${gap ? "" : `aria-expanded="${op}"`}><span class="frv" aria-hidden="true">${gap ? "" : op ? "▾" : "▸"}</span>${esc(tagName(N.lab))}</button>${FR_TAGS ? labSpan(N.lab, "") : ""}</div>` +
+      (sel === n ? `<div class="frd">${frDesc(T, n)} <button type="button" class="frm" data-frt="${esc(N.lab)}">${EN ? `About ${esc(N.lab)}` : `${esc(N.lab)} の説明と用例`}</button>${n === foc ? "" : ` <button type="button" class="frm" data-foc="${n}">${EN ? "Show this frame only" : "この枠だけを見る"}</button>`}${termMain(N.lab).length ? ` <button type="button" class="frm" data-term="${esc(N.lab)}">${EN ? "What the term means" : "用語の意味"}</button>` : ""}${gap ? "" : rgHTML(T, {node:n})}</div>` : "") +
+      (op ? `<div class="frb">${N.ch.map(node).join("")}</div>` : `<div class="frc" data-fr="${n}">${gap ? `<span class="tw">＿＿</span> <span class="tg">${EN ? "trace" : "痕跡"}</span>` : plain(N.a, N.b)}</div>`) + `</div>`;
+  };
+  const shown = f => { const go = n => { if (!frIsFrame(T, n)) return T.nodes[n].ch.forEach(go); f(n); if (open.has(n)) T.nodes[n].ch.forEach(go); }; (foc >= 0 ? [foc] : roots).forEach(go); };
+  const under = n => { for (let p = n; p >= 0; p = T.nodes[p].par) if (p === foc) return true; return foc < 0; };
+  /* 見ている範囲の，外側の枠の並び．押すとそこまで広がる */
+  const crumbs = () => { if (foc < 0) return ""; const l = []; for (let p = foc; p >= 0; p = upFrame(p)) l.unshift(p);
+    return `<div class="frcr"><button type="button" class="frm" data-foc="-1">${EN ? "Whole text" : "歌全体"}</button>${l.map(p => ` › ${p === foc ? `<b>${esc(tagName(T.nodes[p].lab))}</b>` : `<button type="button" class="frm" data-foc="${p}">${esc(tagName(T.nodes[p].lab))}</button>`}`).join("")}</div>`; };
+  const goSeg = s => { if (s < 0 || s >= nseg) return; const ts = segToks(s); sg = s; sel = -1; if (!ts.length) return draw();
+    if (!ts.every(t => under(t.node))) foc = -1;
+    ts.forEach(t => { for (let p = t.node; p >= 0; p = T.nodes[p].par) if (canOpen(p)) open.add(p); });
+    draw(); const e = box.querySelector(".tw.sg"); if (e) e.scrollIntoView({block:"center", behavior:"smooth"}); };
+  const draw = focus => {
+    const B = (a, ja, en, on) => `<button type="button" data-fa="${a}"${on === undefined ? "" : ` class="${on ? "on" : ""}" aria-pressed="${!!on}"`}>${EN ? en : ja}</button>`;
+    box.innerHTML = `<div class="frbar"><span class="frl">${EN ? "Range" : "範囲"}</span>${B("whole", "歌全体", "Whole text", foc < 0)}${hitRoot >= 0 ? B("hit", "該当箇所だけ", "Hit only", foc === hitRoot) : ""}${foc >= 0 ? B("out", "一段外まで広げる", "Widen by one level") : ""}
+      <span class="frl">${EN ? "Segment" : "句"}</span><span class="frsg"><button type="button" data-fa="sp" aria-label="${EN ? "Previous segment" : "前の句"}"${sg > 0 ? "" : " disabled"}>◀</button><select aria-label="${EN ? "Go to a segment" : "句を選んでそこを開く"}"><option value="-1">${EN ? "Go to…" : "選んで開く"}</option>${T.segs.map((x, i) => `<option value="${i}"${i === sg ? " selected" : ""}>${i + 1} ${esc(x || "")}</option>`).join("")}</select><button type="button" data-fa="sn" aria-label="${EN ? "Next segment" : "次の句"}"${sg < nseg - 1 ? "" : " disabled"}>▶</button></span></div>
+      <div class="frbar"><button type="button" data-fa="more">${EN ? "Open one level" : "一段開く"}</button><button type="button" data-fa="less">${EN ? "Close one level" : "一段閉じる"}</button>${B("all", "すべて開く", "Open all")}${B("none", "すべて閉じる", "Close all")}<button type="button" data-fa="tags" class="${FR_TAGS ? "on" : ""}" aria-pressed="${FR_TAGS}">${EN ? "Show ONCOJ tags" : "ONCOJ のタグも出す"}</button><button type="button" data-fa="ul">${EN ? "Indented tree" : "字下げの木で見る"}</button></div>` + crumbs() + (foc >= 0 ? node(foc) : roots.map(node).join(""));
+    box.querySelector(".frsg select").onchange = ev => { const v = +ev.target.value; if (v < 0){ sg = -1; draw(); } else goSeg(v); };
+    box.querySelectorAll("[data-foc]").forEach(b => b.onclick = ev => { ev.stopPropagation(); foc = +b.dataset.foc; if (foc >= 0) open.add(foc); sel = -1; draw(); });
+    if (focus) { const b = box.querySelector(focus); if (b) b.focus({preventScroll:true}); }
+    box.querySelectorAll("[data-fr]").forEach(b => b.onclick = ev => { ev.stopPropagation(); const n = +b.dataset.fr;
+      if (canOpen(n)){ if (!open.has(n)){ open.add(n); sel = n; } else if (sel === n || ev.target.closest(".frv")){ open.delete(n); sel = -1; } else sel = n; } else sel = sel === n ? -1 : n;
+      draw(`button[data-fr="${n}"]`); });
+    box.querySelectorAll("[data-fa]").forEach(b => b.onclick = () => { const a = b.dataset.fa, l = []; sel = -1;
+      if (a === "more"){ shown(n => { if (canOpen(n) && !open.has(n)) l.push(n); }); l.forEach(n => open.add(n)); }
+      else if (a === "less"){ let d = -1; shown(n => { if (open.has(n)){ l.push(n); d = Math.max(d, T.nodes[n].d); } }); l.filter(n => T.nodes[n].d === d).forEach(n => open.delete(n)); }
+      else if (a === "all") T.nodes.forEach(N => { if (canOpen(N.i) && under(N.i)) open.add(N.i); });
+      else if (a === "none") T.nodes.forEach(N => { if (under(N.i)) open.delete(N.i); });
+      else if (a === "whole") foc = -1;
+      else if (a === "hit"){ foc = hitRoot; open.add(foc); }
+      else if (a === "out"){ foc = upFrame(foc); if (foc >= 0) open.add(foc); }
+      else if (a === "sp" || a === "sn"){ goSeg(sg + (a === "sn" ? 1 : -1)); return; }
+      else if (a === "tags"){ FR_TAGS = !FR_TAGS; try { localStorage.setItem("kns-frtags", FR_TAGS ? "1" : "0"); } catch (e) {} }
+      else { setTreeStyle("ul"); renderTView(box, h, "tree"); return; }
+      draw(`[data-fa="${a}"]`); });
+    box.querySelectorAll("[data-term]").forEach(b => b.onclick = ev => { ev.stopPropagation(); termPop(b, b.dataset.term); });
+    rgBind(box);
+    box.querySelectorAll("[data-frt]").forEach(b => b.onclick = ev => { ev.stopPropagation(); showTag(b.dataset.frt); });
+    box.querySelectorAll("[data-lem]").forEach(el => el.onclick = ev => { ev.stopPropagation(); qlLem(el.dataset.lem, el); });
+    box.querySelectorAll(".lab[data-tag]").forEach(el => el.onclick = ev => { ev.stopPropagation(); showTag(el.dataset.tag); });
+  };
+  draw();
+}
+/* ---------------- 統語論の用語 ----------------
+   [用語（先頭が見出し，あとは別名）, 英語, 意味, 英語の意味, 構文目録の項目, その用語に当たるタグの正規表現]．構文目録・用語の一覧・枠の説明・タグの説明で共通に使う */
+const TERMS = [
+  ["節の種類", "Clause types"],
+  [["主節", "主文"], ["main clause", "matrix clause"], "ほかの節に埋め込まれていない節．", "A clause not embedded in another clause.", "kakari rentai-final exc-final imperative question conditional subjless", "^IP-MAT"],
+  [["従属節", "従属文"], ["subordinate clause", "embedded clause"], "ほかの節の中に埋め込まれた節．補文・関係節・副詞節などがある．", "A clause embedded in another: complement, relative and adverbial clauses.", "cond-clause provisional concessive relative arg-clause nmz gerund-te renyo-chushi", ""],
+  [["関係節"], ["relative clause"], "名詞を修飾する節のうち，修飾される名詞に対応する空所を節内にもつもの．", "A clause modifying a noun, with a gap inside it corresponding to that noun.", "relative stacked-rel rel-gap-subj rel-gap-obj rel-gap-adv rel-trans-subj headless-rel ihrc head-noun", "^IP-REL"],
+  [["空所のない連体節", "同格節", "内容節", "外の関係"], ["gapless adnominal clause", "appositive clause", "content clause"], "名詞を修飾するが，その名詞に対応する空所をもたない節．「人が来る音」の「人が来る」の類．", "A clause modifying a noun without a gap for it, as in ‘the sound of people coming’.", "outer-rel koto-rel formal-noun toki-rel", "^IP-EMB"],
+  [["主要部内在型関係節", "内在型関係節"], ["internally headed relative clause", "IHRC"], "修飾される名詞が節の外でなく内部に現れる関係節．「りんごが皿の上にあったのを食べた」の類．", "A relative clause whose head noun appears inside the clause.", "ihrc", "-IHRC"],
+  [["副詞節", "連用修飾節", "付加節"], ["adverbial clause", "adjunct clause"], "述語や節を修飾する従属節．条件・理由・逆接・様態などを表す．", "A subordinate clause modifying a predicate or clause: condition, reason, concession, manner.", "conditional provisional cond-clause concessive tomo gerund-te renyo-chushi mi-bare adj-ku-bare deep-adv cond-in-cond", "^IP-ADV"],
+  [["補文", "補文節", "補部節", "項節"], ["complement clause", "argument clause"], "述語が項としてとる節．「…と言ふ」「…と思ふ」の「…と」など．", "A clause taken as an argument by a predicate, such as the quoted clause of ‘say’ or ‘think’.", "arg-clause quote quote-clause omop-to to-ip to-mi perc-adn kak-pred paratactic-comp gerund-comp koto-rel nml-subj nml-obj adn-subj adn-obj", "^IP-ARG"],
+  [["名詞化節", "準体句", "名詞節"], ["nominalized clause", "nominalization"], "全体が名詞句と同じ分布をもつ節．上代語では連体形やク語法による．", "A clause with the distribution of a noun phrase; in Old Japanese formed with the adnominal or -aku.", "nmz nmz-subj nmz-obj nmz-bare nmz-prd ku-gopo ku-gopo-clause headless-rel", "^IP-NMZ"],
+  [["目的節"], ["purpose clause", "purposive clause"], "移動などの目的を表す節．「見に行く」の「見に」の類．", "A clause giving the purpose, for example of a movement.", "purpose-motion to-purpose mu-to tame-purpose", "^IP-PRP"],
+  [["条件節", "前件"], ["conditional clause", "protasis"], "条件を表す副詞節．未然形＋ば は仮定，已然形＋ば は確定の条件を表す．", "An adverbial clause giving a condition: hypothetical with -aba, realized with -eba.", "conditional cond-clause provisional exc-cond adj-kupa adj-kyeba zupa cond-in-cond", ""],
+  [["譲歩節", "逆接節"], ["concessive clause"], "主節の内容から予想されることに反する事態を表す副詞節．", "An adverbial clause whose content runs against the main clause.", "concessive tomo koso-concessive adj-tomo monowo", ""],
+  [["節連鎖", "テ形節"], ["clause chaining", "converb"], "連用形や接続形の節を，等位でも典型的な従属でもないかたちで続けること．", "Linking clauses with infinitive or gerund forms, neither coordinate nor typically subordinate.", "gerund-te renyo-chushi adj-ku-subj mi-subj", ""],
+  ["句と構造", "Phrases and structure"],
+  [["構成素", "句構造"], ["constituent", "phrase structure"], "文の中で一つのまとまりとしてふるまう語の並び．木では一つの節点の下にある語の全体．", "A string of words behaving as a unit; in a tree, everything under one node.", "", ""],
+  [["主要部", "主辞", "ヘッド"], ["head"], "句の性質を決める中心の要素．名詞句では名詞，節では述語．", "The element that determines the nature of a phrase: the noun of a noun phrase, the predicate of a clause.", "head-noun", ""],
+  [["名詞句", "NP"], ["noun phrase", "NP"], "名詞を主要部とする句．", "A phrase headed by a noun.", "bare-subj bare-obj appos-np nominal-kamo kumatagi-np", "^NP"],
+  [["助詞句", "後置詞句", "PP"], ["particle phrase", "postpositional phrase", "PP"], "名詞句などに助詞が付いた句．", "A phrase made of a noun phrase or the like plus a particle.", "gen-mod wo-obj topic-pa allative comitative", "^PP"],
+  [["等位項", "等位構造", "等位接続", "並列"], ["conjunct", "coordination"], "同じ資格で並べられた語句の一つひとつ．その全体を等位構造という．", "Each of the phrases joined on an equal footing; the whole is a coordinate structure.", "conj-phrase alt-ka", "^CONJP"],
+  [["同格"], ["apposition"], "同じものを指す名詞句を並べる関係．", "Noun phrases side by side that refer to the same thing.", "appos-np appos-no", "-APP"],
+  [["付加語", "付加詞", "連用修飾語"], ["adjunct", "adverbial"], "述語が必ずしも要求しない，時・場所・様態などを表す要素．", "An element not required by the predicate: time, place, manner and so on.", "wo-adjunct rel-gap-adv src-yu", "^(NP|PP)(-[A-Z0-9]+)*-ADV|^IP-NMZ-ADV"],
+  [["項"], ["argument"], "述語が意味の上で要求する要素．主語・目的語など．", "An element required by the meaning of the predicate, such as subject and object.", "transitive intransitive ditransitive null-arg path-arg", ""],
+  [["痕跡", "空所", "空範疇"], ["trace", "gap", "empty category"], "移動や関係節化によって，音形をもたずに残ると分析される要素．ONCOJ は *T* と書く．", "A silent element analysed as left behind by movement or relativization; *T* in ONCOJ.", "rel-gap-subj rel-gap-obj rel-gap-adv", "^\\*T\\*"],
+  [["断片"], ["fragment"], "文として完結しない語句．", "Words that do not form a complete sentence.", "", "^FRAG"],
+  ["文法関係と意味役割", "Grammatical relations and semantic roles"],
+  [["文法関係", "文法機能"], ["grammatical relation", "grammatical function"], "主語・目的語など，語句が節の中でもつ統語上の関係．", "The syntactic relation a phrase bears in its clause, such as subject or object.", "topic-free", ""],
+  [["主語"], ["subject"], "述語の項のうち，統語上もっとも上位にあるもの．上代語では無助詞か，が・の・い などを伴う．", "The syntactically most prominent argument; in Old Japanese bare or with ga, no, i.", "gen-subj nom-i bare-subj topic-subj double-subj subjless subj-top imp-subj", "-SBJ"],
+  [["第一目的語", "目的語", "直接目的語"], ["primary object", "direct object", "object"], "他動詞の主な目的語．ONCOJ では OB1．経路や起点の を もこれに入る．", "The main object of a transitive verb, OB1 in ONCOJ; it includes path and source wo.", "wo-obj bare-obj obj-clause osv dom cognate-obj obj-top obj-double", "-OB1"],
+  [["第二目的語", "間接目的語"], ["secondary object", "indirect object"], "目的語のほかに述語がとるもう一つの項．与格の に を伴うことが多い．", "A further argument beside the object, often with dative ni.", "ditransitive passive-agt causee", "-OB2"],
+  [["文法関係が未定の項", "未定の項"], ["argument of undetermined relation"], "主語か目的語かを決定できない項．", "An argument that cannot be identified as subject or object.", "topic-free", "^(NP|PP|IP-NMZ).*-ARG"],
+  [["繰り上げ目的語", "繰り上げ", "目的語への繰り上げ", "ECM", "例外的格標示"], ["raised object", "raising", "raising to object", "exceptional case marking", "ECM"], "意味の上では補文の主語に当たるが，主節の目的語の位置に現れる語句．ONCOJ では MPT．", "A phrase understood as the subject of a complement but placed as object of the main clause; MPT in ONCOJ.", "raising", "-MPT"],
+  [["述語", "述部"], ["predicate"], "主語などの項について述べる要素．動詞・形容詞のほか，名詞句も述語になる．", "The element that says something of its arguments: verb, adjective or noun phrase.", "nominal-pred adj-pred so-copula nmz-prd", "-PRD"],
+  [["呼格", "呼びかけ"], ["vocative", "address"], "聞き手などに呼びかける語句．", "A phrase used to call on the addressee.", "voc voc-ya-phb", "-VOC"],
+  [["意味役割", "主題役割", "θ役割", "シータ役割"], ["semantic role", "thematic role", "theta role"], "動作主・経験者・着点など，項が事態の中で担う役割．", "The part an argument plays in the event: agent, experiencer, goal and so on.", "passive-agt causee xpr-subj goal-ni src-yu wo-adjunct", ""],
+  [["動作主", "動作者"], ["agent"], "動作を意図的に行うもの．ONCOJ では受身文の に の句などに付く．", "The one who carries out an action; in ONCOJ marked for example on the ni phrase of a passive.", "passive-agt active", "-AGT"],
+  [["経験者"], ["experiencer"], "感情・知覚・思考などを経験するもの．", "The one who feels, perceives or thinks.", "xpr-subj psych-ga psych-pred psych-yu-ga", "-XPR"],
+  [["被使役者"], ["causee"], "使役文で，動作をさせられるもの．", "The one made to act in a causative.", "causee wo-causee causative", "-CZZ"],
+  [["着点"], ["goal"], "移動や授与の行き着く先．", "The end point of a movement or transfer.", "goal-ni allative motion-goal gari-gosi", "-GOL"],
+  [["経路"], ["path"], "移動の通る場所．", "The place passed through in a movement.", "wo-adjunct path-arg motion-goal", "-PTH"],
+  [["起点"], ["source"], "移動や時間のはじまる所．", "The starting point of a movement or time.", "src-yu wo-adjunct path-arg temp-ablative", "-SRC"],
+  [["随伴者", "共同者"], ["comitative"], "動作をともにするもの．共格の と で表される．", "The one accompanying in an action, marked with comitative to.", "comitative", "-COM$"],
+  [["格", "格標示"], ["case", "case marking"], "名詞句が節の中でもつ関係を，助詞などで示すこと．", "Marking the relation of a noun phrase in its clause, here by particles.", "gen-subj wo-obj bare-subj bare-obj nom-i dom", "^P-CASE"],
+  [["示差的目的語標示", "DOM"], ["differential object marking"], "目的語の特定性・有生性などによって，格標示の有無が分かれること．", "Marking some objects and not others according to specificity, animacy and the like.", "dom wo-obj bare-obj sov-bare bare-obj-moved", ""],
+  [["活格性", "分裂自動詞性", "能格性", "アラインメント"], ["active alignment", "split intransitivity", "ergativity", "alignment"], "自動詞の主語の扱いが，動作主的か否かなどによって分かれること．主語・目的語の標示の型をアラインメントという．", "Treating intransitive subjects differently according to agentivity; alignment is the overall pattern of marking.", "active nom-i si-marking prefix-i prefix-sa", ""],
+  [["ゼロ代名詞", "pro 脱落", "空項"], ["null pronoun", "pro-drop", "null argument"], "音形をもたない代名詞的な項．ONCOJ では注釈されていない．", "A pronominal argument with no sound; not annotated in ONCOJ.", "null-arg subjless", ""],
+  ["語順と移動", "Word order and movement"],
+  [["右方転位", "右方転位文", "倒置", "後置文"], ["right dislocation", "inversion", "postposing"], "文の要素が，文末の述語より後ろに現れること．ONCOJ は全体を CP-FINAL，本体を IP-SUB とする．", "Placing an element after the sentence-final predicate; ONCOJ labels the whole CP-FINAL and the body IP-SUB.", "right-disl final-obj final-nmz sub-island emotional-response", "^CP-FINAL|^IP-SUB"],
+  [["かき混ぜ", "スクランブリング", "目的語の前置"], ["scrambling", "object fronting"], "主語・目的語などの語順が，基本の順から入れ替わること．", "Reordering of subject, object and so on away from the basic order.", "osv bare-obj-moved bare-obj-gen bare-subj-wo", ""],
+  [["wh 移動", "疑問詞移動", "疑問詞の前置"], ["wh-movement", "wh-fronting"], "疑問詞句が節の前のほうの決まった位置に現れること．上代語にあるかどうかは議論がある．", "Placement of interrogative phrases in a fixed position early in the clause; debated for Old Japanese.", "wh-front wh-before-gen focus-front foc-before-gen", ""],
+  [["島", "統語的な島", "島の制約"], ["island", "syntactic island"], "その中から外へ要素を取り出せない領域．ONCOJ の凡例は IP-SUB をこう呼ぶが，移動の制約とは別の用法．", "A domain from which nothing can be extracted; the ONCOJ legend uses the word for IP-SUB in a different sense.", "sub-island", ""],
+  ["情報構造と一致", "Information structure and concord"],
+  [["主題", "話題", "トピック"], ["topic"], "文が何について述べるかを示す要素．係助詞 は・も と関わる．", "What the sentence is about; connected with the particles pa and mo.", "topic-pa topic-free topic-subj multi-topic topic-before-focus", "^P-TOP"],
+  [["焦点", "フォーカス"], ["focus"], "文の中で新しい情報や，ほかと対比される情報を担う部分．係助詞 そ・か・や・こそ・なも と関わる．", "The part carrying new or contrasted information; connected with so, ka, ya, koso, namo.", "kakari koso-exc focus-front foc-before-wo so-copula pseudo-cleft wh-question", "^P-FOC"],
+  [["係り結び", "呼応", "一致"], ["kakari-musubi", "concord"], "係助詞に応じて，述語が連体形や已然形をとること．", "Use of the adnominal or exclamatory form in response to a focus particle.", "kakari koso-exc double-kakari kakari-fail musubi-flow musubi-ellipsis kakari-nominal", ""],
+  [["分裂文", "擬似分裂文"], ["cleft", "pseudo-cleft"], "文を前提の部分と焦点の部分に分ける名詞述語文．「…のは～だ」の類．", "A nominal sentence split into presupposition and focus, like ‘what … is ~’.", "pseudo-cleft nml-cleft adn-cleft", ""],
+  ["態・叙法・否定", "Voice, mood and negation"],
+  [["態", "ヴォイス", "受動態"], ["voice", "passive"], "受身・使役など，項と文法関係の対応を変える文法範疇．", "The category that changes how arguments map to grammatical relations: passive, causative.", "passive passive-agt causative causee recip nonhuman-passive", "^VAX-(PASS|CTV)"],
+  [["二重目的語", "三項動詞"], ["ditransitive", "double object"], "目的語を二つとること．", "Taking two objects.", "ditransitive obj-double", ""],
+  [["叙法", "モダリティ", "ムード"], ["mood", "modality"], "事態に対する話し手の判断や，命令・願望などの態度を表す範疇．", "The speaker’s judgement or attitude: conjecture, command, wish.", "conj-m ram rasi bey masizi zi nari-hearsay subjunctive optative imperative", "^VAX-(CJR|SJV)|^XTN"],
+  [["証拠性", "エビデンシャリティ"], ["evidentiality", "evidential"], "話し手がその情報をどのように得たかを表すこと．", "Marking how the speaker came by the information.", "nari-hearsay rasi miyu kyer kyerasi", "^P-FNL-EVD"],
+  [["アスペクト", "相"], ["aspect"], "事態の完了・継続など，時間的な内部のあり方を表す範疇．", "The internal temporal structure of an event: completion, continuation.", "perf-n perf-t stative-ri tari tutu fu-iter progressive-aux ta-semantics", "^VAX-(PRF|STV)|^VB-PGS"],
+  [["否定の作用域", "スコープ", "作用域"], ["scope", "scope of negation"], "否定や疑問などが意味の上で及ぶ範囲．", "The range over which negation, a question and the like take effect.", "koto-neg neg neg-adverb", "^VAX-NEG"],
+  [["極性表現", "否定極性表現", "否定の呼応"], ["polarity item", "negative polarity item", "NPI"], "否定など特定の環境でだけ現れる表現．", "An expression limited to environments such as negation.", "neg-adverb", ""],
+  ["語と形態", "Words and morphology"],
+  [["補文標識", "COMP"], ["complementizer"], "節を補文として導く要素．上代語では引用の と など．", "An element introducing a complement clause, such as quotative to.", "comp-ga quote-clause to-ip omop-to", "^P-COMP"],
+  [["繋辞", "コピュラ", "断定の助動詞"], ["copula"], "名詞句などを述語にする要素．に・の・と，なり など．", "An element turning a noun phrase into a predicate: ni, no, to, nari.", "cop-nari ni-ari nisite appos-no pa-np-cop", "^COP"],
+  [["形容詞的繋辞"], ["adjectival copula"], "ONCOJ の分析で，形容詞の活用語尾 -ki・-si・-ku に当たる要素．", "In the ONCOJ analysis, the adjectival endings -ki, -si, -ku.", "adj-pred adj-adn-noun", "^ACP"],
+  [["接語", "叙法的接語", "クリティック"], ["clitic", "modal clitic"], "統語上は語のようにふるまうが，音韻上は前の語に寄りかかる要素．ONCOJ の XTN は，らし・べし・伝聞の なり など活用する叙法の接語．", "An element that is a word in syntax but leans on the preceding word in phonology; ONCOJ XTN covers rasi, be-, evidential nar-.", "rasi bey nari-hearsay", "^XTN"],
+  [["軽動詞"], ["light verb"], "実質的な意味が薄く，名詞と組み合わさって述語をつくる動詞．す など．", "A verb with little meaning of its own that forms a predicate with a noun, such as se-.", "suru-light wo-se", ""],
+  [["複合動詞", "補助動詞", "V2"], ["compound verb", "auxiliary verb", "V2"], "動詞が二つ続いて一つの述語になったもの．後ろの動詞の意味が文法的になったものを補助動詞という．", "Two verbs forming one predicate; when the second is grammatical in meaning it is an auxiliary verb.", "cmp-verb vv-watar vv-in vv-ape vv-ko-yuk vv-ok progressive-aux tamap matur", ""],
+  [["名詞抱合", "抱合"], ["noun incorporation"], "名詞が動詞と複合して一つの動詞になること．", "Compounding of a noun with a verb into one verb.", "noun-incorp", ""],
+  [["重複", "動詞重複", "畳語"], ["reduplication"], "同じ語をくり返す語形成や構文．ONCOJ の IP-RDP は V ni V のような構文の前項．", "Repeating a word in word formation or syntax; ONCOJ IP-RDP is the first member of constructions like V ni V.", "redup verb-repeat noun-repeat", "^IP-RDP"],
+  [["数量詞", "遊離数量詞"], ["quantifier", "floating quantifier"], "数や量を表す語句．数える名詞句から離れて現れるものを遊離数量詞という．", "An expression of number or amount; a floating quantifier stands apart from its noun phrase.", "fq fq-obj num-cl", "-QFR"],
+  [["数量詞のホスト", "ホスト名詞句"], ["quantifier host", "host"], "遊離数量詞が数える名詞句．", "The noun phrase counted by a floating quantifier.", "fq-host", "-HST"],
+  [["不定語", "不定代名詞", "疑問詞"], ["indeterminate", "interrogative word", "wh-word"], "疑問にも不定にも使われる，誰・何・いつ などの語．", "Words such as ‘who’, ‘what’, ‘when’ used both in questions and as indefinites.", "wh-question wh-ka wh-mo bare-wh wh-front", "^WH"],
+  [["照応", "再帰代名詞", "同一指示"], ["anaphora", "reflexive", "coreference"], "代名詞などが，ほかの語句と同じものを指すこと．", "A pronoun or the like referring to the same thing as another phrase.", "ono null-arg switch-ref cond-same-subj cond-diff-subj", ""],
+  ["歌のことば", "Poetic language"],
+  [["枕詞"], ["makurakotoba", "pillow word"], "特定の語にかかる定型的な修飾語．ONCOJ は節 IP-EPT として扱う．", "A conventional modifier attached to particular words; treated as a clause, IP-EPT, in ONCOJ.", "mk hi-makura mk-pln", "^IP-EPT|^MK"],
+  [["序詞"], ["jokotoba", "preface"], "後の語句を導き出す，比較的長い修飾の表現．", "A longer modifying expression leading into the words that follow.", "zyo", "-ZYO"],
+  [["掛詞"], ["kakekotoba", "pivot word"], "一つの音形に二つの意味をもたせる修辞．", "One form carrying two meanings.", "kke", "-KKE"],
+];
+let TERM_GROUP = "";
+const TERM_LIST = TERMS.map((t, i) => { if (!Array.isArray(t[0])){ TERM_GROUP = t[EN ? 1 : 0]; return null; } return {i, g:TERM_GROUP, ja:t[0], en:t[1], name:(EN ? t[1] : t[0])[0], d:t[EN ? 3 : 2], ids:t[4].split(" ").filter(Boolean), re:t[5] ? new RegExp(t[5]) : null}; }).filter(Boolean);
+const termFold = s => kfold(String(s).toLowerCase()).replace(/\s+/g, "");
+/* 打たれた文字に当たる用語．完全に一致するもの，前から一致するもの，途中で一致するものの順 */
+function termFind(f){
+  const q = termFold(f || ""); if (!q || (q.length < 2 && !["項", "格", "態", "島"].includes(q))) return [];
+  const sc = t => Math.min(...[...t.ja, ...t.en].map(n => { const x = termFold(n); return x === q ? 0 : x.startsWith(q) ? 1 : q.length > 1 && x.includes(q) ? 2 : 9; }));
+  return TERM_LIST.map(t => [sc(t), t]).filter(x => x[0] < 9 && (q.length > 1 || !x[0])).sort((a, b) => a[0] - b[0] || a[1].i - b[1].i);
+}
+const termsOf = lab => TERM_LIST.filter(t => t.re && t.re.test(lab.replace(/;.*$/, "")));
+const termMain = lab => { const l = termsOf(lab), spec = l.filter(t => !["^NP", "^PP"].includes(t.re.source) && !(t.re.source === "-OB1" && /-MPT/.test(lab))); return /^(NP|PP)$/.test(lab) || !spec.length ? l : spec; };
+function termHTML(t, o = {}){
+  const alt = (EN ? t.en : t.ja).slice(1), tags = o.tags && t.re ? [...tagStats().lab].filter(([l]) => t.re.test(l)).sort((a, b) => b[1].n - a[1].n).slice(0, 4).map(([l]) => l) : [];
+  return `<div class="term"><b>${esc(t.name)}</b>${EN ? "" : ` <span class="meta">${esc(t.en[0])}</span>`}<div>${esc(t.d)}</div>${alt.length && o.alt ? `<div class="meta">${EN ? "Also: " : "別名："}${esc(alt.join(EN ? ", " : "，"))}</div>` : ""}${tags.length || (o.cat && t.ids.length) ? `<div class="termb">${tags.map(l => labSpan(l)).join(" ")}${o.cat && t.ids.length ? ` <button type="button" class="frm" data-tcat="${esc(t.name)}">${EN ? `Constructions (${t.ids.length})` : `構文目録の ${t.ids.length} 項目`}</button>` : ""}</div>` : ""}</div>`;
+}
+function termBind(box){
+  box.querySelectorAll("[data-tcat]").forEach(b => b.onclick = ev => { ev.stopPropagation(); qlClose(); CATUI.filter = b.dataset.tcat; CATUI.st = CATUI.ck = ""; switchSub("j-cat"); renderCatalog(); closeDetail(); });
+  box.querySelectorAll(".term .lab[data-tag]").forEach(el => el.onclick = ev => { ev.stopPropagation(); qlClose(); showTag(el.dataset.tag); if (isMobile()) document.body.classList.add("show-detail"); });
+}
+function termPop(anchor, lab){ const l = termMain(lab); if (!l.length) return; qlPop(anchor, l.map(t => termHTML(t, {cat:true})).join(""), "", null); termBind($("#qlpop")); }
+function termView(f = ""){
+  const box = $("#tg-term");
+  if (!box.firstChild){
+    box.innerHTML = `<input type="search" id="termq" class="catq" placeholder="${EN ? "Find a term, e.g. relative, raising" : "用語を探す　例：補文，繰り上げ，IHRC"}"><div id="termb"></div>`;
+    imeFilter($("#termq"), v => termBody(v));
+  }
+  $("#termq").value = f; termBody(f);
+}
+function termBody(f){
+  const q = termFold(f), l = TERM_LIST.filter(t => !q || [...t.ja, ...t.en, t.d].some(x => termFold(x).includes(q)));
+  let g = "", h = "";
+  l.forEach(t => { if (t.g !== g){ g = t.g; h += `<h3 class="termg">${esc(g)}</h3>`; } h += termHTML(t, {tags:true, alt:true, cat:true}); });
+  const b = $("#termb"); b.innerHTML = h || `<p class="meta">${EN ? "Nothing matches." : "該当する用語はありません．"}</p>`; termBind(b);
+}
+
+/* 用語集の名前も，ほかの用語と組み合わせて書けるようにする（「補文の中の主語」など）．タグと概念が一致するものだけ */
+{
+  const skip = new Set(["態", "叙法", "アスペクト", "否定の作用域", "証拠性", "格", "主題", "焦点", "助詞句", "名詞句", "接語"]);
+  TERM_LIST.filter(t => t.re && !skip.has(t.ja[0])).forEach(t => t.ja.forEach(w => {
+    if (w.length < 2 || (KANA_ONLY_RE.test(w) && w.length < 4) || NL_TERMS[w] || NL_NAMED_KANA.has(kfold(w)) || NL_NAMED_JA.some(x => x[0] === kfold(w))) return;
+    NL_NAMED_JA.push([kfold(w), {id:"", ja:[w], en:[t.en[0]], d:t.d, de:t.d, q:`/${t.re.source}/`, st:"def", term:true}, w]);
+  }));
+  NL_NAMED_JA.sort((a, b) => b[0].length - a[0].length);
+}
+
+/* ---------------- 選んだ範囲の構造を検索する ----------------
+   範囲から式を三段階で作り，件数を添えて選べるようにする */
+const rgTree = (T, n, leaf) => { const N = T.nodes[n]; return N.ch.length ? {lab:N.lab, suf:"", kids:N.ch.map(c => rgTree(T, c, leaf))} : {lab:N.lab, suf:N.tok >= 0 && leaf ? leaf(N, T.toks[N.tok]) : ""}; };
+const rgTop = x => !x.kids ? x : {...x, kids:x.kids.map(k => typeof k === "string" ? k : {lab:k.lab, suf:""})};
+function rgQueries(T, r){
+  const mk = leaf => r.node !== undefined ? rgTree(T, r.node, leaf) : skeletonTree(T, r.a, r.b, {leaf}).tree;
+  const form = (N, t) => `"${t.f}"`, full = mk(null), out = [
+    [skelQuery(mk(form)), "語形も構造も同じ", "Same words and structure"], [skelQuery(full), "構造が同じ", "Same structure"], [skelQuery(rgTop(full)), "直下の構成が同じ", "Same immediate constituents"]];
+  return out.filter((x, i) => out.findIndex(y => y[0] === x[0]) === i || i === 2 && !out.slice(0, 2).some(y => y[0] === x[0]));
+}
+function rgHTML(T, r){
+  return `<div class="rgq"><span class="frl">${EN ? "Search for" : "検索："}</span>${rgQueries(T, r).map(([q, ja, en]) => `<button type="button" data-rgq="${esc(q)}" title="${esc(q)}">${EN ? en : ja} <span class="rgn">…</span></button>`).join("")}</div>`;
+}
+function rgBind(box){
+  box.querySelectorAll("[data-rgq]").forEach(b => {
+    b.onclick = ev => { ev.stopPropagation(); $("#jmode").value = "st"; setMode(); $("#jq").value = b.dataset.rgq; explainQuery(); switchSub("j-search"); closeDetail(); oncojSearch(); };
+    setTimeout(() => { if (!b.isConnected) return; let n; try { n = structSearch(ON, ON.texts, parseStruct(b.dataset.rgq, {ko:false, voi:false})).length; } catch (e) { n = -1; }
+      b.querySelector(".rgn").textContent = n < 0 ? "" : EN ? `${fmt(n)} hits` : `${fmt(n)} 件`; }, 0);
+  });
+}
+/* 本文の欄で範囲を選ぶ：なぞって選ぶか，「範囲を選ぶ」を押して最初と最後の語を押す */
+let RG = {T:null, a:-1, b:-1, mode:false, first:-1};
+const rgWords = () => [...document.querySelectorAll("#detail .tr [data-rk]")];
+function rgPaint(){ rgWords().forEach(w => { const k = +w.dataset.rk; w.classList.toggle("rgs", RG.a >= 0 && k >= RG.a && k < RG.b); }); }
+function rgBar(){
+  const box = $("#rgbar"); if (!box) return;
+  const T = RG.T, on = RG.a >= 0;
+  box.innerHTML = `<button type="button" data-rg="mode" class="${RG.mode ? "on" : ""}" aria-pressed="${RG.mode}">${EN ? "Select a range" : "範囲を選ぶ"}</button><span class="meta" aria-live="polite">${RG.mode && !on ? (EN ? "Tap the first word, then the last." : "最初の語と最後の語を順に押す") : on ? "" : EN ? "or drag over the words above to search their structure" : "上の本文をなぞって選んでもよい．選んだ範囲の構造を検索できる"}</span>` +
+    (on ? `<div class="rgsel"><b class="frw">${esc(T.toks.slice(RG.a, RG.b).map(t => t.f).join(" "))}</b> ${labSpan(T.nodes[lcaOf(T, RG.a, RG.b)].lab)} <span class="meta">${esc(rgFit(T))}</span></div>${rgHTML(T, {a:RG.a, b:RG.b})}<div class="rgq"><button type="button" data-rg="tree">${EN ? "Show in the tree" : "構文木で見る"}</button><button type="button" data-rg="clear">${EN ? "Clear" : "選択を解除"}</button></div>` : "");
+  box.querySelectorAll("[data-rg]").forEach(b => b.onclick = () => { const k = b.dataset.rg;
+    if (k === "mode"){ RG.mode = !RG.mode; RG.first = -1; if (RG.mode) RG.a = RG.b = -1; }
+    else if (k === "clear"){ RG.a = RG.b = RG.first = -1; const s = window.getSelection(); if (s) s.removeAllRanges(); }
+    else { const from = BR_FROM || (ONShown.includes(curHit) ? curHit : null); setDetailView("tree"); showText({T, a:RG.a, b:RG.b, nodes:[]}, from); return; }
+    rgPaint(); rgBar(); });
+  box.querySelectorAll(".lab[data-tag]").forEach(el => el.onclick = () => showTag(el.dataset.tag));
+  rgBind(box);
+}
+function rgFit(T){ const N = T.nodes[lcaOf(T, RG.a, RG.b)], n = tagName(N.lab); return N.a === RG.a && N.b === RG.b ? (EN ? `a constituent: ${n}` : `一つの構成素：${n}`) : EN ? `part of: ${n}` : `${n}の一部で，単独では構成素をなさない`; }
+function rgSet(a, b){ RG.a = Math.min(a, b); RG.b = Math.max(a, b) + 1; rgPaint(); rgBar(); }
+function rgInit(T){ RG = {T, a:-1, b:-1, mode:false, first:-1}; rgBar(); }
+/* 語を押したとき．範囲を選んでいる途中なら true を返し，辞書は開かない */
+function rgTap(el){
+  if (!RG.mode) return false;
+  const w = el.closest(".tr [data-rk]"); if (!w) return false;
+  const k = +w.dataset.rk;
+  if (RG.first < 0){ RG.first = k; rgSet(k, k); } else { const f = RG.first; RG.first = -1; RG.mode = false; rgSet(f, k); }
+  return true;
+}
+let rgTimer = 0;
+document.addEventListener("selectionchange", () => { clearTimeout(rgTimer); rgTimer = setTimeout(() => {
+  const s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount || RG.mode) return;
+  const tr = document.querySelector("#detail .tr"), r = s.getRangeAt(0); if (!tr || !tr.contains(r.commonAncestorContainer)) return;
+  const ks = rgWords().filter(w => { const x = document.createRange(); x.selectNodeContents(w); return r.compareBoundaryPoints(Range.END_TO_START, x) < 0 && r.compareBoundaryPoints(Range.START_TO_END, x) > 0; }).map(w => +w.dataset.rk);
+  if (ks.length && !(RG.a === ks[0] && RG.b === ks[ks.length - 1] + 1)) rgSet(ks[0], ks[ks.length - 1]);
+}, 250); });
+function setTreeStyle(s){ TREE_STYLE = s; try { localStorage.setItem("kns-tree", s); } catch (e) {} }
+/* ---------------- 前後の歌へ移る ----------------
+   BR_FROM：移りはじめたときに開いていた検索結果．同じ資料の中を，データの並びのとおりに動く */
+let BR_FROM = null, BR_MSG = "";
+try { const v = localStorage.getItem("kns-view"); if (["pat", "tok", "tree", "brk"].includes(v)) detailView = v; } catch (e) {}
+function setDetailView(v){ detailView = v; try { if (["pat", "tok", "tree", "brk"].includes(v)) localStorage.setItem("kns-view", v); } catch (e) {} }
+const brHit = T => ONShown.find(x => x.T === T) || {T, a:0, b:0, nodes:[], browse:true};
+function browseTo(T){ const from = BR_FROM || (curHit && !curHit.browse && ONShown.includes(curHit) ? curHit : null); const x = brHit(T); showText(x, x === from ? null : from); }
+function brSibs(T){ const l = brSibs.c || (brSibs.c = new Map()); if (!l.has(T.src)) l.set(T.src, ON.texts.filter(x => x.src === T.src)); return l.get(T.src); }
+/* 歌番号を読む：MYS.1.8，MYS 8，萬葉集 8．番号だけならいまの資料の中 */
+function brFind(s, src){
+  s = s.normalize("NFKC").trim(); if (!s) return null;
+  const id = ON.texts.find(x => x.id.toLowerCase() === s.toLowerCase()); if (id) return id;
+  const m = /^(?:(.*?)[\s.]*)??(?:(\d+)[.])?(\d+)([a-z]?)$/i.exec(s); if (!m) return null;
+  const k = m[1] ? RNG_SRC[m[1].toLowerCase()] : src; if (!k) return null;
+  return ON.texts.find(x => { const [sr, n, v] = rngKey(x); return sr === k && n === +m[3] && (!m[2] || !v || v === m[2]) && (!m[4] || x.id.toLowerCase().endsWith(m[4].toLowerCase())); }) || null;
+}
+function brBar(T){
+  const l = brSibs(T), i = l.indexOf(T), B = (x, d) => `<button type="button" data-br="${d}"${x ? ` title="${esc(x.id)}　${esc((x.segs || []).slice(0, 2).join(" "))}"` : " disabled"}>${d < 0 ? "◀ " : ""}${EN ? (d < 0 ? "Previous text" : "Next text") : d < 0 ? "前の歌" : "次の歌"}${d > 0 ? " ▶" : ""}</button>`;
+  return `<div class="brbar">${B(l[i - 1], -1)}${B(l[i + 1], 1)}<form class="brf"><input type="text" size="9" aria-label="${EN ? "Text number" : "歌番号"}" placeholder="${EN ? "Text number" : "歌番号"}"><button type="submit">${EN ? "Open" : "開く"}</button></form>${BR_FROM ? `<button type="button" data-br="0" class="on">${EN ? `Back to the result ${esc(BR_FROM.T.id)}` : `検索結果の ${esc(BR_FROM.T.id)} に戻る`}</button>` : ""}<span class="brm" aria-live="polite"></span></div>`;
+}
+function brBind(d, T){
+  const l = brSibs(T), i = l.indexOf(T);
+  d.querySelectorAll("[data-br]").forEach(b => b.onclick = () => { const k = +b.dataset.br; if (!k){ showText(BR_FROM); return; } if (l[i + k]) browseTo(l[i + k]); });
+  const f = d.querySelector(".brf"), inp = f.querySelector("input"), m = d.querySelector(".brm");
+  inp.oninput = () => { m.textContent = ""; };
+  f.onsubmit = ev => { ev.preventDefault(); const x = brFind(inp.value, T.src); if (x) browseTo(x); else m.textContent = !inp.value.trim() ? (EN ? "Enter a number, e.g. MYS 8" : "歌番号を入れてください．例：MYS 8") : EN ? "No such text." : "その番号の歌は見つかりません．"; };
+}
 function renderTView(box, h, view){
   const T = h.T;
   const hitTok = k => k >= h.a && k < h.b, hitNode = new Set(h.nodes || []);
-  if (view === "pat"){ renderPat(box, h); return; }
+  if (view === "pat"){ renderPat(box, h.browse ? {...h, b:T.toks.length} : h); return; }
   if (view === "tok"){
     let html = "";
     T.segs.forEach((sg, si) => {
@@ -5919,6 +6611,7 @@ function renderTView(box, h, view){
       html += `</div>`;
     });
     box.innerHTML = html;
+  } else if (view === "tree" && TREE_STYLE === "fr"){ renderFrames(box, h); return;
   } else if (view === "tree"){
     const roots = T.nodes.filter(N => N.par < 0).map(N => N.i);
     let lastSeg = -1;
@@ -5939,7 +6632,8 @@ function renderTView(box, h, view){
       s += `<span class="tg" style="font-family:var(--mincho)">${esc(yieldTxt.length > 40 ? yieldTxt.slice(0, 40) + "…" : yieldTxt)}</span>`;
       return s + `<ul class="tree">${N.ch.map(li).join("")}</ul></li>`;
     };
-    box.innerHTML = `<ul class="tree top">${roots.map(li).join("")}</ul>`;
+    box.innerHTML = `<div class="frbar"><button type="button" id="tofr">${EN ? "Show as frames" : "枠で見る"}</button></div><ul class="tree top">${roots.map(li).join("")}</ul>`;
+    box.querySelector("#tofr").onclick = () => { setTreeStyle("fr"); renderTView(box, h, view); };
     box.querySelectorAll(".tog").forEach(t => t.onclick = () => { const L = t.parentElement; if (L.querySelector("ul")){ L.classList.toggle("closed"); t.textContent = L.classList.contains("closed") ? "▸" : "▾"; } });
   } else {
     box.innerHTML = `<pre class="brk">${bracket(T, hitNode, hitTok)}</pre>`;
@@ -5982,7 +6676,7 @@ function skelHTML(x, ind = 0){
 function skelJa(x){
   if (typeof x === "string") return `<span class="tg">(other material)</span>`;
   const e = explainLabel(x.lab);
-  const name = e.parts.map((p, i) => p.ja.split("．")[0].replace(/（.*?）|\s*\(.*?\)/g, "")).join(EN ? " · " : "・");
+  const name = e.ja;
   const lb = `<span class="lb" title="${esc(x.lab)}">${esc(name)}</span>`;
   const W = s => x.n !== undefined ? `<span class="skn" data-n="${x.n}">${s}</span>` : s;
   if (!x.kids) return W(`${lb}${x.suf ? `<span class="fm">「${esc(x.suf)}」</span>` : ""}`);
@@ -6393,7 +7087,7 @@ function showLex(id){
   if ($("#lexfr")) $("#lexfr").onclick = () => { openFrame(id); closeDetail(); };
   d.querySelectorAll("[data-lidi]").forEach(a => a.onclick = () => { const x = LEXIDI[+a.dataset.lidi]; closeDetail();
     if (x.mx) mxShow(x.l, `${frLemLabel(id)}：${x.lab}`, /next/.test(x.k));
-    else { ONHits = x.l.map(h => ({...h, a:x.k === "prev" ? h.a - 1 : h.a, b:x.k === "next" ? h.b + 1 : h.b})); ONFilter = null; $("#jq").value = ""; $("#jlem").value = ""; switchSub("j-search"); $("#jview").value = "kwic";
+    else { ONHits = x.l.map(h => ({...h, a:x.k === "prev" ? h.a - 1 : h.a, b:x.k === "next" ? h.b + 1 : h.b})); ONFilter = null; $("#jq").value = ""; switchSub("j-search"); $("#jview").value = "kwic";
       $("#jstat").innerHTML = `<b>${fmt(ONHits.length)}</b> ${EN ? "hits" : "件"}<div class="nlread">${esc(frLemLabel(id) + "：" + x.lab)}</div>`; $("#jresctl").style.display = ""; renderOncoj(); } });
   if ($("#lexmx")) $("#lexmx").onclick = () => { openMorph(id); closeDetail(); };
   $("#lexgo").onclick = () => runLemma(id, false);
@@ -6432,7 +7126,7 @@ function tagList(){
     if (kind && e.kind !== kind) return false;
     if (und && e.parts.every(p => p.doc)) return false;
     if (!q) return true;
-    return l.toUpperCase().includes(q) || e.parts.some(p => p.ja.includes(qj) || p.en.toUpperCase().includes(q));
+    return l.toUpperCase().includes(q) || e.ja.toUpperCase().includes(q) || e.parts.some(p => p.ja.includes(qj) || p.en.toUpperCase().includes(q));
   }).sort((a, b) => a[0].localeCompare(b[0]));
   $("#tgstat").innerHTML = `<b>${rows.length}</b> tags (of ${ts.lab.size}). A tag is “base category-category-role…” joined by -. Click a row to see its parents, children and internal structure on the right.`;
   let html = `<table class="lex"><tr><th>tag</th><th>components</th><th>kind</th><th>count</th></tr>`;
@@ -6488,7 +7182,7 @@ function tagBrowserBody(filter){
   const groups = new Map();
   for (const [l, s] of [...ts.lab].sort((a, b) => a[0].localeCompare(b[0]))){
     const e = explainLabel(l);
-    if (F && !l.toUpperCase().includes(FU) && !e.parts.some(p => p.ja.includes(F) || p.en.toUpperCase().includes(FU))) continue;
+    if (F && !l.toUpperCase().includes(FU) && !e.ja.toUpperCase().includes(FU) && !e.parts.some(p => p.ja.includes(F) || p.en.toUpperCase().includes(FU))) continue;
     if (!groups.has(e.kind)) groups.set(e.kind, new Map());
     const g = groups.get(e.kind); if (!g.has(e.base)) g.set(e.base, []); g.get(e.base).push([l, s.n]);
   }
@@ -6509,7 +7203,8 @@ function showTag(l, opt = {}){
   const e = explainLabel(l), mode = $("#jmode").value;
   const isPhrase = s && s.ntok < s.n;
   let html = `<div class="card"><div class="meta"><a class="xref" id="tbback" style="color:var(--accent);cursor:pointer">← Tag list</a>${opt.live ? `<span class="livebadge">tag in the query</span>` : ""}</div>
-    <h2>${labSpan(l)}</h2><div class="meta">${kindName(e.kind)}  count ${fmt(s ? s.n : 0)}${s && s.ntok ? ` (as words: ${fmt(s.ntok)})` : ""}${s && s.self ? `  self-embedding up to ${s.self}` : ""}</div>`;
+    <h2>${labSpan(l)} <span class="tagname">${esc(e.ja)}</span></h2><div class="meta">${kindName(e.kind)}  count ${fmt(s ? s.n : 0)}${s && s.ntok ? ` (as words: ${fmt(s.ntok)})` : ""}${s && s.self ? `  self-embedding up to ${s.self}` : ""}</div>`;
+  html += termMain(l).map(x => termHTML(x, {cat:true})).join("");
   html += `<table class="lex">` + e.parts.map((p, i) => `<tr><td><code class="mono">${esc(p.code)}</code></td><td>${i === 0 ? "base category" : kindName(p.kind)}</td><td>${esc(p.ja)}</td><td class="ref">${esc(p.en)}</td><td>${p.doc ? "" : "<span class='chip warn'>undocumented</span>"}</td></tr>`).join("") + `</table>`;
   // 検索式に入れる
   const B = (txt, how, label) => `<button type="button" data-ins="${esc(txt)}" data-how="${how}" title="${esc(label)}">${esc(txt)}</button>`;
@@ -6541,7 +7236,7 @@ function showTag(l, opt = {}){
   if (opt.live) liveStamp = Date.now();
   d.dataset.mode = "tag"; d.dataset.tag = l;
   d.innerHTML = html + `</div>`;
-  $("#tbback").onclick = () => showTagBrowser();
+  termBind(d); $("#tbback").onclick = () => showTagBrowser();
   d.querySelectorAll(".lab[data-tag]").forEach(el => el.onclick = () => showTag(el.dataset.tag));
   d.querySelectorAll("[data-ins]").forEach(b => b.onclick = ev => { ev.stopPropagation(); if ($("#jmode").value !== "st" && $("#jmode").value !== "tok"){ $("#jmode").value = b.dataset.ins.match(/^[a-z!]+[=#:]/) ? "tok" : "st"; setMode(); } qInsert(b.dataset.ins, b.dataset.how); });
   d.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
@@ -6655,6 +7350,7 @@ function switchTsub(id){
   if (id === "tg-comp" && !$("#tg-comp").innerHTML) compView();
   if (id === "tg-nest" && !$("#tg-nest").innerHTML) nestView();
   if (id === "tg-doc" && !$("#tg-doc").innerHTML) docView();
+  if (id === "tg-term" && !$("#tg-term").innerHTML) termView();
 }
 
 function initOncojUI(){
@@ -6681,8 +7377,8 @@ function initOncojUI(){
   $("#jmode").onchange = setMode;
   ["#j-ko", "#j-voi", "#j-oneseg"].forEach(s => $(s).onchange = explainQuery);
   const inp = $("#jq");
-  inp.addEventListener("input", ev => { if ($("#jmode").value === "nl" && !ev.isComposing) heToBai(inp); });
-  inp.addEventListener("compositionend", () => { if ($("#jmode").value === "nl") heToBai(inp); });
+  inp.addEventListener("input", ev => { if ($("#jmode").value === "wd" && !ev.isComposing) heToBai(inp); });
+  inp.addEventListener("compositionend", () => { if ($("#jmode").value === "wd") heToBai(inp); });
   inp.addEventListener("input", () => { clearTimeout(explainTimer); explainTimer = setTimeout(explainQuery, 200); updateSug(); });
   inp.addEventListener("click", () => { updateSug(); liveTag(); });
   inp.addEventListener("input", () => setTimeout(liveTag, 250));
@@ -6698,13 +7394,7 @@ function initOncojUI(){
   $("#jfull").onchange = () => { try { localStorage.setItem("kns-full", $("#jfull").checked ? "1" : "0"); } catch (e) {} if (ONShown.length) renderOncoj(); };
   $("#jscr").onchange = () => { SCR = $("#jscr").value; try { localStorage.setItem("kns-scr", $("#jscr").value); } catch (e) {} if (ONShown.length) renderOncoj(); }; $("#jgroup").onchange = () => renderOncoj();
   $("#jexp").onclick = exportHits;
-  const li = $("#jlem");
-  li.addEventListener("input", () => { lemDirty = true; updateLemSug(); });
-  inp.addEventListener("input", () => { lemDirty = false; });
-  li.addEventListener("focus", updateLemSug);
-  li.addEventListener("keydown", lemKey);
-  li.addEventListener("blur", () => setTimeout(() => $("#jlsug").style.display = "none", 150));
-  $("#j-incomp").onchange = () => { const L = lemQueryId(); if (L) runLemma(L.id, $("#j-incomp").checked); };
+  qInit();
   document.querySelectorAll("#j-tags [data-tsub]").forEach(b => b.onclick = () => switchTsub(b.dataset.tsub));
   ["#tgq", "#tgkind", "#tgundoc"].forEach(s => $(s).addEventListener(s === "#tgq" ? "input" : "change", tagList));
   setMode();
@@ -6755,7 +7445,7 @@ window.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.b
       $("#detail").innerHTML = `<div class="empty">Choose a result on the left to see the text here.<br><br><button class="sub" id="tbstart">Look up tags</button></div>`;
       $("#tbstart").onclick = () => showTagBrowser();
       $("#loading").remove();
-      if (!loadHash()) $("#jlem").focus();
+      if (!loadHash()) $("#jq").focus({preventScroll:true});
       return;
     }
   }catch(e){
