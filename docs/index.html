@@ -4066,7 +4066,7 @@ function mgSearch(texts, re){
 }
 function oncojSearch(ev){
   ev && ev.preventDefault();
-  $("#jsug").style.display = "none";
+  $("#jsug").style.display = $("#jlsug").style.display = "none";
   const q = $("#jq").value.trim(), mode = $("#jmode").value, st = $("#jstat"), o = jopts();
   if (!q){ st.textContent = "検索語を入れてください．"; return; }
   let texts = [], t0 = performance.now();
@@ -4076,6 +4076,8 @@ function oncojSearch(ev){
     texts = textFilter();
     const LQ = lemQueryId();
     if ((mode === "nl" || mode === "wd") && !LQ){
+      const tg = !Q_MOVED && !(mode === "nl" && (nlParse(q).named || []).length) && qTag(q);
+      if (tg){ qMove(tg.mode, tg.q, EN ? `“${q}” was searched as ${tg.tag ? "a tag" : "a query"}.` : `「${q}」を${tg.tag ? "タグ" : "検索式"}として探しました．`); return; }
       NL = qRead(q, mode);
       if (NL.kind === "none" || NL.kind === "term") hits = [];
       else if (NL.kind === "st"){ ON_REF.ON = ON; hits = structSearch(ON, texts, parseStruct(NL.q, o)); }
@@ -5113,9 +5115,9 @@ function runLemma(id, any = $("#j-incomp").checked){
    どれを選んだかは #jmode の値がもつ．かなを上代語と読むのは「語」のときだけ */
 const Q_KIND = m => m === "wd" ? "wd" : m === "nl" ? "nl" : "ex";
 let Q_DONE = "", Q_LASTEX = "st", Q_NOTE = "", Q_MOVED = false;
-const Q_TABS = [["wd", "語", "Word"], ["nl", "構文・文法用語", "Construction or term"], ["ex", "検索式", "Query language"]];
+const Q_TABS = [["wd", "語", "Word"], ["nl", "構文・文法用語", "Construction or term"], ["ex", "タグ・検索式", "Tags and queries"]];
 const Q_LEAD = {wd:["上代語をローマ字・かな・漢字で，または英語の語釈・見出し番号で", "An Old Japanese word in romanization, kana or kanji, an English gloss, or a dictionary number"],
-  nl:["構文の名前や，統語論・日本語学の用語で", "Names of constructions and grammatical terms, alone or combined"], ex:["タグや条件を式で書いて", "Tags and conditions written as a formula"]};
+  nl:["構文の名前や，統語論・日本語学の用語で", "Names of constructions and grammatical terms, alone or combined"], ex:["ONCOJ のタグ（IP-REL，VB-ADC など）や，条件の式で", "ONCOJ tags (IP-REL, VB-ADC, ...) or a query"]};
 const Q_PH = {wd:["例：pana　pito no　ハナ　花　行く　flower", "e.g. pana / pito no / ハナ / 花 / flower"], nl:["例：係り結び　補文　スクランブリング　関係節の中の動詞の連体形", "e.g. genitive subject / raising / verb inside relative clause"]};
 function qSync(){
   const m = $("#jmode").value, k = Q_KIND(m), L = EN ? 1 : 0;
@@ -5162,6 +5164,27 @@ function qInit(){
   inp.addEventListener("blur", () => setTimeout(() => $("#jlsug").style.display = "none", 150));
   $("#j-incomp").onchange = () => { const L = lemQueryId(); if (L) runLemma(L.id, $("#j-incomp").checked); };
 }
+/* 打たれたものが ONCOJ のタグか検索式なら，それを探す式を返す（どの欄に書いてもタグとして引けるように）．
+   VB-ADC のようなタグはそのまま，VB のような基本カテゴリーは VB で始まるタグ全部，ADN のような成分は #ADN と読む．
+   小文字だけの語（n，ip）は上代語のことがあるので，- を含まなければタグとはみない */
+let Q_LABS = null;
+function qLabs(){
+  if (Q_LABS) return Q_LABS;
+  Q_LABS = {lab:new Map(), base:new Map(), comp:new Set()};
+  for (const l of ON.st.labN.keys()){ if (/[ぁ-んァ-ヶ一-龠]/.test(l)) continue; Q_LABS.lab.set(l.toUpperCase(), l); Q_LABS.base.set(labelBase(l).toUpperCase(), labelBase(l)); l.split("-").forEach(c => Q_LABS.comp.add(c.toUpperCase())); }
+  return Q_LABS;
+}
+const qOneTag = q => { const X = qLabs(), u = q.toUpperCase();
+  if (X.base.has(u)) return `/^${X.base.get(u).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(-|$)/`;
+  if (X.lab.has(u)) return X.lab.get(u);
+  return X.comp.has(u) && /^[A-Z0-9]+$/.test(u) ? "#" + u : ""; };
+function qTag(q){
+  q = q.trim(); if (!ON || !q || /[ぁ-んァ-ヶ一-龠]/.test(q.replace(/"[^"]*"/g, ""))) return null;
+  if (/^\[?\s*!?(phon|form|lemma|id|pos|tag|gloss|lpos|conj|in|par|cpos|sc|depth|set|geo)\s*[:=~#]/.test(q)){ try { compileTokQuery(q, jopts()); return {mode:"tok", q}; } catch (e) { return null; } }
+  if (!/\s/.test(q) && (!/[a-z]/.test(q.replace(/_que_/, "")) || /^[a-z]+(-[a-z0-9]+)+$/i.test(q))){ const t = qOneTag(q); if (t) return {mode:"st", q:t, tag:q.toUpperCase()}; }
+  if (/^#[A-Z]/.test(q) || /^\*T\*$/.test(q) || (/(^|[\s(\/^])[A-Z]{1,5}(-|\b)/.test(q) && /[<>$|*\/#=!.,]/.test(q))){ try { ON_REF.ON = ON; parseStruct(q, jopts()); return {mode:"st", q}; } catch (e) { return null; } }
+  return null;
+}
 /* 打たれたものを，選んだ種類にしたがって読む．用語だけで式にならないものは kind:"term" */
 function qTermExact(q){ const x = termFind(q)[0]; return x && !x[0] ? x[1] : null; }
 function qRead(q, mode){
@@ -5181,6 +5204,10 @@ function qCountWord(q){ const r = nlParse(q, true), o = jopts(); try { return r.
 /* 0 件だったときの読み替え．読み替えて検索したら true */
 function qFallback(mode, q, NL){
   if (Q_MOVED) return false;
+  if (mode === "tok" || mode === "st"){   // 「語の並び」にタグだけを書いた，「木構造」に成分や基本カテゴリーだけを書いた
+    const g = /\s/.test(q) ? null : qTag(q); if (!g || g.mode !== "st" || (mode === "st" && (!g.tag || g.q === q))) return false;
+    qMove("st", g.q, EN ? `“${q}” was searched as a tag.` : `「${q}」をタグとして探しました．`); return true;
+  }
   if (mode === "wd"){
     if (lemQueryId() || (NL && NL.koAlt) || qCountWord(q)) return false;
     const g = qRead(q, "nl");
@@ -5195,6 +5222,10 @@ function qFallback(mode, q, NL){
 /* 結果の上に出す知らせと案内 */
 function qAfter(mode, q, NL, hits){
   const st = $("#jstat");
+  if (mode === "st" && hits.length && !/\s/.test(q)){   // VB と書くと VB だけのタグに限られるので，VB-… も含めた検索を添える
+    const b = qLabs().base.get(q.toUpperCase()), u = b && qOneTag(b), n = u ? structSearch(ON, textFilter(), parseStruct(u, jopts())).length : 0;
+    if (n > hits.length){ const d = document.createElement("div"); d.className = "nlread"; d.innerHTML = `${EN ? `Only nodes labelled exactly ${esc(b)}.` : `タグが ${esc(b)} だけのもの．`} <button type="button" class="sub">${EN ? `All tags beginning with ${esc(b)}` : `${esc(b)} で始まるタグすべて`} <span class="rgn">${fmt(n)}</span></button>`; st.appendChild(d); d.querySelector("button").onclick = () => { $("#jq").value = u; oncojSearch(); }; }
+  }
   const add = (h, cls = "nlread") => { const d = document.createElement("div"); d.className = cls; d.innerHTML = h; st.appendChild(d); return d; };
   if (Q_NOTE){ const d = document.createElement("div"); d.className = "qnote"; d.textContent = Q_NOTE; st.prepend(d); Q_NOTE = ""; }
   if (mode === "wd" && !lemQueryId() && !/\s/.test(q)){
@@ -5232,7 +5263,9 @@ let qItems = [], qSel = -1;
 function qSug(){
   const box = $("#jlsug"), inp = $("#jq"), q = inp.value.trim(), k = Q_KIND($("#jmode").value);
   qItems = []; qSel = -1;
-  if (ON && q && document.activeElement === inp){
+  if (ON && q && k !== "ex" && document.activeElement === inp && /^[A-Z]{2,}[A-Z0-9*;_-]*$/.test(q))   // 大文字はタグの候補
+    qItems = [...qLabs().lab.values()].filter(l => l.toUpperCase().startsWith(q)).sort((a, b) => ON.st.labN.get(b) - ON.st.labN.get(a)).slice(0, 8).map(l => ({c:l, j:tagName(l), n:fmt(ON.st.labN.get(l)), go:() => { box.style.display = "none"; qMove("st", l, ""); }}));
+  if (ON && q && !qItems.length && document.activeElement === inp){
     if (k === "wd" && !/L\d{6}[a-z]*$/.test(q) && !/\s/.test(q)) qItems = lemCands(ON, q, 40).map(x => ({c:x.e[0], ref:x.id, j:`${x.e[1]}　${x.e[2]}`, n:x.n ? (EN ? fmt(x.n) : fmt(x.n) + " 回") : (EN ? "none" : "用例なし"), go:() => runLemma(x.id)}));
     else if (k === "nl") qItems = qNames(q).map(x => ({c:x.c, j:x.j, n:x.kind, go:() => { inp.value = x.c; box.style.display = "none"; explainQuery(); oncojSearch(); }}));
   }
