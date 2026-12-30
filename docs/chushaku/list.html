@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上代文献の注釈書の一覧 — 言島 Kätö nö Sıma</title>
+<style>
+:root{--paper:#f6f1e7;--paper2:#efe7d6;--ink:#2b2622;--muted:#6f655a;--line:#d9cdb6;--accent:#8e2b2b;
+--mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","MS PMincho",serif;--gothic:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP","Meiryo",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 var(--gothic)}
+header{background:var(--accent);color:#fff;padding:8px 18px;display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
+header h1{font:600 17px/1.3 var(--mincho);margin:0;letter-spacing:.06em}header a{color:#fff}header .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+main{max-width:1000px;margin:0 auto;padding:14px 18px 40px}
+a{color:var(--accent)}p{margin:0 0 8px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.meta{font-size:12.5px;color:var(--muted)}
+.tell{background:var(--paper2);border:1px solid var(--line);border-radius:4px;padding:8px 14px;margin:10px 0 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.tell p{margin:0;flex:1 1 300px}
+button{font:13px var(--gothic);cursor:pointer;background:#fffdf8;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:4px 12px}
+button.go{background:var(--accent);color:#fff;font-weight:600;padding:7px 14px}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:10px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding:5px 10px 4px}
+.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--ink);font-weight:600}.tabs small{font-weight:400;margin-left:4px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-bottom:6px;font-size:13px}
+.bar input[type=search]{flex:1 1 200px;max-width:340px;padding:6px 9px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;font:15px var(--gothic)}
+.bar label{display:inline-flex;gap:4px;align-items:center}
+table{border-collapse:collapse;width:100%}td,th{padding:5px 12px 5px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:600}td.y{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+td.t{font:16px/1.5 var(--mincho)}td.t .meta{font-family:var(--gothic)}td.au{min-width:9em}
+.ok{font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:0 6px;white-space:nowrap}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--muted)}
+@media(max-width:640px){thead{display:none}tr{display:grid;grid-template-columns:3.6em 1fr auto;border-bottom:1px solid var(--line);padding:5px 0}td{border:0;padding:0 8px 0 0}td.au,td.pb{grid-column:2/4;font-size:13px}td.y{grid-row:1}td.s{grid-row:1;grid-column:3}}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><div class="r"><a id="srch"></a><a id="back"></a><a id="lng"></a></div></header>
+<main>
+<p id="intro"></p>
+<div class="tell"><p id="tellp"></p><button type="button" class="go" id="tell"></button></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="bar"><input type="search" id="q"><label><input type="checkbox" id="full"><span id="fulll"></span></label><label id="rarel"><input type="checkbox" id="rare"><span></span></label></div>
+<p class="meta" id="n" aria-live="polite"></p>
+<table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table>
+<footer id="ft"></footer>
+</main>
+<script src="works.js?v=20261230"></script>
+<script>
+"use strict";
+const EN = new URLSearchParams(location.search).get("lang") === "en", T = (j, e) => EN ? e : j, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const W = window.CHUWORKS, FEN = {"萬葉集":"Man'yōshū", "古事記":"Kojiki", "日本書紀":"Nihon shoki", "日本書紀・古事記":"Nihon shoki and Kojiki", "歌謡":"Songs", "仏足石歌・歌経標式ほか":"Bussokuseki-ka, Kakyō hyōshiki, etc.", "風土記":"Fudoki", "祝詞・宣命・古語拾遺":"Norito, senmyō, Kogo shūi"};
+const FS = [...new Set(W.map(w => w[0]))], nf = W.filter(w => w[5]).length;
+/* 字体のちがいをまたいで探せるように，よく使う旧字だけ直す */
+const Z = {}; "萬万葉葉釋釈註注攷考證証鈔抄國国學学總総舊旧眞真龍竜濱浜澤沢瀉潟廣広槇槙".replace(/(.)(.)/gu, (_, a, b) => { Z[a] = b; });
+const nz = s => [...s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").normalize("NFKC").toLowerCase()].map(c => Z[c] || c).join("").replace(/['’\s・、　]/g, "");
+const KEY = W.map(w => nz(w[1] + w[2] + w[4] + w[7]));
+let f = FS[0];
+const L = "?lang=en";
+document.documentElement.lang = EN ? "en" : "ja";
+document.title = T("上代文献の注釈書の一覧 — 言島 Kätö nö Sıma", "List of commentaries on Old Japanese texts — Kätö nö Sıma");
+$("#ttl").textContent = T("上代文献の注釈書の一覧", "List of commentaries on Old Japanese texts");
+$("#srch").href = EN ? "./" + L : "./"; $("#srch").textContent = T("本文を検索する", "Search the texts");
+$("#back").href = EN ? "../en/" : "../"; $("#back").textContent = T("言島へ戻る", "Back to Kätö nö Sıma");
+$("#lng").href = EN ? "list.html" : "list.html" + L; $("#lng").textContent = T("English", "日本語");
+$("#intro").innerHTML = T(`わたしたちが把握している上代文献の注釈書と訳注，${W.length.toLocaleString()} 点の書誌です．本文を検索できるのは，「本文あり」のしるしがある ${nf} 点だけです．ほかの本は書誌だけを載せていて，<a href="./">注釈書の検索</a>の対象には入っていません．`, `Bibliographic details of the ${W.length.toLocaleString()} commentaries and annotated translations we know of. Only the ${nf} marked “Full text” can be searched. The others are listed for reference and are not covered by the <a href="./${L}">commentary search</a>.`);
+$("#tellp").innerHTML = T("ここにない注釈書をご存じでしたら，お知らせください．書誌の誤りや，伝本・翻刻についての情報も歓迎します．", "If you know of a commentary that is missing here, please tell us. Corrections and information about manuscripts or editions are also welcome.") + `<br><span class="meta">${T("GitHub の投稿画面が開きます．投稿には GitHub のアカウントが必要で，内容は公開されます．", "This opens a form on GitHub. You need a GitHub account, and your report will be public.")}</span>`;
+$("#tell").textContent = T("注釈書を知らせる", "Report a commentary");
+$("#tell").onclick = () => { const p = new URLSearchParams({template:"commentary.yml", title:T("[注釈書] ", "[commentary] "), text:EN ? FEN[f] : f}); open(`https://github.com/anti-tail/LexicaJaponesicaAperta/issues/new?${p}`, "_blank", "noopener"); };
+$("#q").placeholder = T("書名・著者・版元で絞る", "Filter by title, author or publisher"); $("#q").setAttribute("aria-label", $("#q").placeholder);
+$("#fulll").textContent = T("本文ありの本だけ", "Full text only");
+$("#hd").innerHTML = [T("年", "Year"), T("書名", "Title"), T("著者", "Author"), T("版元・掲載誌など", "Publisher or journal"), ""].map(x => `<th>${x}</th>`).join("");
+$("#ft").innerHTML = `<p>${T("年は，成立か初めの刊行のころを示すもので，推定を含みます．伝本の少ないものは，国書データベースに伝本が 2 点以下の江戸時代までの注釈です．重複や，注釈とは言いにくいものが少し混じっています．", "Years show roughly when a work was composed or first published, and some are estimates. “Rare manuscripts” are works up to the Edo period with two or fewer copies in the Union Catalogue Database of Japanese Texts. The list contains some duplicates and a few works that are not strictly commentaries.")}</p><p>${T(`書誌のもと：<a href="https://kokusho.nijl.ac.jp/">国書データベース</a>（人間文化研究機構国文学研究資料館）の書誌データを選び，整理し直したもの／『萬葉集』注釈書 注釈対象巻別一覧（茂野氏作成）／<a href="https://ndlsearch.ndl.go.jp/">国立国会図書館サーチ</a>と<a href="https://lab.ndl.go.jp/dl/">次世代デジタルライブラリー</a>／<a href="https://wwwres.meijigakuin.ac.jp/~pmjs/trans/index.html">PMJS: Premodern Japanese Texts and Translations</a>／<a href="https://kojiki.kokugakuin.ac.jp/">國學院大學「古典文化学」事業</a>の『古事記』翻訳書誌．`, `Sources: bibliographic data selected and rearranged from the <a href="https://kokusho.nijl.ac.jp/">Union Catalogue Database of Japanese Texts</a> (National Institute of Japanese Literature, NIHU); a table of <i>Man'yōshū</i> commentaries by book, compiled by Shigeno (茂野); <a href="https://ndlsearch.ndl.go.jp/en/">NDL Search</a> and the <a href="https://lab.ndl.go.jp/dl/">Next Digital Library</a>; <a href="https://wwwres.meijigakuin.ac.jp/~pmjs/trans/index.html">PMJS: Premodern Japanese Texts and Translations</a>; and Kokugakuin University's <a href="https://kojiki.kokugakuin.ac.jp/">bibliography of <i>Kojiki</i> translations</a>.`)}</p>`;
+function draw(){
+  const q = $("#q").value.split(/[\s　]+/).filter(Boolean).map(nz).filter(Boolean), fu = $("#full").checked, ra = $("#rare").checked;
+  const ok = i => (!fu || W[i][5]) && (!W[i][6] || ra || q.length) && q.every(x => KEY[i].includes(x)), I = W.map((_, i) => i).filter(ok);
+  $("#tabs").innerHTML = FS.map(x => `<button type="button" role="tab" aria-selected="${x === f}" data-f="${esc(x)}">${esc(EN ? FEN[x] : x)}<small>${I.filter(i => W[i][0] === x).length}</small></button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { f = b.dataset.f; draw(); document.querySelector("#tabs [aria-selected=true]").focus(); });
+  const mr = W.filter(w => w[0] === f && w[6]).length; $("#rarel").hidden = !mr || fu; $("#rarel span").textContent = T(`伝本の少ないものも出す ${mr} 点`, `Include ${mr} rare manuscripts`);
+  const V = I.filter(i => W[i][0] === f), s = V.filter(i => W[i][5]).length;
+  $("#n").textContent = V.length ? T(`${V.length} 点．うち本文を検索できるもの ${s} 点`, `${V.length} works, ${s} with searchable full text`) : T("この文献には，当てはまる本がありません．", "No matching works for this text.");
+  $("#tb").innerHTML = V.map(i => { const [, t, au, y, pb, full, , nt] = W[i]; return `<tr><td class="y">${y || "—"}</td><td class="t">${esc(t)}${nt ? `<div class="meta">${esc(nt)}</div>` : ""}</td><td class="au">${esc(au) || `<span class="meta">${T("未詳", "unknown")}</span>`}</td><td class="pb meta">${esc(pb)}</td><td class="s">${full ? `<span class="ok">${T("本文あり", "Full text")}</span>` : ""}</td></tr>`; }).join("");
+}
+$("#q").oninput = $("#full").onchange = $("#rare").onchange = draw; draw();
+</script>
+</body>
+</html>

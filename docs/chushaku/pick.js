@@ -13,6 +13,7 @@ css.textContent = `.pk{--pk:var(--accent,#8e2b2b);--ln:var(--line,#d9cdb6);--mu:
 .pk .bar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:6px}
 .pk .bar input[type=search]{flex:1 1 150px;min-width:120px;max-width:260px;padding:4px 8px;border:1px solid var(--ln);border-radius:4px;background:#fffdf8;font:14px var(--gothic,sans-serif)}
 .pk .bar label{display:inline-flex;gap:4px;align-items:center;margin:0}
+.pk .acts{display:flex;flex-wrap:wrap;gap:2px 22px;margin-bottom:4px}.pk .acts span{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.pk .acts b{font-weight:600}.pk .acts span+span{border-left:1px solid var(--ln);padding-left:22px}@media(max-width:560px){.pk .acts span+span{border:0;padding:0}}
 .pk .lk{background:none;border:0;color:var(--pk);text-decoration:underline;padding:2px}
 .pk .wrap{max-height:min(56vh,560px);overflow:auto;padding-right:4px;scrollbar-gutter:stable}
 .pk h4{font:600 12.5px var(--gothic,sans-serif);margin:10px 0 5px}
@@ -52,7 +53,7 @@ function works(){
   if (WK) return WK;
   const M = new Map(), get = (f, a) => { const k = f + "|" + a; if (!M.has(k)) M.set(k, {k, f, a, t:"", au:"", y:0, eds:[]}); return M.get(k); };
   C.ME.books.forEach((b, i) => { const w = get(b.f, b.w || b.a); w.eds.push(i); w.t = w.t || b.t; w.au = w.au || b.au; const y = b.wy || parseInt(b.y) || 0; if (y && (!w.y || y < w.y)) w.y = y; if (b.r) w.r = w.r || b.r; });
-  if (LOC) LOC.works.forEach(x => { const w = get(x.f, x.a); if (x.in && !w.eds.length) w.eds = get(x.f, x.in).eds.slice(); if (!w.eds.length || !w.t) w.t = x.t; if (x.au) w.au = x.au; if (x.y) w.y = x.y; if (x.r) w.r = x.r; w.n = x.n; w.p = x.p; w.nn = x.nn; w.m = x.m; w.vp = x.vp; w.e = x.e; w.z = x.z; w.k2 = x.k; w.yr = x.yr; w.go = x.go; if (x.L !== undefined) w.L = x.L; });
+  if (LOC) LOC.works.forEach(x => { const w = get(x.f, x.a); if (x.in && !w.eds.length) w.eds = get(x.f, x.in).eds.slice(); if (!w.eds.length || !w.t) w.t = x.t; if (x.au) w.au = x.au; if (x.y) w.y = x.y; if (x.r) w.r = x.r; w.n = x.n; w.p = x.p; w.nn = x.nn; w.m = x.m; w.vp = x.vp; w.e = x.e; w.z = x.z; w.k2 = x.k; w.yr = x.yr; w.bk = x.bk; w.go = x.go; if (x.L !== undefined) w.L = x.L; });
   WK = [...M.values()].sort((a, b) => (a.y || a.e || 9998) - (b.y || b.e || 9998));
   return WK;
 }
@@ -66,13 +67,14 @@ function mount(box, o){
   const hit = w => { if (!q) return true; const s = C.norm(w.a + w.t + w.au + w.eds.map(i => C.ME.books[i].t + C.ME.books[i].au + C.ME.books[i].e).join("")); return q.split(/[\s　]+/).filter(Boolean).every(x => s.includes(C.norm(x))); };
   const plans = W.some(w => !can(w)), cop = W.some(prot), pdfs = W.some(w => w.L !== undefined);
   box.classList.add("pk");
-  box.innerHTML = `<div class="tabs" role="tablist"></div><div class="bar"><input type="search" placeholder="${T("書名・著者で探す", "Title or author")}" aria-label="${T("書名・著者で探す", "Title or author")}">${plans ? `<label><input type="checkbox" data-r>${T("読める本だけ", "Available only")}</label>` : ""}<label class="mn" hidden><input type="checkbox" data-m><span></span></label><button type="button" class="lk" data-a="1">${T("全部選ぶ", "Select all")}</button><button type="button" class="lk" data-a="">${T("全部外す", "Clear")}</button></div><div class="wrap"></div><div class="key">${`<span><s></s>${T("本文を検索できる", "Full text")}</span>`}${pdfs ? `<span><s class="p"></s>${T("手元の PDF を開ける", "Opens the local PDF")}</span>` : ""}${plans ? `<span><s class="n"></s>${T("これから加える", "To be added")}</span>` : ""}${cop ? `<span>© ${T("著作権保護期間中，または未確認", "In copyright, or not yet checked")}</span>` : `<span>${T("ここに並ぶ本は，どれも著作権の保護期間が満了している．", "All of these works are out of copyright.")}</span>`}</div><div class="inf" hidden></div>`;
+  box.innerHTML = `<div class="tabs" role="tablist"></div><div class="bar"><input type="search" placeholder="${T("書名・著者で探す", "Title or author")}" aria-label="${T("書名・著者で探す", "Title or author")}">${plans ? `<label><input type="checkbox" data-r>${T("読める本だけ", "Available only")}</label>` : ""}<label class="mn" hidden><input type="checkbox" data-m><span></span></label></div><div class="acts"><span><b></b><button type="button" class="lk" data-a="on">${T("全部選ぶ", "Select all")}</button><button type="button" class="lk" data-a="off">${T("全部外す", "Clear")}</button>${fs.length > 1 ? `<button type="button" class="lk" data-a="only">${T("これだけ選ぶ", "Only these")}</button>` : ""}</span>${fs.length > 1 ? `<span><b>${T("すべての文献", "All texts")}</b><button type="button" class="lk" data-a="ALL">${T("全部選ぶ", "Select all")}</button><button type="button" class="lk" data-a="NONE">${T("全部外す", "Clear")}</button></span>` : ""}</div><div class="wrap"></div><div class="key">${`<span><s></s>${T("本文を検索できる", "Full text")}</span>`}${pdfs ? `<span><s class="p"></s>${T("手元の PDF を開ける", "Opens the local PDF")}</span>` : ""}${plans ? `<span><s class="n"></s>${T("これから加える", "To be added")}</span>` : ""}${cop ? `<span>© ${T("著作権保護期間中，または未確認", "In copyright, or not yet checked")}</span>` : `<span>${T("ここに並ぶ本は，どれも著作権の保護期間が満了している．", "All of these works are out of copyright.")}</span>`}</div><div class="inf" hidden></div>`;
   const tabs = box.querySelector(".tabs"), wrap = box.querySelector(".wrap"), inf = box.querySelector(".inf");
   const nice = s => String(s || "").replace(/・.*?(編|校|補).*$/, "").replace(/（コメント参照）/, "");
   const short = w => { const m = /^(.+)（([^）]+)）\d?$/.exec(w.a); return m && (w.au.replace(/[（）]/g, "").startsWith(m[2]) || m[2] === "未詳") ? m[1] : w.a; };
   function draw(){
     tabs.innerHTML = fs.map(x => { const v = W.filter(w => w.f === x && can(w)); return `<button type="button" role="tab" aria-selected="${x === f}" data-f="${esc(x)}">${esc(EN ? C.FEN[x] || x : x)}<small>${v.filter(on).length}/${v.length}</small></button>`; }).join("");
     if (fs.length < 2) tabs.hidden = true;
+    const fn = esc(EN ? C.FEN[f] || f : f), nh = q ? W.filter(w => w.f === f && can(w) && hit(w)).length : 0; box.querySelector(".acts b").innerHTML = q ? T(`${fn}のうち当てはまる ${nh} 点`, `${nh} matching in ${fn}`) : fn;
     const mz = W.filter(w => w.f === f && w.z).length, ml = box.querySelector(".mn"); ml.hidden = !mz || rd; ml.querySelector("span").textContent = T(`写本の少ないものも出す（${mz}）`, `Include rare manuscripts (${mz})`);
     tabs.querySelectorAll("button").forEach(b => b.onclick = () => { f = b.dataset.f; cur = null; inf.hidden = true; draw(); wrap.scrollTop = 0; });
     const V = W.filter(w => w.f === f && hit(w) && (!rd || can(w)) && (!w.z || min || q)), yo = w => w.y || w.e || 9998; let lo = -1;
@@ -82,13 +84,20 @@ function mount(box, o){
   const grp = (h, L) => L.length ? `<h4>${h}<small>${L.length}</small></h4><div class="g">${L.map(w => `<button type="button" class="c${can(w) ? w.eds.length ? "" : " pdf" : " plan"}${w.k === cur ? " cur" : ""}" ${can(w) ? `aria-pressed="${on(w)}"` : ""} data-k="${esc(w.k)}" title="${esc(w.t + "　" + w.au)}"><b>${esc(short(w))}</b><span>${esc([nice(w.au), w.y || ""].filter(Boolean).join(" "))}</span>${prot(w) ? `<i title="${T("著作権保護期間中，または未確認", "In copyright, or not yet checked")}">©</i>` : ""}</button>`).join("")}</div>` : "";
   function info(w){
     const B = C.ME.books, v = w.n && NDL[w.n]; inf.hidden = false;
-    inf.innerHTML = `<b>${esc(w.t || w.a)}</b>　${esc(w.au)}${w.y ? "　" + w.y : ""}${w.eds.length > 1 ? `<div class="ed">${w.eds.map(i => `<label><input type="checkbox" value="${i}"${o.sel.has(i) ? " checked" : ""}>${esc([B[i].e, B[i].y].join(" "))}</label>`).join("")}</div>` : w.eds.length ? `<div class="meta">${esc(B[w.eds[0]].e)} ${esc(B[w.eds[0]].y)}</div>` : ""}<div class="rt">${rights(w)}</div>${w.go ? `<div class="meta">${T("国会図書館の全文テキストがあり，次に取りこむ．", "Full text is available from the NDL and will be added next.")}</div>` : ""}${w.k2 !== undefined ? `<div class="meta">${T(`国書データベースに伝本 ${w.k2} 点${w.yr ? "．成立・刊行 " + esc(w.yr) : ""}`, `${w.k2} copies in the Union Catalogue of Early Japanese Books`)}</div>` : ""}${w.nn || v ? `<div class="meta">${T("国会図書館", "NDL")}：${v ? esc(T(...v)) + "　" : ""}${esc(w.nn || "")}${w.p ? "　" + ln(`https://dl.ndl.go.jp/pid/${w.p}`, T("開く", "Open")) : ""}</div>` : ""}`;
+    inf.innerHTML = `<b>${esc(w.t || w.a)}</b>　${esc(w.au)}${w.y ? "　" + w.y : ""}${w.eds.length > 1 ? `<div class="ed">${w.eds.map(i => `<label><input type="checkbox" value="${i}"${o.sel.has(i) ? " checked" : ""}>${esc([B[i].e, B[i].y].join(" "))}</label>`).join("")}</div>` : w.eds.length ? `<div class="meta">${esc(B[w.eds[0]].e)} ${esc(B[w.eds[0]].y)}</div>` : ""}${w.bk ? `<div class="meta">${esc(w.bk)}</div>` : ""}<div class="rt">${rights(w)}</div>${w.go ? `<div class="meta">${T("国会図書館の全文テキストがあり，次に取りこむ．", "Full text is available from the NDL and will be added next.")}</div>` : ""}${w.k2 !== undefined ? `<div class="meta">${T(`国書データベースに伝本 ${w.k2} 点${w.yr ? "．成立・刊行 " + esc(w.yr) : ""}`, `${w.k2} copies in the Union Catalogue of Early Japanese Books`)}</div>` : ""}${w.nn || v ? `<div class="meta">${T("国会図書館", "NDL")}：${v ? esc(T(...v)) + "　" : ""}${esc(w.nn || "")}${w.p ? "　" + ln(`https://dl.ndl.go.jp/pid/${w.p}`, T("開く", "Open")) : ""}</div>` : ""}`;
     inf.querySelectorAll("input").forEach(c => c.onchange = () => { c.checked ? o.sel.add(+c.value) : o.sel.delete(+c.value); const t = wrap.scrollTop; draw(); wrap.scrollTop = t; if (o.change) o.change(); });
   }
   box.querySelector("[type=search]").oninput = e => { q = e.target.value; draw(); };
   const r = box.querySelector("[data-r]"); if (r) r.onchange = () => { rd = r.checked; draw(); };
   box.querySelector("[data-m]").onchange = e => { min = e.target.checked; draw(); };
-  box.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { W.filter(w => w.f === f && can(w) && hit(w)).forEach(w => { w.eds.forEach(i => o.sel.delete(i)); o.sel.delete("L:" + w.a); if (b.dataset.a) ids(w).forEach(i => o.sel.add(i)); }); draw(); if (o.change) o.change(); });
+  /* 開いている文献だけか，すべての文献かで，まとめて選ぶ・外す．絞り込んでいるときは，開いている文献のうち当てはまる本だけを動かす */
+  const put = (w, v) => { w.eds.forEach(i => o.sel.delete(i)); o.sel.delete("L:" + w.a); if (v) ids(w).forEach(i => o.sel.add(i)); };
+  box.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+    const a = b.dataset.a, all = W.filter(can), here = all.filter(w => w.f === f && hit(w));
+    if (a === "only" || a === "NONE" || a === "ALL") all.forEach(w => put(w, false));
+    if (a === "ALL") all.forEach(w => put(w, true)); else if (a === "on" || a === "only") here.forEach(w => put(w, true)); else if (a === "off") here.forEach(w => put(w, false));
+    const t = wrap.scrollTop; draw(); wrap.scrollTop = t; if (o.change) o.change();
+  });
   draw(); return {draw};
 }
 /* 手元の一覧（file: で開いたときだけ） */
@@ -99,6 +108,6 @@ function pdfs(id){
   return L.map(([fi, pp, bp, ap]) => { const [a, lab, rel] = LOC.files[fi]; return {a, lab, pp, bp, ap, u:encodeURI(rel.startsWith("KATO/") ? LOC.kato + rel.slice(5) : LOC.base + rel).replace(/#/g, "%23") + "#page=" + pp}; });
 }
 /* これから加える本のうち，この巻を扱うもの */
-const rest = id => { const m = /^MYS\.(\d+)/.exec(id); return LOC && m ? works().filter(w => w.f === "萬葉集" && !w.eds.length && w.L === undefined && w.m && w.m[+m[1] - 1]) : []; };
+const rest = id => { const m = /^MYS\.(\d+)/.exec(id); return LOC && m ? works().filter(w => w.f === "萬葉集" && !w.eds.length && w.L === undefined && w.m && w.m[+m[1] - 1] === "1") : []; };
 return {ready, mount, works, rights, pdfs, rest, prot, lang:v => { EN = v; }, get LOC(){ return LOC; }, mark:() => `<span class="cpr" title="${T("著作権保護期間中，または未確認．手元だけで使う", "In copyright, or not yet checked; for local use only")}">© ${T("保護期間中", "in copyright")}</span>`};
 })();

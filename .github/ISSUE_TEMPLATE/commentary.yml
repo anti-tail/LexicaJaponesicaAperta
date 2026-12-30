@@ -1,0 +1,21 @@
+name: 注釈書を知らせる / Report a commentary
+description: 注釈書の一覧にない注釈書や，書誌の誤り / A commentary missing from the list, or a correction
+labels: [commentary]
+body:
+  - type: input
+    id: text
+    attributes:
+      label: 注釈している文献 / Text it comments on
+      description: 萬葉集，古事記，日本書紀，風土記など / Man'yōshū, Kojiki, Nihon shoki, Fudoki, etc.
+  - type: textarea
+    id: work
+    attributes:
+      label: 注釈書の書誌，または直すところ / Bibliographic details, or what to correct
+      description: 書名，著者，成立や刊行の年，出版社や掲載誌．わかる範囲で / Title, author, year, publisher or journal, as far as you know
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: 所在 / Where to find it
+      description: 所蔵館，請求記号，翻刻，公開画像の URL など / Holding library, shelf mark, editions, URL of images, etc.

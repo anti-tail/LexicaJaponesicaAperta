@@ -69,7 +69,7 @@ async function list(box, hits, o){
     const body = async t => { try { bd.innerHTML = "";
     const N = Math.ceil(hits.length / PS), nav = () => { const d = document.createElement("div"); d.className = "status pager"; d.innerHTML = `<button type="button" class="sub"${PG.p ? "" : " disabled"}>${o.EN ? "Previous" : "前へ"}</button> ${PG.p * PS + 1}–${Math.min((PG.p + 1) * PS, hits.length)} ／ ${hits.length.toLocaleString()}${o.EN ? "" : " 件"} <button type="button" class="sub"${PG.p < N - 1 ? "" : " disabled"}>${o.EN ? "Next" : "次へ"}</button>`; const b = d.querySelectorAll("button"); b[0].onclick = () => { PG.p--; body(++LT); }; b[1].onclick = () => { PG.p++; body(++LT); top.scrollIntoView(); }; return d; };
     if (o.total > hits.length) box.insertAdjacentHTML("beforeend", `<p class="chn2">${o.EN ? `${hits.length.toLocaleString()} of ${o.total.toLocaleString()} hits are in texts linked to commentaries and are listed here.` : `${o.total.toLocaleString()} 件のうち，注釈書と対応づけた資料の ${hits.length.toLocaleString()} 件について並べる．`}</p>`);
-    if (!hits.length) return;
+    if (!hits.length) return; if (!K.works().some(w => FS.includes(w.f) && (w.eds.some(i => SEL.has(i)) || SEL.has("L:" + w.a)))){ box.insertAdjacentHTML("beforeend", `<p class="chn2">${o.EN ? "No commentaries are selected. Choose some above." : "並べる注釈書が選ばれていません．上の欄で選んでください．"}</p>`); return; }
     if (N > 1) box.append(nav());
     const slots = hits.slice(PG.p * PS, PG.p * PS + PS).map(h => {
       const T = h.T.toks, e = Math.max(h.b, h.a + 1), f = (a, b) => esc(T.slice(a, b).map(x => x.f).join(" ")), sg = [...new Set(T.slice(h.a, e).map(x => x.seg))].map(s => h.T.segs[s]).join("　");

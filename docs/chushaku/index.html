@@ -61,13 +61,14 @@ footer a{color:var(--accent)}footer th{white-space:normal;width:8.5em}footer td,
 <form id="f"><div class="row"><input type="text" id="q" autocomplete="off"><button class="go" id="go"></button></div>
 <div class="row"><label><input type="checkbox" id="ex"><span id="exl"></span></label></div></form>
 <details class="sel"><summary id="sels"></summary><div id="bks"></div></details>
+<p class="meta" id="lst"></p>
 <div id="res"></div>
 <footer id="ft"></footer>
 </section>
 <section id="right" aria-live="polite"></section>
 </main>
-<script src="lib.js"></script>
-<script src="pick.js"></script>
+<script src="lib.js?v=20261230b"></script>
+<script src="pick.js?v=20261230b"></script>
 <script>
 "use strict";
 const EN = new URLSearchParams(location.search).get("lang") === "en", T = (j, e) => EN ? e : j, $ = s => document.querySelector(s);
@@ -85,6 +86,7 @@ async function search(q, ex){
   const terms = q.split(/[\s　]+/).filter(Boolean), nt = terms.map(norm);
   if (!terms.length) return;
   if (nt.some(t => [...t].length < 2)){ box.innerHTML = `<p>${T("二字以上の語で探してください．", "Please enter at least two characters per term.")}</p>`; return; }
+  if (![...SEL].some(x => typeof x === "number")){ box.innerHTML = `<p>${T("探す注釈書が選ばれていません．上の「探す注釈書」で選んでください．", "No commentaries are selected. Choose some under “Commentaries to search” above.")}</p>`; return; }
   box.innerHTML = `<p class="meta">${T("探しています…", "Searching…")}</p>`;
   const bg = [...new Set(nt.flatMap(t => { const c = [...t]; return c.slice(1).map((x, i) => c[i] + x); }))];
   const ps = (await Promise.all(bg.map(postings))).sort((a, b) => a.length - b.length);
@@ -172,7 +174,7 @@ $("#ttl").innerHTML = T("上代文献の注釈書", "Commentaries on Old Japanes
 $("#back").href = HOME; $("#back").textContent = T("言島へ戻る", "Back to Kätö nö Sıma");
 $("#lng").textContent = T("English", "日本語"); const lh = () => { $("#lng").href = (EN ? "?" : "?lang=en") + location.hash; }; lh();
 $("#q").placeholder = T("語，または歌番号（例：うつたへに，2・105，記 12，紀 5）", "Words, or a poem number (e.g. 2.105, KK 12, NSK 5)"); $("#q").setAttribute("aria-label", T("語または歌番号", "Words or poem number"));
-$("#go").textContent = T("探す", "Search"); $("#exl").textContent = T("新旧の字体，かなの種類，濁点を区別する", "Distinguish character variants, kana types and voicing marks");
+$("#go").textContent = T("探す", "Search"); $("#lst").innerHTML = T(`探せるのは本文のある本だけです．把握している注釈書の書誌は<a href="list.html">注釈書の一覧</a>にあります．載っていない本があれば，そこから知らせてください．`, `Only works with full text can be searched. See the <a href="list.html?lang=en">list of commentaries we know of</a>, where you can also report missing ones.`); $("#exl").textContent = T("新旧の字体，かなの種類，濁点を区別する", "Distinguish character variants, kana types and voicing marks");
 document.documentElement.lang = EN ? "en" : "ja";
 const A2 = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`, BY = A2(T("https://creativecommons.org/licenses/by/4.0/deed.ja", "https://creativecommons.org/licenses/by/4.0/"), "CC BY 4.0"), PD = A2(T("https://creativecommons.org/publicdomain/mark/1.0/deed.ja", "https://creativecommons.org/publicdomain/mark/1.0/"), T("パブリックドメイン（PDM）", "Public domain (PDM)"));
 const foot = () => { $("#ft").innerHTML = `<h3>${T("権利の表示", "Rights")}</h3><table>` + [
@@ -180,7 +182,7 @@ const foot = () => { $("#ft").innerHTML = `<h3>${T("権利の表示", "Rights")}
   [T("画像", "Images"), T(`国立国会図書館デジタルコレクションの画像を直接表示する．ここには写しを置いていない．`, `Shown directly from the NDL Digital Collections; no copies are kept here.`)],
   [T("歌の本文", "Poem texts"), `<b>${BY}</b>　ONCOJ (Frellesvig, Horn et al. 2026)`],
   [T("歌とコマの対応，検索のしくみ", "Poem–frame table, interface"), `<b>${BY}</b>`],
-  ...(K.LOC ? [[`${K.mark()}`, T("著作権の保護期間中か，まだ確かめていない本．手元でだけ PDF を開き，公開版には書名も載せない．", "In copyright or not yet checked. PDFs open locally only; these works are not listed in the public version.")]] : [])
+  ...(K.LOC ? [[`${K.mark()}`, T("著作権の保護期間中か，まだ確かめていない本．手元でだけ PDF を開き，公開版には書誌だけを載せる．", "In copyright or not yet checked. PDFs open locally only; the public version gives only their bibliographic details.")]] : [])
 ].map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("") + "</table>"; };
 foot();
 const HINT = () => { $("#right").innerHTML = `<p class="meta">${T("左で「本文」を押すと，そのコマの本文がここに出ます．", "Choose “Text” on the left to read that frame here.")}</p>`; };
