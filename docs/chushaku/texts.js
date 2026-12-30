@@ -60,7 +60,7 @@ const TX = [
 ["翰苑","翰苑","Han yuan","kan","k",0],
 ["訓点資料","そのほかの訓点資料","Other glossed texts","kan","k",0],
 ["選集","選集","Anthologies","sen","",0]];
-const GE = [["uta","歌","Japanese poetry and song"],["kanshi","漢詩","Chinese poetry"],["shi","史書","Histories"],["chi","地誌","Gazetteers"],["nori","祝詞・宣命","Norito and senmyō"],["den","氏文・縁起・伝記","Clan records, temple origins, biographies"],["hou","法制・儀式","Law and ritual"],["setsu","説話・仏教","Buddhist narrative"],["kin","金石文・文書","Inscriptions and documents"],["ji","辞書・音義・医書","Dictionaries, glosses, medicine"],["kan","漢籍・訓点資料","Chinese texts and glossed texts"],["sen","選集","Anthologies"]];
+const GE = [["uta","倭歌","Japanese poetry and song"],["kanshi","漢詩","Chinese poetry"],["shi","史書","Histories"],["chi","地誌","Gazetteers"],["nori","祝詞・宣命","Norito and senmyō"],["den","氏文・縁起・伝記","Clan records, temple origins, biographies"],["hou","法制・儀式","Law and ritual"],["setsu","説話・仏教","Buddhist narrative"],["kin","金石文・文書","Inscriptions and documents"],["ji","辞書・音義・医書","Dictionaries, glosses, medicine"],["kan","漢籍・訓点資料","Chinese texts and glossed texts"],["sen","選集","Anthologies"]];
 const SC = [["all", "すべての文献", "All texts", () => true], ["oncoj", "ONCOJ にある文献", "Texts in ONCOJ", x => x[5]], ["w", "日本語の韻文", "Japanese verse", x => x[4].includes("w")], ["n", "日本語の散文", "Japanese prose", x => x[4].includes("n")], ["s", "漢詩", "Chinese verse", x => x[4].includes("s")], ["k", "漢文", "Chinese prose", x => x[4].includes("k")]];
 const css = document.createElement("style");
 css.textContent = `.txs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}.txs button{background:#fffdf8;border:1px solid var(--line,#d9cdb6);border-radius:4px;color:var(--ink,#2b2622);padding:4px 11px;font:13px var(--gothic,sans-serif);cursor:pointer}
