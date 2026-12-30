@@ -54,7 +54,7 @@ function works(){
   if (WK) return WK;
   const M = new Map(), get = (f, a) => { const k = f + "|" + a; if (!M.has(k)) M.set(k, {k, f, a, t:"", au:"", y:0, eds:[]}); return M.get(k); };
   C.ME.books.forEach((b, i) => { const w = get(b.f, b.w || b.a); w.eds.push(i); w.t = w.t || b.t; w.au = w.au || b.au; const y = b.wy || parseInt(b.y) || 0; if (y && (!w.y || y < w.y)) w.y = y; if (b.r) w.r = w.r || b.r; });
-  if (LOC) LOC.works.forEach(x => { const w = get(x.f, x.a); if (x.in && !w.eds.length) w.eds = get(x.f, x.in).eds.slice(); if (!w.eds.length || !w.t) w.t = x.t; if (x.au) w.au = x.au; if (x.y) w.y = x.y; if (x.r) w.r = x.r; w.n = x.n; w.p = x.p; w.nn = x.nn; w.m = x.m; w.vp = x.vp; w.e = x.e; w.z = x.z; w.k2 = x.k; w.yr = x.yr; w.bk = x.bk; w.go = x.go; if (x.L !== undefined) w.L = x.L; });
+  if (LOC) LOC.works.forEach(x => { if (x.in) return; const w = get(x.f, x.a); if (!w.eds.length || !w.t) w.t = x.t; if (x.au) w.au = x.au; if (x.y) w.y = x.y; if (x.r) w.r = x.r; w.n = x.n; w.p = x.p; w.nn = x.nn; w.m = x.m; w.vp = x.vp; w.e = x.e; w.z = x.z; w.k2 = x.k; w.yr = x.yr; w.bk = x.bk; w.go = x.go; if (x.L !== undefined) w.L = x.L; });
   WK = [...M.values()].sort((a, b) => (a.y || a.e || 9998) - (b.y || b.e || 9998));
   return WK;
 }

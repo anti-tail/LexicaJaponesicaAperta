@@ -45,14 +45,14 @@ footer{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;font-si
 <table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table>
 <footer id="ft"></footer>
 </main>
-<script src="texts.js?v=20261230k"></script>
-<script src="works.js?v=20261230k"></script>
+<script src="texts.js?v=20261230l"></script>
+<script src="works.js?v=20261230l"></script>
 <script>
 "use strict";
 const EN = new URLSearchParams(location.search).get("lang") === "en", T = (j, e) => EN ? e : j, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const W = window.CHUWORKS;
-const X = window.CHUTX, FS = [...new Set(W.map(w => w[0]))], st = {sc:"all", f:FS[0]}, nf = W.filter(w => w[5]).length;
+const X = window.CHUTX, FS = [...new Set(W.map(w => w[0]))], st = {sc:"all", f:FS[0]}, nf = W.filter(w => w[5] === 1).length;
 /* 字体のちがいをまたいで探せるように，よく使う旧字だけ直す */
 const Z = {}; "萬万葉葉釋釈註注攷考證証鈔抄國国學学總総舊旧眞真龍竜濱浜澤沢瀉潟廣広槇槙".replace(/(.)(.)/gu, (_, a, b) => { Z[a] = b; });
 const nz = s => [...s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").normalize("NFKC").toLowerCase()].map(c => Z[c] || c).join("").replace(/['’\s・、　]/g, "");
@@ -83,12 +83,12 @@ function links(nd){
 }
 function draw(){
   const q = $("#q").value.split(/[\s　]+/).filter(Boolean).map(nz).filter(Boolean), fu = $("#full").checked, ra = $("#rare").checked;
-  const ok = i => (!fu || W[i][5]) && (!W[i][6] || ra || q.length) && q.every(x => KEY[i].includes(x)), I = W.map((_, i) => i).filter(ok);
+  const ok = i => (!fu || W[i][5] === 1) && (!W[i][6] || ra || q.length) && q.every(x => KEY[i].includes(x)), I = W.map((_, i) => i).filter(ok);
   X.draw($("#tabs"), st, {EN, esc, has:FS, num:F => I.filter(i => F.includes(W[i][0])).length, change:draw}); f = st.f;
   const mr = W.filter(w => w[0] === f && w[6]).length; $("#rarel").hidden = !mr || fu; $("#rarel span").textContent = T(`伝本の少ないものも出す ${mr} 点`, `Include ${mr} rare manuscripts`);
-  const V = I.filter(i => W[i][0] === f), s = V.filter(i => W[i][5]).length;
+  const V = I.filter(i => W[i][0] === f), s = V.filter(i => W[i][5] === 1).length;
   $("#n").textContent = V.length ? T(`${V.length} 点．うち本文を検索できるもの ${s} 点`, `${V.length} works, ${s} with searchable full text`) : T("この文献には，当てはまる本がありません．", "No matching works for this text.");
-  $("#tb").innerHTML = V.map(i => { const [, t, au, y, pb, full, , nt, nd] = W[i]; return `<tr><td class="y">${y || "—"}</td><td class="t">${esc(t)}${nt ? `<div class="meta">${esc(nt)}</div>` : ""}</td><td class="au">${esc(au) || `<span class="meta">${T("未詳", "unknown")}</span>`}</td><td class="pb meta">${esc(pb)}${links(nd)}</td><td class="s">${full ? `<span class="ok">${T("本文あり", "Full text")}</span>` : ""}</td></tr>`; }).join("");
+  $("#tb").innerHTML = V.map(i => { const [, t, au, y, pb, full, , nt, nd] = W[i]; return `<tr><td class="y">${y || "—"}</td><td class="t">${esc(t)}${full && full !== 1 ? `<div class="meta">${T(`『${esc(full)}』に収録`, `Included in ${esc(full)}`)}</div>` : ""}${nt ? `<div class="meta">${esc(nt)}</div>` : ""}</td><td class="au">${esc(au) || `<span class="meta">${T("未詳", "unknown")}</span>`}</td><td class="pb meta">${esc(pb)}${links(nd)}</td><td class="s">${full === 1 ? `<span class="ok">${T("本文あり", "Full text")}</span>` : ""}</td></tr>`; }).join("");
 }
 $("#q").oninput = $("#full").onchange = $("#rare").onchange = draw; draw();
 </script>

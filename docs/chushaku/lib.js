@@ -1,7 +1,7 @@
 /* 上代文献の注釈書のデータを読む共通の部分．chushaku/index.html と言島の検索結果の両方が使う */
 window.CHULIB = (() => {
 "use strict";
-const VER = "20261230k";   // データを作り直したら変える（前の版がブラウザに残って食い違うのを防ぐ）
+const VER = "20261230l";   // データを作り直したら変える（前の版がブラウザに残って食い違うのを防ぐ）
 const BASE = document.currentScript.src.replace(/[^/]*$/, "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* データの読み込み：data/*.js が CHK(名前, gzip の base64) を呼ぶ */
