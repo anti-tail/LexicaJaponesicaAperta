@@ -14,3 +14,10 @@ Legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
 Changes: transcription marks removed, obvious scribal errors corrected by collation with other witnesses, voicing marks
 added, words segmented and tagged (Chūko Wabun UniDic, corrected by rules and by hand), and phrase-structure trees added
 by rules. See cemj/README.md.
+
+Exception: the text of the commentaries in docs/chushaku/data/ is in the public domain (Public Domain Mark 1.0,
+https://creativecommons.org/publicdomain/mark/1.0/). Source: Next Digital Library, National Diet Library, Japan
+(https://lab.ndl.go.jp/dl/), retrieved on 30 December 2026. Changes: reading order chosen, spaces removed, character
+variants unified for searching. This text may be freely reused (自由に二次利用できます); please keep this statement when you
+redistribute it, as the National Diet Library asks. The National Diet Library did not make these changes. The table linking poems to pages,
+the search index and the interface in docs/chushaku/ are licensed under CC BY 4.0. See docs/chushaku/README.md.

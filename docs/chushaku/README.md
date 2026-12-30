@@ -1,0 +1,25 @@
+# 萬葉集の注釈書 / Commentaries on the Man'yōshū
+
+<https://anti-tail.github.io/LexicaJaponesicaAperta/chushaku/>
+
+国立国会図書館がインターネット公開している萬葉集の注釈書 49 版 387 冊（45,735 コマ）を，語と歌番号で引く．
+画像は持たず，国立国会図書館デジタルコレクションの該当コマへリンクする．
+
+- `#MYS.2.105` で歌を，`#q=うつたへに` で語を直接開ける．
+- 文字は機械で読み取られたもので，誤りを含む．引用するときは画像で確かめること．
+- 歌とコマの対応は，引かれた歌の原文・よみと印刷された歌番号から機械で付けた．「付近」は前後の歌から補ったもの．
+
+- 言島の検索結果とつながっている．用例の「注」か，表示の「注釈書（萬葉集）」で，当たった語句に触れた注を注釈書ごとに出す（`lib.js`，`hits.js`）．
+  該当箇所は，当たった語句の原文とよみを手がかりに機械で探したもの．
+
+## 出典とライセンス / Source and licence
+
+- 注釈書の本文：次世代デジタルライブラリー（国立国会図書館，<https://lab.ndl.go.jp/dl/>）の全文テキスト．2026 年 12 月 30 日取得．**パブリックドメイン**（[PDM 1.0](https://creativecommons.org/publicdomain/mark/1.0/deed.ja)）で，**自由に二次利用できる**．国立国会図書館は，この表記を保持するよう求めている．本文を再配布するときは，この表記と加工した点も添えること．
+  加工した点：読み順の選択，空白の除去，検索のための字体の統一．国立国会図書館が加工したものではない．
+- 歌の本文：ONCOJ（Frellesvig, Horn et al. 2026），CC BY 4.0．
+- 歌とコマの対応表，検索の索引，画面：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)．
+
+**The commentary text is in the public domain (PDM 1.0) and may be freely reused.** Please keep this statement, and the list of changes, when you redistribute it.
+It is the full text from the Next Digital Library of the National Diet Library, Japan, with the
+reading order chosen, spaces removed and character variants unified for searching; the NDL did not make these changes.
+The table linking poems to pages, the index and the interface are CC BY 4.0.

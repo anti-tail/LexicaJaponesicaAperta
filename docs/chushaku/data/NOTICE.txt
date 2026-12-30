@@ -1,0 +1,15 @@
+萬葉集の注釈書の本文データ（t*.js，i*.js）
+
+出典：次世代デジタルライブラリー（国立国会図書館）の全文テキスト https://lab.ndl.go.jp/dl/ （2026 年 12 月 30 日取得）
+このテキストデータはパブリックドメイン（PDM 1.0）であり，自由に二次利用できます．
+https://creativecommons.org/publicdomain/mark/1.0/deed.ja
+加工した点：読み順の選択，空白の除去，検索のための字体の統一，索引の作成．国立国会図書館が加工したものではありません．
+歌とコマの対応表（p*.js）は CC BY 4.0，そこに含む歌の本文は ONCOJ（Frellesvig, Horn et al. 2026，CC BY 4.0）によります．
+再配布するときは，この表記を残してください．
+
+Text of commentaries on the Man'yoshu (t*.js, i*.js)
+Source: full text of the Next Digital Library, National Diet Library, Japan (retrieved 30 December 2026).
+The text is in the public domain (Public Domain Mark 1.0) and may be freely reused.
+Changes: reading order chosen, spaces removed, character variants unified for searching, index built. The NDL did not make these changes.
+The table linking poems to frames (p*.js) is CC BY 4.0; the poem texts in it are from ONCOJ (Frellesvig, Horn et al. 2026, CC BY 4.0).
+Please keep this notice when redistributing.

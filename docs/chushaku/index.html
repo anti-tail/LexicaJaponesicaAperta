@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>萬葉集の注釈書 — 言島 Kätö nö Sıma</title>
+<style>
+:root{--paper:#f6f1e7;--paper2:#efe7d6;--ink:#2b2622;--muted:#6f655a;--line:#d9cdb6;--accent:#8e2b2b;--hit:#f3d27a;
+--mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","MS PMincho",serif;--gothic:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP","Meiryo",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:14px/1.6 var(--gothic);display:flex;flex-direction:column}
+header{background:var(--accent);color:#fff;padding:8px 18px;display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
+header h1{font:600 17px/1.3 var(--mincho);margin:0;letter-spacing:.06em}
+header a{color:#fff}header .r{margin-left:auto;display:flex;gap:14px;font-size:13px}
+main{display:grid;grid-template-columns:minmax(400px,1fr) minmax(360px,44%);flex:1;min-height:0}
+section{overflow:auto;padding:14px 18px}
+#right{background:var(--paper2);border-left:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+input[type=text]{flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;font:16px var(--mincho)}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{background:#fffdf8;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:3px 10px;font:12.5px var(--gothic);cursor:pointer}
+button.go{background:var(--accent);color:#fff;padding:7px 16px;font-weight:600;font-size:14px}
+button:disabled{opacity:.4;cursor:default}
+label{font-size:13px;display:inline-flex;gap:4px;align-items:center}
+.meta{font-size:12.5px;color:var(--muted)}
+.meta a,.bk a,td a{color:var(--accent)}
+details.sel{border:1px solid var(--line);border-radius:4px;padding:4px 10px;margin-bottom:10px;background:#fffdf8}
+details.sel summary{cursor:pointer;font-size:13px}
+.grp{margin:6px 0}.grp>b{font-size:12.5px;margin-right:8px}
+.grp label{margin:0 10px 2px 0}
+.hit{border-bottom:1px solid var(--line);padding:8px 0}
+.hit.on{background:#fff8e6}
+.bk{font-size:12.5px;color:var(--muted);display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center}
+.bk b{color:var(--ink)}
+.sn{font:16px/1.75 var(--mincho);margin:2px 0}
+mark{background:var(--hit);color:inherit;border-radius:2px}
+.im img{max-width:100%;max-height:60vh;display:block;border:1px solid var(--line);background:#fff;margin-top:4px}
+#pg p{font:16px/1.8 var(--mincho);margin:0;padding:0 4px;overflow-wrap:anywhere}
+#pg p.po{background:#f7e3a8}
+h2{font:600 18px/1.4 var(--mincho);margin:0 0 4px}
+h3{font-size:14px;margin:16px 0 4px}
+.or{font:18px/1.8 var(--mincho)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:4px 8px 4px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px}
+th{font-weight:600;color:var(--muted)}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+#right .nav{position:sticky;top:-14px;background:var(--paper2);padding:6px 0;margin:0 0 6px;z-index:1}
+@media (max-width:900px){#right .nav{top:0}}
+.fac button{border-color:var(--line);color:var(--ink);margin:0 4px 4px 0}
+.fac button.on .meta{color:#fff}.fac button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+footer{font-size:12px;color:var(--muted);padding-top:18px;margin-top:20px;border-top:1px solid var(--line)}
+footer a{color:var(--accent)}
+@media (max-width:900px){html,body{height:auto}main{display:block}section{overflow:visible}#right{border-left:0;border-top:3px solid var(--accent)}}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><div class="r"><a id="back"></a><a id="lng"></a></div></header>
+<main>
+<section id="left">
+<form id="f"><div class="row"><input type="text" id="q" autocomplete="off"><button class="go" id="go"></button></div>
+<div class="row"><label><input type="checkbox" id="ex"><span id="exl"></span></label></div></form>
+<details class="sel"><summary id="sels"></summary><div id="bks"></div></details>
+<div id="res"></div>
+<footer id="ft"></footer>
+</section>
+<section id="right" aria-live="polite"></section>
+</main>
+<script src="lib.js"></script>
+<script>
+"use strict";
+const EN = new URLSearchParams(location.search).get("lang") === "en", T = (j, e) => EN ? e : j, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const {jsn, norm, postings, vix, koma, ndl, flat, find, hl, crop} = CHULIB;
+let ME, SEL = new Set(), RUN = 0;
+const A = (vi, k) => `<a href="${ndl(vi, k)}" target="_blank" rel="noopener">${T("国会図書館で開く", "Open at NDL")}</a>`;
+const name = vi => { const v = ME.vols[vi], b = ME.books[v[0]]; return `<b>${esc(b.a)}</b> <span>${esc(b.t)}${v[2] ? " " + esc(v[2]) : ""}</span> <span>${esc(b.e)}</span>`; };
+const sec = (vi, k) => { let r = ""; for (const [t, p] of ME.vols[vi][5]) if (p <= k) r = t; else break; return /^(目次|標題|目錄|目録|序|凡例)/.test(r) ? "" : r; };
+const kom = k => T(`${k} コマ`, `frame ${k}`);
+let ST = null;
+async function search(q, ex){
+  const run = ++RUN, box = $("#res");
+  const terms = q.split(/[\s　]+/).filter(Boolean), nt = terms.map(norm);
+  if (!terms.length) return;
+  if (nt.some(t => [...t].length < 2)){ box.innerHTML = `<p>${T("二字以上の語で探してください．", "Please enter at least two characters per term.")}</p>`; return; }
+  box.innerHTML = `<p class="meta">${T("探しています…", "Searching…")}</p>`;
+  const bg = [...new Set(nt.flatMap(t => { const c = [...t]; return c.slice(1).map((x, i) => c[i] + x); }))];
+  const ps = (await Promise.all(bg.map(postings))).sort((a, b) => a.length - b.length);
+  if (run !== RUN) return;
+  let d = ps[0]; for (const p of ps.slice(1)){ const s = new Set(p); d = d.filter(x => s.has(x)); }
+  d = d.filter(x => SEL.has(ME.vols[vix(x)][0]));
+  const two = !ex && nt.every(t => [...t].length === 2);
+  ST = {q, terms:ex ? terms : nt, ex, all:d, book:null, page:0, sure:two};
+  if (!two){ const cs = new Set(d.map(x => { const v = vix(x); return v + "_" + Math.floor((x - ME.vols[v][3]) / ME.ch); })); if (cs.size <= 150){ const ok = []; await Promise.all(d.map(async x => { const v = vix(x), L = await koma(v, x - ME.vols[v][3] + 1); if (find(flat(L), ST.terms, ex).length) ok.push(x); })); if (run !== RUN) return; ST.all = ok.sort((a, b) => a - b); ST.sure = true; } }
+  await list(run);
+}
+const PS = 30;
+async function list(run = ++RUN){
+  const box = $("#res"), S = ST, cnt = new Map(); S.all.forEach(x => { const b = ME.vols[vix(x)][0]; cnt.set(b, (cnt.get(b) || 0) + 1); });
+  const d = S.book === null ? S.all : S.all.filter(x => ME.vols[vix(x)][0] === S.book), pg = d.slice(S.page * PS, S.page * PS + PS);
+  const rows = await Promise.all(pg.map(async x => { const v = vix(x), k = x - ME.vols[v][3] + 1, L = await koma(v, k), F = flat(L); return [v, k, L, F, find(F, S.terms, S.ex)]; }));
+  if (run !== RUN) return;
+  const N = d.length, sure = S.sure;
+  let h = `<p class="meta">${N ? (sure ? T(`${N.toLocaleString()} コマに見つかりました．`, `Found in ${N.toLocaleString()} frames.`) : T(`候補は ${N.toLocaleString()} コマです．本文と照らして，合わないものは表示のときに除きます．`, `${N.toLocaleString()} candidate frames. Those that do not match the text are dropped as they are shown.`)) : T("見つかりませんでした．読み取りの誤りがあるので，短い語や別の字でも試してください．", "Nothing found. The text contains recognition errors, so try a shorter term or another character.")}</p>`;
+  if (cnt.size > 1) h += `<div class="fac"><button data-b="" class="${S.book === null ? "on" : ""}">${T("すべて", "All")}</button>${[...cnt].map(([b, c]) => `<button data-b="${b}" class="${S.book === b ? "on" : ""}">${esc(ME.books[b].a)} <span class="meta">${esc(ME.books[b].y)}</span>　${c}</button>`).join("")}</div>`;
+  rows.forEach(([v, k, L, F, H], i) => {
+    if (!H.length) return; const sn = []; let last = -1;
+    for (const x of H){ if (sn.length >= 3) break; if (x[0] < last) continue; const a = Math.max(0, x[0] - 32), b = Math.min(F.s.length, x[1] + 48); sn.push(`<div class="sn">${a ? "…" : ""}${hl(F.s, a, b, H)}${b < F.s.length ? "…" : ""}</div>`); last = b; }
+    h += `<div class="hit" data-i="${i}"><div class="bk">${name(v)} <span>${kom(k)}</span>${sec(v, k) ? `<span>${esc(sec(v, k))}</span>` : ""}</div>${sn.join("")}<div class="bk"><button data-t>${T("このコマの本文", "Text of this frame")}</button><button data-m>${T("画像で確かめる", "Check the image")}</button>${A(v, k)}</div><div class="im"></div></div>`;
+  });
+  if (N > PS) h += `<div class="nav"><button id="pv"${S.page ? "" : " disabled"}>${T("前へ", "Previous")}</button><span>${S.page + 1} / ${Math.ceil(N / PS)}</span><button id="nx"${(S.page + 1) * PS < N ? "" : " disabled"}>${T("次へ", "Next")}</button></div>`;
+  box.innerHTML = h;
+  box.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { S.book = b.dataset.b === "" ? null : +b.dataset.b; S.page = 0; list(); });
+  if ($("#pv")){ $("#pv").onclick = () => { S.page--; list(); $("#left").scrollTop = 0; }; $("#nx").onclick = () => { S.page++; list(); $("#left").scrollTop = 0; }; }
+  box.querySelectorAll(".hit").forEach(e => { const [v, k, L, F, H] = rows[+e.dataset.i];
+    e.querySelector("[data-t]").onclick = () => { box.querySelectorAll(".hit.on").forEach(x => x.classList.remove("on")); e.classList.add("on"); page(v, k, S); };
+    e.querySelector("[data-m]").onclick = ev => img(e.querySelector(".im"), crop(v, k, L, [...new Set(F.ln.slice(H[0][0], H[0][1]))])); });
+}
+function img(box, u){ if (box.innerHTML){ box.innerHTML = ""; return; } box.innerHTML = u ? `<img alt="${T("国会図書館デジタルコレクションの画像", "Image from the NDL Digital Collections")}" src="${u}">` : T("画像の位置が分かりません．", "The position in the image is unknown."); const i = box.querySelector("img"); if (i) i.onerror = () => { box.textContent = T("画像を読み込めませんでした．国会図書館のページで見てください．", "The image could not be loaded. Please open the NDL page."); }; }
+/* 1 コマの本文 */
+async function page(v, k, S, po){
+  const L = await koma(v, k), F = flat(L), H = S ? find(F, S.terms, S.ex) : [], n = ME.vols[v][4], R = $("#right");
+  const g = po ? new Set(po) : null; let off = 0, first = true;
+  const body = L.map(q => { const a = off; off += q[0].length; let on = false; if (g){ const z = [...norm(q[0])].filter(c => c >= "㐀"); for (let i = 0; i + 2 < z.length; i++) if (g.has(z[i] + z[i + 1] + z[i + 2])){ on = true; break; } } return `<p class="${on ? "po" : ""}">${hl(F.s, a, off, H)}</p>`; }).join("");
+  R.innerHTML = `<div class="bk">${name(v)}</div><div class="nav"><button data-d="-1"${k > 1 ? "" : " disabled"}>${T("前のコマ", "Previous")}</button><b>${kom(k)}</b><button data-d="1"${k < n ? "" : " disabled"}>${T("次のコマ", "Next")}</button><button data-m>${T("画像で確かめる", "Check the image")}</button><span class="meta">${A(v, k)}</span></div><div class="im"></div><div id="pg">${body || `<span class="meta">${T("このコマには読み取られた文字がありません．", "No text was recognised in this frame.")}</span>`}</div><p class="meta">${T("文字は機械で読み取ったもので，誤りを含みます．引用するときは画像で確かめてください．", "The text was produced by OCR and contains errors. Check it against the image before quoting.")}</p>`;
+  R.querySelectorAll("[data-d]").forEach(b => b.onclick = () => page(v, k + +b.dataset.d, S, po));
+  R.querySelector("[data-m]").onclick = () => img(R.querySelector(".im"), `https://dl.ndl.go.jp/api/iiif/${ME.vols[v][1]}/R${String(k).padStart(7, "0")}/full/1600,/0/default.jpg`);
+  const m = R.querySelector("mark,.po"); R.scrollTop = 0; if (m) m.scrollIntoView({block:"center"}); if (innerWidth <= 900) R.scrollIntoView();
+}
+/* 歌番号で引く */
+async function poem(vol, no){
+  const run = ++RUN, V = await jsn("p" + vol), e = V[no]; if (run !== RUN) return;
+  const box = $("#res"); if (!e){ box.innerHTML = `<p>${T("その番号の歌はありません．", "No such poem.")}</p>`; return; }
+  const [O, M, Q] = e, ks = Object.keys(V).map(Number), i = ks.indexOf(no);
+  const g = O.flatMap(o => { const c = [...norm(o[1])].filter(c => c >= "㐀"); return c.slice(2).map((x, j) => c[j] + c[j + 1] + x); });
+  const order = {print:0, old:1, alt:2}, srt = (a, b) => { const x = ME.books[ME.vols[a[0]][0]], y = ME.books[ME.vols[b[0]][0]]; return order[x.k] - order[y.k] || ME.vols[a[0]][0] - ME.vols[b[0]][0] || a[1] - b[1]; };
+  const rows = M.slice().sort(srt), refs = Q.slice().sort(srt);
+  const mk = (r, c) => `<tr><td>${name(r[0])}</td><td>${kom(r[1])}${r[2] ? T(" 付近", " or nearby") : ""}</td><td><button data-v="${r[0]}" data-k="${r[1]}">${T("本文", "Text")}</button></td><td>${A(r[0], r[1])}</td></tr>`;
+  box.innerHTML = `<div class="nav"><button data-p="${ks[i - 1] || ""}"${i ? "" : " disabled"}>${T("前の歌", "Previous")}</button><button data-p="${ks[i + 1] || ""}"${i < ks.length - 1 ? "" : " disabled"}>${T("次の歌", "Next")}</button></div>
+  <h2>${T(`萬葉集 巻${vol}・${no}`, `Man'yōshū ${vol}: ${no}`)}</h2>${O.map(o => `<div class="or">${esc(o[1])}</div><div class="meta">${esc(o[2])}　<a href="${HOME}#id=${encodeURIComponent(o[0])}">${T("言島で開く", "Open in Kätö nö Sıma")}</a></div>`).join("")}
+  <h3>${T("この歌の注", "Commentary on this poem")}</h3>${rows.length ? `<table>${rows.map(mk).join("")}</table>` : `<p class="meta">${T("対応する箇所が見つかっていません．", "No commentary on this poem has been located.")}</p>`}
+  ${refs.length ? `<h3>${T("ほかの箇所での引用", "Quoted elsewhere")}</h3><details${refs.length <= 12 ? " open" : ""}><summary class="meta">${T(`${refs.length} 箇所`, `${refs.length} places`)}</summary><table>${refs.map(mk).join("")}</table></details>` : ""}
+  <p class="meta">${T("歌とコマの対応は，本文に引かれた歌の原文・よみと印刷された歌番号から機械で付けたものです．長い注は次のコマへ続きます．「付近」は前後の歌から補いました．", "Poems were linked to frames automatically, using the quoted original text, the readings and the printed poem numbers. Longer commentary continues on the next frames. “Or nearby” marks a position estimated from the neighbouring poems.")}</p>`;
+  box.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { location.hash = `MYS.${volOf(+b.dataset.p)}.${b.dataset.p}`; });
+  box.querySelectorAll("[data-v]").forEach(b => b.onclick = () => page(+b.dataset.v, +b.dataset.k, null, g));
+}
+const volOf = n => { for (const v in ME.rng) if (n >= ME.rng[v][0] && n <= ME.rng[v][1]) return +v; return 0; };
+const HOME = (() => { const local = location.protocol === "file:"; return local ? (EN ? "../KatoNoSima_en.html" : "../KatoNoSima.html") : EN ? "../en/" : "../"; })();
+/* 歌番号か，本文の語か */
+const asPoem = q => { const m = /^(?:MYS\.)?(?:[巻卷]?\s*(\d{1,2})\s*[.・:：,，\s]\s*)?(\d{1,4})[a-z]?$/i.exec(q.normalize("NFKC").trim().replace(/番歌?$/, "")); if (!m) return 0; const n = +m[2], v = volOf(n); return v && (!m[1] || +m[1] === v) ? n : 0; };
+function go(){ const h = decodeURIComponent(location.hash.slice(1)); if (!h) return; const m = /^MYS\.\d+\.(\d+)/.exec(h); if (m){ $("#q").value = `${volOf(+m[1])}・${+m[1]}`; HINT(); return poem(volOf(+m[1]), +m[1]).catch(fail); }
+  const p = new URLSearchParams(location.hash.slice(1)), q = p.get("q"), kk = /^(\d+)\.(\d+)$/.exec(p.get("k") || ""); if (kk){ const v = ME.vols.findIndex(x => x[1] === +kk[1]); if (v >= 0) return page(v, +kk[2], null).catch(fail); } if (!q) return; $("#q").value = q; $("#ex").checked = p.get("x") === "1"; if (p.get("b")){ SEL = new Set(p.get("b").split(",").map(Number)); books(); } HINT(); return search(q, $("#ex").checked).catch(fail); }
+const fail = e => { $("#res").innerHTML = `<p>${T("データを読み込めませんでした．", "The data could not be loaded. ")}${esc(e.message)}</p>`; };
+const DEF = () => new Set(ME.books.map((b, i) => b.k === "alt" ? -1 : i).filter(i => i >= 0));
+function books(){
+  const G = [["print", T("活字本", "Modern printed editions")], ["old", T("写本・版本", "Manuscripts and woodblock-printed books")], ["alt", T("ほかの版", "Other editions of the same works")]];
+  $("#sels").textContent = T(`探す注釈書（${SEL.size} / ${ME.books.length}）`, `Commentaries to search (${SEL.size} / ${ME.books.length})`);
+  $("#bks").innerHTML = G.map(([k, t]) => `<div class="grp"><b>${t}</b> <button type="button" data-g="${k}" data-o="1">${T("全部選ぶ", "All")}</button> <button type="button" data-g="${k}" data-o="">${T("全部外す", "None")}</button><div>${ME.books.map((b, i) => b.k === k ? `<label title="${esc(b.t + " " + b.e)}"><input type="checkbox" value="${i}"${SEL.has(i) ? " checked" : ""}>${esc(b.a)}<span class="meta">${esc(b.e)} ${esc(b.y)}</span></label>` : "").join("")}</div></div>`).join("");
+  $("#bks").querySelectorAll("input").forEach(c => c.onchange = () => { c.checked ? SEL.add(+c.value) : SEL.delete(+c.value); $("#sels").textContent = T(`探す注釈書（${SEL.size} / ${ME.books.length}）`, `Commentaries to search (${SEL.size} / ${ME.books.length})`); });
+  $("#bks").querySelectorAll("[data-g]").forEach(b => b.onclick = () => { ME.books.forEach((x, i) => { if (x.k === b.dataset.g) b.dataset.o ? SEL.add(i) : SEL.delete(i); }); books(); });
+}
+$("#ttl").innerHTML = T("萬葉集の注釈書", "Commentaries on the Man'yōshū");
+$("#back").href = HOME; $("#back").textContent = T("言島へ戻る", "Back to Kätö nö Sıma");
+$("#lng").textContent = T("English", "日本語"); const lh = () => { $("#lng").href = (EN ? "?" : "?lang=en") + location.hash; }; lh();
+$("#q").placeholder = T("語，または歌番号（例：うつたへに，2・105）", "Words, or a poem number (e.g. 2.105)"); $("#q").setAttribute("aria-label", T("語または歌番号", "Words or poem number"));
+$("#go").textContent = T("探す", "Search"); $("#exl").textContent = T("新旧の字体，かなの種類，濁点を区別する", "Distinguish character variants, kana types and voicing marks");
+document.documentElement.lang = EN ? "en" : "ja";
+$("#ft").innerHTML = T(`本文は <a href="https://lab.ndl.go.jp/dl/" target="_blank" rel="noopener">次世代デジタルライブラリー</a>（国立国会図書館）が配布する全文テキストです．<b>パブリックドメイン（<a href="https://creativecommons.org/publicdomain/mark/1.0/deed.ja" target="_blank" rel="noopener">PDM</a>）であり，自由に二次利用できます．</b>2026 年 12 月 30 日に取得し，読み順の選択，空白の除去，検索のための字体の統一をしました．国立国会図書館が加工したものではありません．<br>歌の本文は ONCOJ（Frellesvig, Horn et al. 2026，CC BY 4.0）によります．歌とコマの対応表と検索のしくみは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a> です．`,
+ `Text: full text distributed by the <a href="https://lab.ndl.go.jp/dl/" target="_blank" rel="noopener">Next Digital Library</a> of the National Diet Library, Japan, retrieved on 30 December 2026. <b>It is in the public domain (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener">PDM</a>) and may be freely reused.</b> We chose the reading order, removed spaces and unified character variants for searching; the NDL did not make these changes.<br>Poem texts: ONCOJ (Frellesvig, Horn et al. 2026, CC BY 4.0). The table linking poems to frames and this interface: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.`);
+const HINT = () => { $("#right").innerHTML = `<p class="meta">${T("左で「本文」を押すと，そのコマの本文がここに出ます．", "Choose “Text” on the left to read that frame here.")}</p>`; };
+$("#f").onsubmit = ev => { ev.preventDefault(); const q = $("#q").value.trim(); if (!q || !ME) return; const n = asPoem(q); let h;
+  if (n) h = `#MYS.${volOf(n)}.${n}`; else { const p = new URLSearchParams({q}); if ($("#ex").checked) p.set("x", "1"); const d = DEF(); if (SEL.size !== d.size || [...SEL].some(x => !d.has(x))) p.set("b", [...SEL].join(",")); h = "#" + p; }
+  if (location.hash === h) go(); else location.hash = h; };
+addEventListener("hashchange", () => { lh(); go(); });
+CHULIB.ready.then(m => { ME = m; SEL = DEF(); books(); go(); if (!location.hash) $("#q").focus({preventScroll:true}); }).catch(fail);
+</script>
+</body>
+</html>
