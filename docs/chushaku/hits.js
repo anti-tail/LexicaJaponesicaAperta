@@ -2,15 +2,15 @@
 window.CHUHITS = (() => {
 "use strict";
 const C = window.CHULIB, K = window.CHUPICK, esc = C.esc, DEFBOOK = ["略解|日本古典全集", "古義|精文館", "井上新考|国民図書", "全釋|広文堂書店", "山田講義|宝文館",
-  "記伝|吉川弘文館", "次田新講|明治書院", "集解|国民精神文化研究所", "通釈|内外書籍", "飯田新講|明文社", "稜威言別|富山房", "紀記歌集講義|洛陽堂", "記紀歌謡集|岩波書店", "出雲考証|大岡山書店", "武田風土記|岩波書店", "仏足石碑記|刊本", "続紀考証|巌桂楼", "法王帝説証註|丙午出版社"], PS = 20;
+  "記伝|吉川弘文館", "新講|明治書院", "集解|国民精神文化研究所", "通釈|内外書籍", "新講|明文社", "稜威言別|富山房", "紀記歌集講義|洛陽堂", "記紀歌謡集|岩波書店", "出雲考証|大岡山書店", "武田風土記|岩波書店", "仏足石碑并記|刊本", "続紀考証|巌桂楼", "証註補校|丙午出版社"], PS = 20;
 const st = document.createElement("style");
 st.textContent = `.chi{border-top:1px solid var(--line);padding:7px 0}.chi .bk{font-size:12.5px;color:var(--muted);display:flex;gap:3px 9px;flex-wrap:wrap;align-items:center}.chi .bk b{color:var(--ink)}.chi .sn{font:15.5px/1.75 var(--mincho);margin:1px 0;overflow-wrap:anywhere}.chi mark{background:var(--hit)}
 .chi a,.chn2 a{color:var(--accent)}.chi button,.chb button{background:#fffdf8;color:var(--accent);border:1px solid var(--line);border-radius:4px;padding:1px 8px;font:12px var(--gothic);cursor:pointer}.chi img{display:block;max-width:100%;max-height:60vh;border:1px solid var(--line);background:#fff;margin:4px 0}
 .chh{margin:14px 0 2px;font:16px/1.6 var(--mincho);cursor:pointer}.chh .id{font:12px var(--gothic);color:var(--muted);margin-right:8px}.chh b{color:var(--accent)}.chh:hover{background:#fff8e6}.chb{border:1px solid var(--line);border-radius:4px;padding:4px 10px;margin:4px 0 8px;background:#fffdf8;font-size:12.5px}.chb summary{cursor:pointer}.chb label{display:inline-flex;gap:3px;align-items:center;margin:0 10px 2px 0}.chb .g{margin:5px 0}.chi .pl{margin:2px 0}.chn2{font-size:12.5px;color:var(--muted);margin:3px 0}`;
 document.head.append(st);
 let SEL = null;
-function sel(){ if (SEL) return SEL; let v = null; try { v = JSON.parse(localStorage.getItem("kns-chu2")); if (!v){ v = JSON.parse(localStorage.getItem("kns-chu")); if (Array.isArray(v) && v.length) v = v.concat(DEFBOOK.slice(5)); } } catch (e) {} v = Array.isArray(v) && v.length ? v : DEFBOOK; SEL = new Set(C.ME.books.map((b, i) => v.includes(b.a + "|" + b.e) ? i : -1).filter(i => i >= 0)); K.works().forEach(w => { if (w.L !== undefined && (v === DEFBOOK || !v.some(x => /^L:|^-L/.test(x)) || v.includes("L:" + w.a))) SEL.add("L:" + w.a); }); return SEL; }
-const save = () => { try { localStorage.setItem("kns-chu2", JSON.stringify([...(K.LOC ? ["-L"] : []), ...[...SEL].map(i => typeof i === "string" ? i : C.ME.books[i].a + "|" + C.ME.books[i].e)])); } catch (e) {} };
+function sel(){ if (SEL) return SEL; let v = null; try { v = JSON.parse(localStorage.getItem("kns-chu3")); } catch (e) {} v = Array.isArray(v) && v.length ? v : DEFBOOK; SEL = new Set(C.ME.books.map((b, i) => v.includes(b.a + "|" + b.e) ? i : -1).filter(i => i >= 0)); K.works().forEach(w => { if (w.L !== undefined && (v === DEFBOOK || !v.some(x => /^L:|^-L/.test(x)) || v.includes("L:" + w.a))) SEL.add("L:" + w.a); }); return SEL; }
+const save = () => { try { localStorage.setItem("kns-chu3", JSON.stringify([...(K.LOC ? ["-L"] : []), ...[...SEL].map(i => typeof i === "string" ? i : C.ME.books[i].a + "|" + C.ME.books[i].e)])); } catch (e) {} };
 const nm = (vi, EN) => { const v = C.ME.vols[vi], b = C.ME.books[v[0]]; return `<b title="${esc(b.t + "　" + b.e + "　" + b.y)}">${esc(b.a)}</b>${v[2] ? ` <span>${esc(v[2])}</span>` : ""}`; };
 const kom = (k, EN) => EN ? `frame ${k}` : `${k} コマ`;
 function item(P, x, o){

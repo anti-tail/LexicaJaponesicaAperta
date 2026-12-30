@@ -1,6 +1,7 @@
 /* 上代文献の注釈書のデータを読む共通の部分．chushaku/index.html と言島の検索結果の両方が使う */
 window.CHULIB = (() => {
 "use strict";
+const VER = "20261230g";   // データを作り直したら変える（前の版がブラウザに残って食い違うのを防ぐ）
 const BASE = document.currentScript.src.replace(/[^/]*$/, "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* データの読み込み：data/*.js が CHK(名前, gzip の base64) を呼ぶ */
@@ -9,7 +10,7 @@ window.CHK = (n, s) => { const w = WAIT.get(n); if (w){ WAIT.delete(n); w(s); } 
 function raw(n){
   if (CACHE.has(n)) return CACHE.get(n);
   const p = new Promise((ok, ng) => {
-    WAIT.set(n, ok); const s = document.createElement("script"); s.src = `${BASE}data/${n}.js`;
+    WAIT.set(n, ok); const s = document.createElement("script"); s.src = `${BASE}data/${n}.js?v=${VER}`;
     s.onload = () => s.remove(); s.onerror = () => { s.remove(); WAIT.delete(n); CACHE.delete(n); ng(new Error(n)); }; document.head.append(s);
   }).then(async b => { const u = Uint8Array.from(atob(b), c => c.charCodeAt(0)); return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()); });
   CACHE.set(n, p); if (CACHE.size > 400) CACHE.delete(CACHE.keys().next().value);

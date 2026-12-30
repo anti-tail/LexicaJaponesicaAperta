@@ -30,6 +30,7 @@ css.textContent = `.pk{--pk:var(--accent,#8e2b2b);--ln:var(--line,#d9cdb6);--mu:
 .pk .key s.p{border-left:4px solid #7a8f6a}.pk .key s.n{border-style:dashed;background:none}
 .pk .inf{border-top:1px solid var(--ln);margin-top:8px;padding-top:7px;line-height:1.6}.pk .inf b{font:600 15px var(--mincho,serif)}
 .pk .inf .ed{display:flex;flex-wrap:wrap;gap:2px 12px;margin:3px 0}.pk .inf .ed label{margin:0;display:inline-flex;gap:4px;align-items:center}
+.pk .nd{margin:4px 0;max-height:11em;overflow:auto}.pk .nd b{font:600 12.5px var(--gothic,sans-serif)}.pk .nd div{display:flex;flex-wrap:wrap;gap:1px 12px}.pk .nd div span{color:var(--mu)}
 .pk .inf a,.rt a{color:var(--pk,#8e2b2b)}
 .cpr{font:normal 11px var(--gothic,sans-serif);border:1px solid currentColor;border-radius:3px;padding:0 4px;color:#7a5a16;white-space:nowrap}
 .rt{font-size:12.5px;color:var(--muted,#6f655a);line-height:1.65}`;
@@ -63,7 +64,7 @@ const NDL = {"公開":["インターネット公開", "open online"], "送信":[
 /* box の中に作る．sel は版の番号（と，手元の PDF は "L:略称"）の Set．main(w) は，ボタンを押したときに選ぶ版 */
 function mount(box, o){
   let f = o.field, q = "", rd = false, min = false, cur = null;
-  const W = works().filter(w => !o.fields || o.fields.includes(w.f)), fs = FO.filter(x => W.some(w => w.f === x)); if (!fs.includes(f)) f = fs[0];
+  const W = works().filter(w => !o.fields || o.fields.includes(w.f)), fs = [...new Set([...FO, ...W.map(w => w.f)])].filter(x => W.some(w => w.f === x)); if (!fs.includes(f)) f = fs[0];
   const ids = w => [...(o.main ? o.main(w) : w.eds), ...(w.L !== undefined ? ["L:" + w.a] : [])], on = w => w.eds.some(i => o.sel.has(i)) || (w.L !== undefined && o.sel.has("L:" + w.a)), can = w => w.eds.length || w.L !== undefined;
   const hit = w => { if (!q) return true; const s = C.norm(w.a + w.t + w.au + w.eds.map(i => C.ME.books[i].t + C.ME.books[i].au + C.ME.books[i].e).join("")); return q.split(/[\s　]+/).filter(Boolean).every(x => s.includes(C.norm(x))); };
   const plans = W.some(w => !can(w)), cop = W.some(prot), pdfs = W.some(w => w.L !== undefined);
@@ -83,9 +84,16 @@ function mount(box, o){
     wrap.querySelectorAll(".c").forEach(b => b.onclick = () => { const w = W.find(x => x.k === b.dataset.k); if (can(w)) { const v = on(w); w.eds.forEach(i => o.sel.delete(i)); o.sel.delete("L:" + w.a); if (!v) ids(w).forEach(i => o.sel.add(i)); } cur = w.k; const t = wrap.scrollTop; draw(); wrap.scrollTop = t; info(w); const n = [...wrap.querySelectorAll(".c")].find(x => x.dataset.k === cur); if (n) n.focus({preventScroll:true}); if (can(w) && o.change) o.change(); });
   }
   const grp = (h, L) => L.length ? `<h4>${h}<small>${L.length}</small></h4><div class="g">${L.map(w => `<button type="button" class="c${can(w) ? w.eds.length ? "" : " pdf" : " plan"}${w.k === cur ? " cur" : ""}" ${can(w) ? `aria-pressed="${on(w)}"` : ""} data-k="${esc(w.k)}" title="${esc(w.t + "　" + w.au)}"><b>${esc(short(w))}</b><span>${esc([nice(w.au), w.y || ""].filter(Boolean).join(" "))}</span>${prot(w) ? `<i title="${T("著作権保護期間中，または未確認", "In copyright, or not yet checked")}">©</i>` : ""}</button>`).join("")}</div>` : "";
+  /* 国会図書館デジタルコレクションへのリンク．本文を収めた本は版ごと，冊ごとに，ほかは公開されているものだけ */
+  const ndlk = w => {
+    const V = C.ME.vols, B = C.ME.books, a = (p, t) => ln(`https://dl.ndl.go.jp/pid/${p}`, esc(t));
+    if (!w.eds.length) return w.p && w.n === "公開" ? `<div class="nd">${a(w.p, T("国立国会図書館デジタルコレクションで開く", "Open in the NDL Digital Collections"))}</div>` : "";
+    if (w.eds.length === 1){ const L = V.filter(v => v[0] === w.eds[0]); if (L.length === 1) return `<div class="nd">${a(L[0][1], T("国立国会図書館デジタルコレクションで開く", "Open in the NDL Digital Collections"))}</div>`; }
+    return `<div class="nd"><b>${T("国立国会図書館デジタルコレクションで開く", "Open in the NDL Digital Collections")}</b>${w.eds.map(i => { const L = V.filter(v => v[0] === i); return `<div>${w.eds.length > 1 ? `<span>${esc([B[i].e, B[i].y].join(" "))}</span>` : ""}${L.map((v, k) => a(v[1], v[2] || (L.length > 1 ? T(`${k + 1} 冊目`, `Vol. ${k + 1}`) : T("開く", "Open")))).join("")}</div>`; }).join("")}</div>`;
+  };
   function info(w){
     const B = C.ME.books, v = w.n && NDL[w.n]; inf.hidden = false;
-    inf.innerHTML = `<b>${esc(w.t || w.a)}</b>　${esc(w.au)}${w.y ? "　" + w.y : ""}${w.eds.length > 1 ? `<div class="ed">${w.eds.map(i => `<label><input type="checkbox" value="${i}"${o.sel.has(i) ? " checked" : ""}>${esc([B[i].e, B[i].y].join(" "))}</label>`).join("")}</div>` : w.eds.length ? `<div class="meta">${esc(B[w.eds[0]].e)} ${esc(B[w.eds[0]].y)}</div>` : ""}${w.bk ? `<div class="meta">${esc(w.bk)}</div>` : ""}<div class="rt">${rights(w)}</div>${w.go ? `<div class="meta">${T("国会図書館の全文テキストがあり，次に取りこむ．", "Full text is available from the NDL and will be added next.")}</div>` : ""}${w.k2 !== undefined ? `<div class="meta">${T(`国書データベースに伝本 ${w.k2} 点${w.yr ? "．成立・刊行 " + esc(w.yr) : ""}`, `${w.k2} copies in the Union Catalogue of Early Japanese Books`)}</div>` : ""}${w.nn || v ? `<div class="meta">${T("国会図書館", "NDL")}：${v ? esc(T(...v)) + "　" : ""}${esc(w.nn || "")}${w.p ? "　" + ln(`https://dl.ndl.go.jp/pid/${w.p}`, T("開く", "Open")) : ""}</div>` : ""}`;
+    inf.innerHTML = `<b>${esc(w.t || w.a)}</b>　${esc(w.au)}${w.y ? "　" + w.y : ""}${w.eds.length > 1 ? `<div class="ed">${w.eds.map(i => `<label><input type="checkbox" value="${i}"${o.sel.has(i) ? " checked" : ""}>${esc([B[i].e, B[i].y].join(" "))}</label>`).join("")}</div>` : w.eds.length ? `<div class="meta">${esc(B[w.eds[0]].e)} ${esc(B[w.eds[0]].y)}</div>` : ""}${w.bk ? `<div class="meta">${esc(w.bk)}</div>` : ""}${ndlk(w)}<div class="rt">${rights(w)}</div>${w.go ? `<div class="meta">${T("国会図書館の全文テキストがあり，次に取りこむ．", "Full text is available from the NDL and will be added next.")}</div>` : ""}${w.k2 !== undefined ? `<div class="meta">${T(`国書データベースに伝本 ${w.k2} 点${w.yr ? "．成立・刊行 " + esc(w.yr) : ""}`, `${w.k2} copies in the Union Catalogue of Early Japanese Books`)}</div>` : ""}${w.nn || v ? `<div class="meta">${T("国会図書館", "NDL")}：${v ? esc(T(...v)) + "　" : ""}${esc(w.nn || "")}${w.p && w.n !== "公開" ? "　" + ln(`https://dl.ndl.go.jp/pid/${w.p}`, T("開く", "Open")) : ""}</div>` : ""}`;
     inf.querySelectorAll("input").forEach(c => c.onchange = () => { c.checked ? o.sel.add(+c.value) : o.sel.delete(+c.value); const t = wrap.scrollTop; draw(); wrap.scrollTop = t; if (o.change) o.change(); });
   }
   box.querySelector("[type=search]").oninput = e => { q = e.target.value; draw(); };

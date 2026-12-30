@@ -32,7 +32,7 @@ details.sel>summary{cursor:pointer;font-size:13px}.rt p{margin:4px 0}.rt button{
 .hit{border-bottom:1px solid var(--line);padding:8px 0}
 .hit.on{background:#fff8e6}
 .bk{font-size:12.5px;color:var(--muted);display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center}
-.bk b{color:var(--ink)}
+.bk b{color:var(--ink)}.fl{border:1px solid var(--line);border-radius:3px;padding:0 5px;font-size:11.5px}
 .sn{font:16px/1.75 var(--mincho);margin:2px 0}
 mark{background:var(--hit);color:inherit;border-radius:2px}
 .im img{max-width:100%;max-height:60vh;display:block;border:1px solid var(--line);background:#fff;margin-top:4px}
@@ -67,8 +67,8 @@ footer a{color:var(--accent)}footer th{white-space:normal;width:8.5em}footer td,
 </section>
 <section id="right" aria-live="polite"></section>
 </main>
-<script src="lib.js?v=20261230f"></script>
-<script src="pick.js?v=20261230f"></script>
+<script src="lib.js?v=20261230g"></script>
+<script src="pick.js?v=20261230g"></script>
 <script>
 "use strict";
 const EN = new URLSearchParams(location.search).get("lang") === "en", T = (j, e) => EN ? e : j, $ = s => document.querySelector(s);
@@ -77,7 +77,7 @@ const {jsn, norm, postings, vix, koma, ndl, flat, find, hl, crop, numOf, SRCS, F
 const fld = f => T(FJA[f] || f, FEN[f] || f), SNAME = {KK:["古事記歌謡", "Kojiki songs"], NSK:["日本書紀歌謡", "Nihon shoki songs"], FK:["風土記歌謡", "Fudoki songs"], BS:["仏足石歌", "Bussokuseki-ka"], SNK:["続日本紀歌謡", "Shoku Nihongi songs"], JSHT:["上宮聖徳法王帝説の歌", "Songs of the Jōgū Shōtoku hōō teisetsu"], KH:["歌経標式の歌", "Songs in the Kakyō hyōshiki"]};
 const K = CHUPICK; let ME, PK = null, SEL = new Set(), RUN = 0;
 const A = (vi, k) => `<a href="${ndl(vi, k)}" target="_blank" rel="noopener">${T("国会図書館で開く", "Open at NDL")}</a>`;
-const name = vi => { const v = ME.vols[vi], b = ME.books[v[0]]; const t = [b.t === b.a ? "" : b.t, v[2]].filter(Boolean).join(" "); return `<b>${esc(b.a)}</b>${t ? ` <span>${esc(t)}</span>` : ""} <span>${esc(b.e)}</span>`; };
+const name = vi => { const v = ME.vols[vi], b = ME.books[v[0]], sf = new Set(ME.books.map(x => x.f)).size > 1 ? `<span class="fl">${esc(fld(b.f))}</span> ` : ""; const t = [b.t === b.a ? "" : b.t, v[2]].filter(Boolean).join(" "); return `${sf}<b>${esc(b.a)}</b>${t ? ` <span>${esc(t)}</span>` : ""} <span>${esc(b.e)}</span>`; };
 const sec = (vi, k) => { let r = ""; for (const [t, p] of ME.vols[vi][5]) if (p <= k) r = t; else break; return /^(目次|標題|目錄|目録|序|凡例)/.test(r) ? "" : r; };
 const kom = k => T(`${k} コマ`, `frame ${k}`);
 let ST = null;
