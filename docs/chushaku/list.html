@@ -43,12 +43,12 @@ footer{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;font-si
 <table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table>
 <footer id="ft"></footer>
 </main>
-<script src="works.js?v=20261230d"></script>
+<script src="works.js?v=20261230f"></script>
 <script>
 "use strict";
 const EN = new URLSearchParams(location.search).get("lang") === "en", T = (j, e) => EN ? e : j, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const W = window.CHUWORKS, FEN = {"萬葉集":"Man'yōshū", "古事記":"Kojiki", "日本書紀":"Nihon shoki", "日本書紀・古事記":"Nihon shoki and Kojiki", "歌謡":"Songs", "仏足石歌・歌経標式ほか":"Bussokuseki-ka, Kakyō hyōshiki, etc.", "風土記":"Fudoki", "祝詞・宣命・古語拾遺":"Norito, senmyō, Kogo shūi"};
+const W = window.CHUWORKS, FEN = {"萬葉集":"Man'yōshū", "古事記":"Kojiki", "日本書紀":"Nihon shoki", "記紀":"Kojiki and Nihon shoki", "古代歌謡":"Ancient songs", "仏足石歌":"Bussokuseki-ka", "歌経標式":"Kakyō hyōshiki", "続日本紀":"Shoku Nihongi", "祝詞・宣命":"Norito and senmyō", "古語拾遺":"Kogo shūi", "上宮聖徳法王帝説":"Jōgū Shōtoku hōō teisetsu", "金石文":"Inscriptions", "選集":"Anthologies", "風土記":"Fudoki"};
 const FS = [...new Set(W.map(w => w[0]))], nf = W.filter(w => w[5]).length;
 /* 字体のちがいをまたいで探せるように，よく使う旧字だけ直す */
 const Z = {}; "萬万葉葉釋釈註注攷考證証鈔抄國国學学總総舊旧眞真龍竜濱浜澤沢瀉潟廣広槇槙".replace(/(.)(.)/gu, (_, a, b) => { Z[a] = b; });

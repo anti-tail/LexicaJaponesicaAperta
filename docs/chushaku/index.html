@@ -67,14 +67,14 @@ footer a{color:var(--accent)}footer th{white-space:normal;width:8.5em}footer td,
 </section>
 <section id="right" aria-live="polite"></section>
 </main>
-<script src="lib.js?v=20261230b"></script>
-<script src="pick.js?v=20261230b"></script>
+<script src="lib.js?v=20261230f"></script>
+<script src="pick.js?v=20261230f"></script>
 <script>
 "use strict";
 const EN = new URLSearchParams(location.search).get("lang") === "en", T = (j, e) => EN ? e : j, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const {jsn, norm, postings, vix, koma, ndl, flat, find, hl, crop, numOf, SRCS, FEN} = CHULIB;
-const fld = f => T(f, FEN[f] || f), SNAME = {KK:["古事記歌謡", "Kojiki songs"], NSK:["日本書紀歌謡", "Nihon shoki songs"], FK:["風土記歌謡", "Fudoki songs"], BS:["仏足石歌", "Bussokuseki-ka"], SNK:["続日本紀歌謡", "Shoku Nihongi songs"], JSHT:["上宮聖徳法王帝説の歌", "Songs of the Jōgū Shōtoku hōō teisetsu"], KH:["歌経標式の歌", "Songs in the Kakyō hyōshiki"]};
+const {jsn, norm, postings, vix, koma, ndl, flat, find, hl, crop, numOf, SRCS, FEN, FJA} = CHULIB;
+const fld = f => T(FJA[f] || f, FEN[f] || f), SNAME = {KK:["古事記歌謡", "Kojiki songs"], NSK:["日本書紀歌謡", "Nihon shoki songs"], FK:["風土記歌謡", "Fudoki songs"], BS:["仏足石歌", "Bussokuseki-ka"], SNK:["続日本紀歌謡", "Shoku Nihongi songs"], JSHT:["上宮聖徳法王帝説の歌", "Songs of the Jōgū Shōtoku hōō teisetsu"], KH:["歌経標式の歌", "Songs in the Kakyō hyōshiki"]};
 const K = CHUPICK; let ME, PK = null, SEL = new Set(), RUN = 0;
 const A = (vi, k) => `<a href="${ndl(vi, k)}" target="_blank" rel="noopener">${T("国会図書館で開く", "Open at NDL")}</a>`;
 const name = vi => { const v = ME.vols[vi], b = ME.books[v[0]]; const t = [b.t === b.a ? "" : b.t, v[2]].filter(Boolean).join(" "); return `<b>${esc(b.a)}</b>${t ? ` <span>${esc(t)}</span>` : ""} <span>${esc(b.e)}</span>`; };

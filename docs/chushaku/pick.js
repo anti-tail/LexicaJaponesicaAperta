@@ -57,7 +57,8 @@ function works(){
   WK = [...M.values()].sort((a, b) => (a.y || a.e || 9998) - (b.y || b.e || 9998));
   return WK;
 }
-const FO = ["萬葉集", "古事記", "日本書紀", "日本書紀・古事記", "歌謡", "仏足石歌・歌経標式ほか", "風土記", "祝詞・宣命・古語拾遺"];
+const fname = x => EN ? C.FEN[x] || x : (C.FJA || {})[x] || x;
+const FO = ["萬葉集", "古事記", "日本書紀", "日本書紀・古事記", "風土記", "歌謡", "仏足石歌", "歌経標式", "続日本紀", "祝詞・宣命", "古語拾遺", "上宮聖徳法王帝説", "金石文", "選集"];
 const NDL = {"公開":["インターネット公開", "open online"], "送信":["図書館・個人送信", "digitized transmission service"], "館内":["国会図書館内だけ", "on site at the NDL only"]};
 /* box の中に作る．sel は版の番号（と，手元の PDF は "L:略称"）の Set．main(w) は，ボタンを押したときに選ぶ版 */
 function mount(box, o){
@@ -72,9 +73,9 @@ function mount(box, o){
   const nice = s => String(s || "").replace(/・.*?(編|校|補).*$/, "").replace(/（コメント参照）/, "");
   const short = w => { const m = /^(.+)（([^）]+)）\d?$/.exec(w.a); return m && (w.au.replace(/[（）]/g, "").startsWith(m[2]) || m[2] === "未詳") ? m[1] : w.a; };
   function draw(){
-    tabs.innerHTML = fs.map(x => { const v = W.filter(w => w.f === x && can(w)); return `<button type="button" role="tab" aria-selected="${x === f}" data-f="${esc(x)}">${esc(EN ? C.FEN[x] || x : x)}<small>${v.filter(on).length}/${v.length}</small></button>`; }).join("");
+    tabs.innerHTML = fs.map(x => { const v = W.filter(w => w.f === x && can(w)); return `<button type="button" role="tab" aria-selected="${x === f}" data-f="${esc(x)}">${esc(fname(x))}<small>${v.filter(on).length}/${v.length}</small></button>`; }).join("");
     if (fs.length < 2) tabs.hidden = true;
-    const fn = esc(EN ? C.FEN[f] || f : f), nh = q ? W.filter(w => w.f === f && can(w) && hit(w)).length : 0; box.querySelector(".acts b").innerHTML = q ? T(`${fn}のうち当てはまる ${nh} 点`, `${nh} matching in ${fn}`) : fn;
+    const fn = esc(fname(f)), nh = q ? W.filter(w => w.f === f && can(w) && hit(w)).length : 0; box.querySelector(".acts b").innerHTML = q ? T(`${fn}のうち当てはまる ${nh} 点`, `${nh} matching in ${fn}`) : fn;
     const mz = W.filter(w => w.f === f && w.z).length, ml = box.querySelector(".mn"); ml.hidden = !mz || rd; ml.querySelector("span").textContent = T(`写本の少ないものも出す（${mz}）`, `Include rare manuscripts (${mz})`);
     tabs.querySelectorAll("button").forEach(b => b.onclick = () => { f = b.dataset.f; cur = null; inf.hidden = true; draw(); wrap.scrollTop = 0; });
     const V = W.filter(w => w.f === f && hit(w) && (!rd || can(w)) && (!w.z || min || q)), yo = w => w.y || w.e || 9998; let lo = -1;

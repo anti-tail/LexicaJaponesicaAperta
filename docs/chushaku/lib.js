@@ -81,8 +81,10 @@ function termsOf(T, h){
 /* 歌の ID → [対応表の名前, 番号]．萬葉集は巻ごと（p1〜p20），ほかは資料ごと（pKK, pNSK…） */
 const SRCS = ["KK", "NSK", "FK", "BS", "SNK", "JSHT", "KH"];
 const FIELD1 = {pKK:"古事記", pNSK:"日本書紀", pFK:"風土記"};
-const FIELDS = {MYS:["萬葉集"], KK:["古事記", "日本書紀・古事記", "歌謡"], NSK:["日本書紀", "日本書紀・古事記", "歌謡"], FK:["風土記", "歌謡"], BS:["仏足石歌・歌経標式ほか", "歌謡"], SNK:["仏足石歌・歌経標式ほか", "歌謡"], JSHT:["仏足石歌・歌経標式ほか", "歌謡"], KH:["仏足石歌・歌経標式ほか"]};   // 資料ごとの，注を載せる分野
-const FEN = {"萬葉集":"Man'yōshū", "日本書紀":"Nihon shoki", "古事記":"Kojiki", "日本書紀・古事記":"Nihon shoki and Kojiki", "歌謡":"Songs", "風土記":"Fudoki", "仏足石歌・歌経標式ほか":"Bussokuseki-ka, Kakyō hyōshiki, etc.", "祝詞・宣命・古語拾遺":"Norito, senmyō, Kogo shūi"};
+const FIELDS = {MYS:["萬葉集"], KK:["古事記", "日本書紀・古事記", "歌謡"], NSK:["日本書紀", "日本書紀・古事記", "歌謡"], FK:["風土記", "歌謡"], BS:["仏足石歌", "金石文", "歌謡", "選集"], SNK:["続日本紀", "歌謡", "選集"], JSHT:["上宮聖徳法王帝説", "歌謡"], KH:["歌経標式", "選集"]};   // 資料ごとの，注を載せる分野
+/* 画面に出す文献名．データの中の名前とちがうものだけ */
+const FJA = {"日本書紀・古事記":"記紀", "歌謡":"古代歌謡"};
+const FEN = {"萬葉集":"Man'yōshū", "日本書紀":"Nihon shoki", "古事記":"Kojiki", "日本書紀・古事記":"Kojiki and Nihon shoki", "歌謡":"Ancient songs", "風土記":"Fudoki", "仏足石歌":"Bussokuseki-ka", "歌経標式":"Kakyō hyōshiki", "続日本紀":"Shoku Nihongi", "祝詞・宣命":"Norito and senmyō", "古語拾遺":"Kogo shūi", "上宮聖徳法王帝説":"Jōgū Shōtoku hōō teisetsu", "金石文":"Inscriptions", "選集":"Anthologies"};
 const numOf = id => { let m = /^MYS\.(\d+)\.(\d+)/.exec(id); if (m) return ["p" + +m[1], +m[2]]; m = /^([A-Z]+)\.(\d+)/.exec(id); return m && SRCS.includes(m[1]) ? ["p" + m[1], +m[2]] : null; };
 async function places(T, books){
   const N = numOf(T.id); if (!N) return null;
@@ -138,5 +140,5 @@ async function lead(T, P){
   return e - a < 8 ? null : {k:P.k, L, F, a, b:a, from:a, to:e, more:e < z, hd:!!q};
 }
 const ready = jsn("meta").then(m => { m.books.forEach(b => b.f = b.f || "萬葉集"); return ME = m; });
-return {ready, BASE, get ME(){ return ME; }, raw, jsn, nc, norm, postings, vix, koma, ndl, flat, find, hl, crop, places, passage, lead, esc, numOf, SRCS, FIELDS, FEN};
+return {ready, BASE, get ME(){ return ME; }, raw, jsn, nc, norm, postings, vix, koma, ndl, flat, find, hl, crop, places, passage, lead, esc, numOf, SRCS, FIELDS, FEN, FJA};
 })();
