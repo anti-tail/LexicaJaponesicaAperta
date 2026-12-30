@@ -13,7 +13,7 @@ css.textContent = `.pk{--pk:var(--accent,#8e2b2b);--ln:var(--line,#d9cdb6);--mu:
 .pk .bar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:6px}
 .pk .bar input[type=search]{flex:1 1 150px;min-width:120px;max-width:260px;padding:4px 8px;border:1px solid var(--ln);border-radius:4px;background:#fffdf8;font:14px var(--gothic,sans-serif)}
 .pk .bar label{display:inline-flex;gap:4px;align-items:center;margin:0}
-.pk .acts{display:flex;flex-wrap:wrap;gap:2px 22px;margin-bottom:4px}.pk .acts span{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.pk .acts b{font-weight:600}.pk .acts span+span{border-left:1px solid var(--ln);padding-left:22px}@media(max-width:560px){.pk .acts span+span{border:0;padding:0}}
+.pk .acts{display:grid;gap:1px;margin-bottom:4px}.pk .acts span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.pk .acts b{font-weight:600;min-width:7em}
 .pk .lk{background:none;border:0;color:var(--pk);text-decoration:underline;padding:2px}
 .pk .wrap{max-height:min(56vh,560px);overflow:auto;padding-right:4px;scrollbar-gutter:stable}
 .pk h4{font:600 12.5px var(--gothic,sans-serif);margin:10px 0 5px}
@@ -59,26 +59,34 @@ function works(){
   return WK;
 }
 const fname = x => EN ? C.FEN[x] || x : (C.FJA || {})[x] || x;
-const FO = ["萬葉集", "古事記", "日本書紀", "日本書紀・古事記", "風土記", "歌謡", "仏足石歌", "歌経標式", "続日本紀", "祝詞・宣命", "古語拾遺", "上宮聖徳法王帝説", "金石文", "選集"];
+const X = window.CHUTX, FO = X.order;
 const NDL = {"公開":["インターネット公開", "open online"], "送信":["図書館・個人送信", "digitized transmission service"], "館内":["国会図書館内だけ", "on site at the NDL only"]};
 /* box の中に作る．sel は版の番号（と，手元の PDF は "L:略称"）の Set．main(w) は，ボタンを押したときに選ぶ版 */
 function mount(box, o){
-  let f = o.field, q = "", rd = false, min = false, cur = null;
-  const W = works().filter(w => !o.fields || o.fields.includes(w.f)), fs = [...new Set([...FO, ...W.map(w => w.f)])].filter(x => W.some(w => w.f === x)); if (!fs.includes(f)) f = fs[0];
+  const st = {sc:"all", f:o.field}, multi = !o.fields; let f = o.field, now = null, q = "", rd = false, min = false, cur = null;
+  const W = works().filter(w => !o.fields || o.fields.includes(w.f)), fs = [...new Set([...FO, ...W.map(w => w.f)])].filter(x => W.some(w => w.f === x)); if (!fs.includes(f)) f = fs[0]; st.f = f;
   const ids = w => [...(o.main ? o.main(w) : w.eds), ...(w.L !== undefined ? ["L:" + w.a] : [])], on = w => w.eds.some(i => o.sel.has(i)) || (w.L !== undefined && o.sel.has("L:" + w.a)), can = w => w.eds.length || w.L !== undefined;
   const hit = w => { if (!q) return true; const s = C.norm(w.a + w.t + w.au + w.eds.map(i => C.ME.books[i].t + C.ME.books[i].au + C.ME.books[i].e).join("")); return q.split(/[\s　]+/).filter(Boolean).every(x => s.includes(C.norm(x))); };
   const plans = W.some(w => !can(w)), cop = W.some(prot), pdfs = W.some(w => w.L !== undefined);
   box.classList.add("pk");
-  box.innerHTML = `<div class="tabs" role="tablist"></div><div class="bar"><input type="search" placeholder="${T("書名・著者で探す", "Title or author")}" aria-label="${T("書名・著者で探す", "Title or author")}">${plans ? `<label><input type="checkbox" data-r>${T("読める本だけ", "Available only")}</label>` : ""}<label class="mn" hidden><input type="checkbox" data-m><span></span></label></div><div class="acts"><span><b></b><button type="button" class="lk" data-a="on">${T("全部選ぶ", "Select all")}</button><button type="button" class="lk" data-a="off">${T("全部外す", "Clear")}</button>${fs.length > 1 ? `<button type="button" class="lk" data-a="only">${T("これだけ選ぶ", "Only these")}</button>` : ""}</span>${fs.length > 1 ? `<span><b>${T("すべての文献", "All texts")}</b><button type="button" class="lk" data-a="ALL">${T("全部選ぶ", "Select all")}</button><button type="button" class="lk" data-a="NONE">${T("全部外す", "Clear")}</button></span>` : ""}</div><div class="wrap"></div><div class="key">${`<span><s></s>${T("本文を検索できる", "Full text")}</span>`}${pdfs ? `<span><s class="p"></s>${T("手元の PDF を開ける", "Opens the local PDF")}</span>` : ""}${plans ? `<span><s class="n"></s>${T("これから加える", "To be added")}</span>` : ""}${cop ? `<span>© ${T("著作権保護期間中，または未確認", "In copyright, or not yet checked")}</span>` : `<span>${T("ここに並ぶ本は，どれも著作権の保護期間が満了している．", "All of these works are out of copyright.")}</span>`}</div><div class="inf" hidden></div>`;
-  const tabs = box.querySelector(".tabs"), wrap = box.querySelector(".wrap"), inf = box.querySelector(".inf");
+  box.innerHTML = `${multi ? '<div class="txx"></div>' : '<div class="tabs" role="tablist"></div>'}<div class="bar"><input type="search" placeholder="${T("書名・著者で探す", "Title or author")}" aria-label="${T("書名・著者で探す", "Title or author")}">${plans ? `<label><input type="checkbox" data-r>${T("読める本だけ", "Available only")}</label>` : ""}<label class="mn" hidden><input type="checkbox" data-m><span></span></label></div><div class="acts"></div><div class="wrap"></div><div class="key">${`<span><s></s>${T("本文を検索できる", "Full text")}</span>`}${pdfs ? `<span><s class="p"></s>${T("手元の PDF を開ける", "Opens the local PDF")}</span>` : ""}${plans ? `<span><s class="n"></s>${T("これから加える", "To be added")}</span>` : ""}${cop ? `<span>© ${T("著作権保護期間中，または未確認", "In copyright, or not yet checked")}</span>` : `<span>${T("ここに並ぶ本は，どれも著作権の保護期間が満了している．", "All of these works are out of copyright.")}</span>`}</div><div class="inf" hidden></div>`;
+  const tabs = box.querySelector(multi ? ".txx" : ".tabs"), wrap = box.querySelector(".wrap"), inf = box.querySelector(".inf");
   const nice = s => String(s || "").replace(/・.*?(編|校|補).*$/, "").replace(/（コメント参照）/, "");
   const short = w => { const m = /^(.+)（([^）]+)）\d?$/.exec(w.a); return m && (w.au.replace(/[（）]/g, "").startsWith(m[2]) || m[2] === "未詳") ? m[1] : w.a; };
   function draw(){
-    tabs.innerHTML = fs.map(x => { const v = W.filter(w => w.f === x && can(w)); return `<button type="button" role="tab" aria-selected="${x === f}" data-f="${esc(x)}">${esc(fname(x))}<small>${v.filter(on).length}/${v.length}</small></button>`; }).join("");
-    if (fs.length < 2) tabs.hidden = true;
-    const fn = esc(fname(f)), nh = q ? W.filter(w => w.f === f && can(w) && hit(w)).length : 0; box.querySelector(".acts b").innerHTML = q ? T(`${fn}のうち当てはまる ${nh} 点`, `${nh} matching in ${fn}`) : fn;
+    const cnt = F => { const v = W.filter(w => F.includes(w.f) && can(w)); return `${v.filter(on).length}/${v.length}`; };
+    if (multi){ now = X.draw(tabs, st, {EN, esc, has:fs, num:cnt, change:() => { f = st.f; cur = null; inf.hidden = true; draw(); wrap.scrollTop = 0; }}); f = st.f; }
+    else { tabs.innerHTML = fs.map(x => `<button type="button" role="tab" aria-selected="${x === f}" data-f="${esc(x)}">${esc(fname(x))}<small>${cnt([x])}</small></button>`).join(""); tabs.hidden = fs.length < 2; tabs.querySelectorAll("button").forEach(b => b.onclick = () => { f = b.dataset.f; cur = null; inf.hidden = true; draw(); wrap.scrollTop = 0; }); now = {scope:fs, genre:[f], sname:T("すべての文献", "All texts")}; }
+    /* まとめて選ぶ・外す：開いている文献，そのジャンル，いまの範囲の三通り．絞り込んでいるときは，当てはまる本だけを動かす */
+    const nh = q ? W.filter(w => w.f === f && can(w) && hit(w)).length : 0, L = [["f", [f], q ? T(`${fname(f)}のうち当てはまる ${nh} 点`, `${nh} matching in ${fname(f)}`) : fname(f)]];
+    if (now.genre.length > 1 && now.genre.length < now.scope.length) L.push(["g", now.genre, now.gname]); if (now.scope.length > 1) L.push(["s", now.scope, now.sname]);
+    const ac = box.querySelector(".acts"); ac.innerHTML = L.map(([k, , n]) => `<span><b>${esc(n)}</b><button type="button" class="lk" data-a="${k}-on">${T("全部選ぶ", "Select all")}</button><button type="button" class="lk" data-a="${k}-off">${T("全部外す", "Clear")}</button>${fs.length > 1 && !(k === "s" && (!multi || st.sc === "all")) ? `<button type="button" class="lk" data-a="${k}-only">${T("これだけ選ぶ", "Only these")}</button>` : ""}</span>`).join("");
+    ac.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+      const [k, a] = b.dataset.a.split("-"), F = L.find(x => x[0] === k)[1], all = W.filter(can);
+      if (a === "only") all.forEach(w => put(w, false)); all.filter(w => F.includes(w.f) && hit(w)).forEach(w => put(w, a !== "off"));
+      const t = wrap.scrollTop, id = b.dataset.a; draw(); wrap.scrollTop = t; const n = box.querySelector(`[data-a="${id}"]`); if (n) n.focus({preventScroll:true}); if (o.change) o.change();
+    });
     const mz = W.filter(w => w.f === f && w.z).length, ml = box.querySelector(".mn"); ml.hidden = !mz || rd; ml.querySelector("span").textContent = T(`写本の少ないものも出す（${mz}）`, `Include rare manuscripts (${mz})`);
-    tabs.querySelectorAll("button").forEach(b => b.onclick = () => { f = b.dataset.f; cur = null; inf.hidden = true; draw(); wrap.scrollTop = 0; });
     const V = W.filter(w => w.f === f && hit(w) && (!rd || can(w)) && (!w.z || min || q)), yo = w => w.y || w.e || 9998; let lo = -1;
     wrap.innerHTML = ERA.map(([hi, j, e]) => { const L = V.filter(w => yo(w) >= lo && yo(w) < hi && yo(w) < 9998); lo = hi; return grp(EN ? e : j, L); }).join("") + grp(T("年のわからないもの", "Undated"), V.filter(w => !w.y && !w.e)) || `<p class="meta">${T("当てはまる本はありません．", "No matching works.")}</p>`;
     wrap.querySelectorAll(".c").forEach(b => b.onclick = () => { const w = W.find(x => x.k === b.dataset.k); if (can(w)) { const v = on(w); w.eds.forEach(i => o.sel.delete(i)); o.sel.delete("L:" + w.a); if (!v) ids(w).forEach(i => o.sel.add(i)); } cur = w.k; const t = wrap.scrollTop; draw(); wrap.scrollTop = t; info(w); const n = [...wrap.querySelectorAll(".c")].find(x => x.dataset.k === cur); if (n) n.focus({preventScroll:true}); if (can(w) && o.change) o.change(); });
@@ -99,14 +107,7 @@ function mount(box, o){
   box.querySelector("[type=search]").oninput = e => { q = e.target.value; draw(); };
   const r = box.querySelector("[data-r]"); if (r) r.onchange = () => { rd = r.checked; draw(); };
   box.querySelector("[data-m]").onchange = e => { min = e.target.checked; draw(); };
-  /* 開いている文献だけか，すべての文献かで，まとめて選ぶ・外す．絞り込んでいるときは，開いている文献のうち当てはまる本だけを動かす */
   const put = (w, v) => { w.eds.forEach(i => o.sel.delete(i)); o.sel.delete("L:" + w.a); if (v) ids(w).forEach(i => o.sel.add(i)); };
-  box.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
-    const a = b.dataset.a, all = W.filter(can), here = all.filter(w => w.f === f && hit(w));
-    if (a === "only" || a === "NONE" || a === "ALL") all.forEach(w => put(w, false));
-    if (a === "ALL") all.forEach(w => put(w, true)); else if (a === "on" || a === "only") here.forEach(w => put(w, true)); else if (a === "off") here.forEach(w => put(w, false));
-    const t = wrap.scrollTop; draw(); wrap.scrollTop = t; if (o.change) o.change();
-  });
   draw(); return {draw};
 }
 /* 手元の一覧（file: で開いたときだけ） */

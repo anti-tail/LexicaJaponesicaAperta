@@ -1,7 +1,7 @@
 /* 上代文献の注釈書のデータを読む共通の部分．chushaku/index.html と言島の検索結果の両方が使う */
 window.CHULIB = (() => {
 "use strict";
-const VER = "20261230g";   // データを作り直したら変える（前の版がブラウザに残って食い違うのを防ぐ）
+const VER = "20261230h";   // データを作り直したら変える（前の版がブラウザに残って食い違うのを防ぐ）
 const BASE = document.currentScript.src.replace(/[^/]*$/, "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* データの読み込み：data/*.js が CHK(名前, gzip の base64) を呼ぶ */
@@ -84,8 +84,8 @@ const SRCS = ["KK", "NSK", "FK", "BS", "SNK", "JSHT", "KH"];
 const FIELD1 = {pKK:"古事記", pNSK:"日本書紀", pFK:"風土記"};
 const FIELDS = {MYS:["萬葉集"], KK:["古事記", "日本書紀・古事記", "歌謡"], NSK:["日本書紀", "日本書紀・古事記", "歌謡"], FK:["風土記", "歌謡"], BS:["仏足石歌", "金石文", "歌謡", "選集"], SNK:["続日本紀", "歌謡", "選集"], JSHT:["上宮聖徳法王帝説", "歌謡"], KH:["歌経標式", "選集"]};   // 資料ごとの，注を載せる分野
 /* 画面に出す文献名．データの中の名前とちがうものだけ */
-const FJA = {"日本書紀・古事記":"記紀", "歌謡":"古代歌謡"};
-const FEN = {"萬葉集":"Man'yōshū", "日本書紀":"Nihon shoki", "古事記":"Kojiki", "日本書紀・古事記":"Kojiki and Nihon shoki", "歌謡":"Ancient songs", "風土記":"Fudoki", "仏足石歌":"Bussokuseki-ka", "歌経標式":"Kakyō hyōshiki", "続日本紀":"Shoku Nihongi", "祝詞・宣命":"Norito and senmyō", "古語拾遺":"Kogo shūi", "上宮聖徳法王帝説":"Jōgū Shōtoku hōō teisetsu", "金石文":"Inscriptions", "選集":"Anthologies"};
+const FJA = Object.fromEntries(window.CHUTX.TX.map(x => [x[0], x[1]]));
+const FEN = Object.fromEntries(window.CHUTX.TX.map(x => [x[0], x[2]]));
 const numOf = id => { let m = /^MYS\.(\d+)\.(\d+)/.exec(id); if (m) return ["p" + +m[1], +m[2]]; m = /^([A-Z]+)\.(\d+)/.exec(id); return m && SRCS.includes(m[1]) ? ["p" + m[1], +m[2]] : null; };
 async function places(T, books){
   const N = numOf(T.id); if (!N) return null;

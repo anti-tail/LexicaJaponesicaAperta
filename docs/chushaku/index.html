@@ -13,9 +13,12 @@ body{background:var(--paper);color:var(--ink);font:14px/1.6 var(--gothic);displa
 header{background:var(--accent);color:#fff;padding:8px 18px;display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
 header h1{font:600 17px/1.3 var(--mincho);margin:0;letter-spacing:.06em}
 header a{color:#fff}header .r{margin-left:auto;display:flex;gap:14px;font-size:13px}
-main{display:grid;grid-template-columns:minmax(400px,1fr) minmax(360px,44%);flex:1;min-height:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 9px var(--rw,44%);flex:1;min-height:0}
+#sp{cursor:col-resize;background:var(--paper2);border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center;touch-action:none}
+#sp::after{content:"";width:3px;height:44px;border-radius:2px;background:var(--line)}#sp:hover::after,#sp:focus-visible::after,.drag #sp::after{background:var(--accent)}#sp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.drag{user-select:none;cursor:col-resize}
 section{overflow:auto;padding:14px 18px}
-#right{background:var(--paper2);border-left:1px solid var(--line)}
+#right{background:var(--paper2);padding-left:9px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 input[type=text]{flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;font:16px var(--mincho)}
 input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -38,6 +41,10 @@ mark{background:var(--hit);color:inherit;border-radius:2px}
 .im img{max-width:100%;max-height:60vh;display:block;border:1px solid var(--line);background:#fff;margin-top:4px}
 #pg p{font:16px/1.8 var(--mincho);margin:0;padding:0 4px;overflow-wrap:anywhere}
 #pg p.po{background:#f7e3a8}
+#pg{font-size:var(--fs,16px)}#pg p{font-size:inherit}
+#pg.ms p{display:table;white-space:nowrap;font-size:16px}
+#pg.hg p{padding-left:1.2em;text-indent:-1em}
+#pg.jn p{display:inline;padding:0}#pg.jn p.e::after{content:"\A";white-space:pre}
 h2{font:600 18px/1.4 var(--mincho);margin:0 0 4px}
 h3{font-size:14px;margin:16px 0 4px}
 .or{font:18px/1.8 var(--mincho)}
@@ -51,7 +58,7 @@ th{font-weight:600;color:var(--muted)}
 .fac button.on .meta{color:#fff}.fac button.on{border-color:var(--accent);background:var(--accent);color:#fff}
 footer{font-size:12px;color:var(--muted);padding-top:18px;margin-top:20px;border-top:1px solid var(--line)}
 footer a{color:var(--accent)}footer th{white-space:normal;width:8.5em}footer td,footer th{font-size:12px;line-height:1.6}footer h3{margin:0 0 4px}
-@media (max-width:900px){html,body{height:auto}main{display:block}section{overflow:visible}#right{border-left:0;border-top:3px solid var(--accent)}}
+@media (max-width:900px){html,body{height:auto}main{display:block}section{overflow:visible}#sp{display:none}#right{padding-left:18px;border-top:3px solid var(--accent)}}
 </style>
 </head>
 <body>
@@ -65,10 +72,12 @@ footer a{color:var(--accent)}footer th{white-space:normal;width:8.5em}footer td,
 <div id="res"></div>
 <footer id="ft"></footer>
 </section>
+<div id="sp" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="right"></div>
 <section id="right" aria-live="polite"></section>
 </main>
-<script src="lib.js?v=20261230g"></script>
-<script src="pick.js?v=20261230g"></script>
+<script src="texts.js?v=20261230h"></script>
+<script src="lib.js?v=20261230h"></script>
+<script src="pick.js?v=20261230h"></script>
 <script>
 "use strict";
 const EN = new URLSearchParams(location.search).get("lang") === "en", T = (j, e) => EN ? e : j, $ = s => document.querySelector(s);
@@ -128,15 +137,46 @@ function img(box, u){ if (box.innerHTML){ box.innerHTML = ""; return; } box.inne
 /* 出典の書き方 */
 const cite = (v, k) => { const x = ME.vols[v], b = ME.books[x[0]], au = /未詳/.test(b.au) ? "" : b.au; return EN ? `${au ? au + ". " : ""}${b.t}${x[2] ? " " + x[2] : ""}. ${b.e}${/^\d/.test(b.y) ? ", " + b.y : ""}. National Diet Library Digital Collections, https://dl.ndl.go.jp/pid/${x[1]}/1/${k}` : `${au}『${b.t}${x[2] ? "　" + x[2] : ""}』${b.e}${/^\d/.test(b.y) ? "，" + b.y : ""}．国立国会図書館デジタルコレクション https://dl.ndl.go.jp/pid/${x[1]}/1/${k}`; };
 /* 1 コマの本文 */
+/* 右の欄の幅．自動では，原本の一行が折り返さない幅にする．足りなければ字を少し小さくし，それでも入らないときは行をつなげて流す．
+   境目を動かすと手動になり，境目を二度押すか「幅を自動に」で戻る */
+const LAY = (() => { try { return Object.assign({w:0, ln:""}, JSON.parse(localStorage.getItem("kns-chu-lay"))); } catch (e) { return {w:0, ln:""}; } })();
+const layKeep = () => { try { localStorage.setItem("kns-chu-lay", JSON.stringify(LAY)); } catch (e) {} };
+const WIDE = {}; let PV = null;
+function fit(){
+  const M = $("main"), R = $("#right"), g = $("#pg"), W = M.clientWidth, narrow = innerWidth <= 900, lim = w => Math.round(Math.max(300, Math.min(w, W - 389)));
+  const pad = R.offsetWidth - R.clientWidth + 9 + 18 + 10; let need = 0;
+  if (g && g.querySelector("p")){
+    g.className = "ms"; const ws = [...g.children].map(x => x.offsetWidth).sort((a, b) => a - b); g.className = ""; need = ws[Math.floor((ws.length - 1) * .97)] || 0;
+    if (PV !== null) need = WIDE[PV] = Math.max(need, WIDE[PV] || 0);
+  }
+  if (!narrow){ if (LAY.w) M.style.setProperty("--rw", lim(LAY.w * W) + "px"); else if (need) M.style.setProperty("--rw", lim(Math.max(need + pad, W * .34)) + "px"); else M.style.removeProperty("--rw"); }
+  if (need){
+    const room = R.clientWidth - (narrow ? 36 : 27) - 2, fs = Math.min(16, Math.floor(16 * room / need * 10) / 10), over = fs < 13, join = LAY.ln ? LAY.ln === "j" : over;
+    g.style.setProperty("--fs", (join ? 16 : Math.max(fs, 13)) + "px"); g.classList.toggle("jn", join); g.classList.toggle("hg", over && !join);
+    const b = R.querySelector("[data-ln]"); b.textContent = join ? T("原本の改行で読む", "Keep original line breaks") : T("行をつなげて読む", "Join lines"); b.onclick = () => { LAY.ln = !join === over ? "" : join ? "k" : "j"; layKeep(); fit(); };
+  }
+  const a = R.querySelector("[data-au]"); if (a){ a.hidden = narrow || !LAY.w; a.onclick = auto; }
+  $("#sp").setAttribute("aria-valuenow", Math.round(R.offsetWidth / W * 100));
+}
+const auto = () => { LAY.w = 0; LAY.ln = ""; layKeep(); fit(); };
+{ const sp = $("#sp"), set = x => { const W = $("main").clientWidth; LAY.w = Math.max(300, Math.min(x, W - 389)) / W; fit(); };
+  sp.title = T("動かすと左右の幅が変わります．二度押すと自動に戻ります", "Drag to resize; double-click for automatic width"); sp.setAttribute("aria-label", T("左右の幅", "Pane widths"));
+  sp.onpointerdown = e => { if (e.button) return; const x0 = e.clientX, w0 = $("#right").offsetWidth; let mv = false; sp.setPointerCapture(e.pointerId); document.body.classList.add("drag");
+    sp.onpointermove = ev => { if (!mv && Math.abs(ev.clientX - x0) < 3) return; mv = true; set(w0 + x0 - ev.clientX); };
+    sp.onpointerup = sp.onpointercancel = () => { sp.onpointermove = sp.onpointerup = sp.onpointercancel = null; document.body.classList.remove("drag"); if (mv) layKeep(); }; };
+  sp.ondblclick = auto;
+  sp.onkeydown = e => { const d = {ArrowLeft:24, ArrowRight:-24}[e.key]; if (d){ e.preventDefault(); set($("#right").offsetWidth + d); layKeep(); } else if (e.key === "Enter"){ e.preventDefault(); auto(); } };
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 120); }); if (document.fonts) document.fonts.ready.then(fit);
+}
 async function page(v, k, S, po){
   const L = await koma(v, k), F = flat(L), H = S ? find(F, S.terms, S.ex) : [], n = ME.vols[v][4], R = $("#right");
-  const g = po ? new Set(po) : null; let off = 0, first = true;
-  const body = L.map(q => { const a = off; off += q[0].length; let on = false; if (g){ const z = [...norm(q[0])].filter(c => c >= "㐀"); for (let i = 0; i + 2 < z.length; i++) if (g.has(z[i] + z[i + 1] + z[i + 2])){ on = true; break; } } return `<p class="${on ? "po" : ""}">${hl(F.s, a, off, H)}</p>`; }).join("");
-  R.innerHTML = `<div class="bk">${name(v)}</div><div class="nav"><button data-d="-1"${k > 1 ? "" : " disabled"}>${T("前のコマ", "Previous")}</button><b>${kom(k)}</b><button data-d="1"${k < n ? "" : " disabled"}>${T("次のコマ", "Next")}</button><button data-m>${T("画像で確かめる", "Check the image")}</button><span class="meta">${A(v, k)}</span></div><div class="im"></div><div id="pg">${body || `<span class="meta">${T("このコマには読み取られた文字がありません．", "No text was recognised in this frame.")}</span>`}</div><p class="meta">${T("文字は機械で読み取ったもので，誤りを含みます．引用するときは画像で確かめてください．", "The text was produced by OCR and contains errors. Check it against the image before quoting.")}</p><div class="rt"><p>${K.rights({eds:[ME.vols[v][0]], r:ME.books[ME.vols[v][0]].r})}</p><p>${T("出典の書き方", "How to cite")}：<span id="cit">${esc(cite(v, k))}</span> <button type="button" id="cp">${T("写す", "Copy")}</button></p></div>`;
+  const g = po ? new Set(po) : null, ll = L.map(q => q[0].length).sort((a, b) => a - b), long = (ll[Math.floor(ll.length * .8)] || 0) * .85; let off = 0;
+  const body = L.map(q => { const a = off; off += q[0].length; let on = false; if (g){ const z = [...norm(q[0])].filter(c => c >= "㐀"); for (let i = 0; i + 2 < z.length; i++) if (g.has(z[i] + z[i + 1] + z[i + 2])){ on = true; break; } } return `<p class="${on ? "po" : ""}${q[0].length < long ? " e" : ""}">${hl(F.s, a, off, H)}</p>`; }).join("");
+  R.innerHTML = `<div class="bk">${name(v)}</div><div class="nav"><button data-d="-1"${k > 1 ? "" : " disabled"}>${T("前のコマ", "Previous")}</button><b>${kom(k)}</b><button data-d="1"${k < n ? "" : " disabled"}>${T("次のコマ", "Next")}</button><button data-m>${T("画像で確かめる", "Check the image")}</button><span class="meta">${A(v, k)}</span><button data-ln></button><button data-au>${T("幅を自動に", "Automatic width")}</button></div><div class="im"></div><div id="pg">${body || `<span class="meta">${T("このコマには読み取られた文字がありません．", "No text was recognised in this frame.")}</span>`}</div><p class="meta">${T("文字は機械で読み取ったもので，誤りを含みます．引用するときは画像で確かめてください．", "The text was produced by OCR and contains errors. Check it against the image before quoting.")}</p><div class="rt"><p>${K.rights({eds:[ME.vols[v][0]], r:ME.books[ME.vols[v][0]].r})}</p><p>${T("出典の書き方", "How to cite")}：<span id="cit">${esc(cite(v, k))}</span> <button type="button" id="cp">${T("写す", "Copy")}</button></p></div>`;
   R.querySelector("#cp").onclick = async e => { const t = R.querySelector("#cit").textContent, b = e.currentTarget; try { await navigator.clipboard.writeText(t); b.textContent = T("写しました", "Copied"); } catch (x) { const r = document.createRange(); r.selectNodeContents(R.querySelector("#cit")); const g = getSelection(); g.removeAllRanges(); g.addRange(r); } };
   R.querySelectorAll("[data-d]").forEach(b => b.onclick = () => page(v, k + +b.dataset.d, S, po));
   R.querySelector("[data-m]").onclick = () => img(R.querySelector(".im"), `https://dl.ndl.go.jp/api/iiif/${ME.vols[v][1]}/R${String(k).padStart(7, "0")}/full/1600,/0/default.jpg`);
-  const m = R.querySelector("mark,.po"); R.scrollTop = 0; if (m) m.scrollIntoView({block:"center"}); if (innerWidth <= 900) R.scrollIntoView();
+  PV = v; if (body) fit(); else R.querySelector("[data-ln]").hidden = R.querySelector("[data-au]").hidden = true; const m = R.querySelector("mark,.po"); R.scrollTop = 0; if (m) m.scrollIntoView({block:"center"}); if (innerWidth <= 900) R.scrollIntoView();
 }
 /* 歌番号で引く */
 async function poem(id){
