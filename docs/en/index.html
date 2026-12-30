@@ -7081,7 +7081,7 @@ function chuQa(a, id){
 }
 const chuOpt = o => Object.assign({EN, dir:CHU_DIR, file:CHU_FILE}, o);
 function chuLoad(){
-  const one = f => new Promise((ok, ng) => { const s = document.createElement("script"); s.src = CHU_DIR + f + "?v=20261230h"; s.onload = ok; s.onerror = () => ng(new Error(f)); document.head.append(s); });
+  const one = f => new Promise((ok, ng) => { const s = document.createElement("script"); s.src = CHU_DIR + f + "?v=20261230k"; s.onload = ok; s.onerror = () => ng(new Error(f)); document.head.append(s); });
   return CHU_P || (CHU_P = one("texts.js").then(() => one("lib.js")).then(() => one("pick.js")).then(() => one("hits.js")).then(() => window.CHUHITS).catch(e => { CHU_P = null; throw e; }));
 }
 const chuFail = box => e => { box.textContent = (EN ? "The commentaries could not be loaded: " : "注釈書のデータを読み込めませんでした：") + e.message; };

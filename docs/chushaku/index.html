@@ -75,9 +75,9 @@ footer a{color:var(--accent)}footer th{white-space:normal;width:8.5em}footer td,
 <div id="sp" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="right"></div>
 <section id="right" aria-live="polite"></section>
 </main>
-<script src="texts.js?v=20261230h"></script>
-<script src="lib.js?v=20261230h"></script>
-<script src="pick.js?v=20261230h"></script>
+<script src="texts.js?v=20261230k"></script>
+<script src="lib.js?v=20261230k"></script>
+<script src="pick.js?v=20261230k"></script>
 <script>
 "use strict";
 const EN = new URLSearchParams(location.search).get("lang") === "en", T = (j, e) => EN ? e : j, $ = s => document.querySelector(s);
@@ -116,7 +116,7 @@ async function list(run = ++RUN){
   if (run !== RUN) return;
   const N = d.length, sure = S.sure;
   let h = `<p class="meta">${N ? (sure ? T(`${N.toLocaleString()} コマに見つかりました．`, `Found in ${N.toLocaleString()} frames.`) : T(`候補は ${N.toLocaleString()} コマです．本文と照らして，合わないものは表示のときに除きます．`, `${N.toLocaleString()} candidate frames. Those that do not match the text are dropped as they are shown.`)) : T("見つかりませんでした．読み取りの誤りがあるので，短い語や別の字でも試してください．", "Nothing found. The text contains recognition errors, so try a shorter term or another character.")}</p>`;
-  if (fc.size > 1) h += `<div class="fac"><button data-f="" class="${S.fld === null ? "on" : ""}">${T("すべて", "All")}</button>${[...fc].map(([f, c]) => `<button data-f="${esc(f)}" class="${S.fld === f ? "on" : ""}">${esc(fld(f))}　${c}</button>`).join("")}</div>`;
+  if (fc.size > 1) h += `<div class="fac"><button data-f="" class="${S.fld === null ? "on" : ""}">${T("すべて", "All")}</button>${[...fc].sort((a, b) => CHUTX.order.indexOf(a[0]) - CHUTX.order.indexOf(b[0])).map(([f, c]) => `<button data-f="${esc(f)}" class="${S.fld === f ? "on" : ""}">${esc(fld(f))}　${c}</button>`).join("")}</div>`;
   const cb = [...cnt].filter(([b]) => S.fld === null || ME.books[b].f === S.fld);
   if (cb.length > 1 && (fc.size === 1 || S.fld !== null)) h += `<div class="fac"><button data-b="" class="${S.book === null ? "on" : ""}">${T("すべての書", "All works")}</button>${cb.map(([b, c]) => `<button data-b="${b}" class="${S.book === b ? "on" : ""}">${esc(ME.books[b].a)} <span class="meta">${esc(ME.books[b].y)}</span>　${c}</button>`).join("")}</div>`;
   rows.forEach(([v, k, L, F, H], i) => {
