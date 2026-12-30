@@ -1,4 +1,4 @@
-/* 萬葉集の注釈書のデータを読む共通の部分．chushaku/index.html と言島の検索結果の両方が使う */
+/* 上代文献の注釈書のデータを読む共通の部分．chushaku/index.html と言島の検索結果の両方が使う */
 window.CHULIB = (() => {
 "use strict";
 const BASE = document.currentScript.src.replace(/[^/]*$/, "");
@@ -78,15 +78,20 @@ function termsOf(T, h){
   segs.forEach(s => { const c = [...norm(T.segs[s])]; if (c.length >= 4){ L.push([c.slice(0, 3).join(""), 0, 2]); L.push([c.slice(-3).join(""), 0, 2]); } });
   return L;
 }
-const numOf = id => { const m = /^MYS\.(\d+)\.(\d+)/.exec(id); return m ? [+m[1], +m[2]] : null; };
+/* 歌の ID → [対応表の名前, 番号]．萬葉集は巻ごと（p1〜p20），ほかは資料ごと（pKK, pNSK…） */
+const SRCS = ["KK", "NSK", "FK", "BS", "SNK", "JSHT", "KH"];
+const FIELD1 = {pKK:"古事記", pNSK:"日本書紀", pFK:"風土記"};
+const FIELDS = {MYS:["萬葉集"], KK:["古事記", "日本書紀・古事記", "歌謡"], NSK:["日本書紀", "日本書紀・古事記", "歌謡"], FK:["風土記", "歌謡"], BS:["仏足石歌・歌経標式ほか", "歌謡"], SNK:["仏足石歌・歌経標式ほか", "歌謡"], JSHT:["仏足石歌・歌経標式ほか", "歌謡"], KH:["仏足石歌・歌経標式ほか"]};   // 資料ごとの，注を載せる分野
+const FEN = {"萬葉集":"Man'yōshū", "日本書紀":"Nihon shoki", "古事記":"Kojiki", "日本書紀・古事記":"Nihon shoki and Kojiki", "歌謡":"Songs", "風土記":"Fudoki", "仏足石歌・歌経標式ほか":"Bussokuseki-ka, Kakyō hyōshiki, etc.", "祝詞・宣命・古語拾遺":"Norito, senmyō, Kogo shūi"};
+const numOf = id => { let m = /^MYS\.(\d+)\.(\d+)/.exec(id); if (m) return ["p" + +m[1], +m[2]]; m = /^([A-Z]+)\.(\d+)/.exec(id); return m && SRCS.includes(m[1]) ? ["p" + m[1], +m[2]] : null; };
 async function places(T, books){
   const N = numOf(T.id); if (!N) return null;
-  const V = await jsn1("p" + N[0]), e = V[N[1]]; if (!e) return [];
-  const ks = Object.keys(V).map(Number);
+  const V = await jsn1(N[0]), e = V[N[1]]; if (!e) return [];
+  const ks = Object.keys(V).map(Number), pf = FIELD1[N[0]], rk = r => { const b = ME.books[ME.vols[r.vi][0]]; return (pf && b.f !== pf ? 10 : 0) + ({print:0, old:1, alt:2}[b.k] || 0); };
   return e[1].filter(r => !books || books.has(ME.vols[r[0]][0])).map(r => {
     let nx = null; for (const n of ks){ if (n <= N[1]) continue; const q = V[n][1].find(x => x[0] === r[0] && x[1] >= r[1]); if (q){ nx = [n, q[1], V[n][0].map(o => o[1]).join("")]; break; } if (n > N[1] + 12) break; }
     return {vi:r[0], k:r[1], ap:!!r[2], k2:Math.min(ME.vols[r[0]][4], nx ? Math.min(nx[1], r[1] + 14) : r[1] + 2), nx};
-  }).sort((a, b) => a.vi - b.vi || a.k - b.k);
+  }).sort((a, b) => rk(a) - rk(b) || a.vi - b.vi || a.k - b.k);
 }
 const J1 = new Map(); const jsn1 = n => { if (!J1.has(n)) J1.set(n, jsn(n)); return J1.get(n); };
 /* i からの並びが歌の続きと同じか（歌の引用かどうか） */
@@ -132,6 +137,6 @@ async function lead(T, P){
   const a = q ? F.at[Math.min(q[1], F.at.length - 1)] : 0, e = Math.min(z, a + 170);
   return e - a < 8 ? null : {k:P.k, L, F, a, b:a, from:a, to:e, more:e < z, hd:!!q};
 }
-const ready = jsn("meta").then(m => ME = m);
-return {ready, get ME(){ return ME; }, raw, jsn, nc, norm, postings, vix, koma, ndl, flat, find, hl, crop, places, passage, lead, esc};
+const ready = jsn("meta").then(m => { m.books.forEach(b => b.f = b.f || "萬葉集"); return ME = m; });
+return {ready, BASE, get ME(){ return ME; }, raw, jsn, nc, norm, postings, vix, koma, ndl, flat, find, hl, crop, places, passage, lead, esc, numOf, SRCS, FIELDS, FEN};
 })();

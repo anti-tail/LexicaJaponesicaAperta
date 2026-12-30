@@ -4,7 +4,7 @@
 スマートフォンでも使える．中古語の木（CEMJ，試験公開・未査読の下書き，CC BY-SA 4.0）は <https://anti-tail.github.io/LexicaJaponesicaAperta/cemj/>．英語版は <https://anti-tail.github.io/LexicaJaponesicaAperta/en/>．
 
 転写の読み方と，ONCOJ と中納言のちがいは解説のページにまとめた：<https://anti-tail.github.io/LexicaJaponesicaAperta/guide.html>
-ONCOJ と『日本語歴史コーパス』奈良時代編の形態論・統語論の注釈の対照は付録にまとめた：<https://anti-tail.github.io/LexicaJaponesicaAperta/appendix.html>（英語版 <https://anti-tail.github.io/LexicaJaponesicaAperta/en/appendix.html>）
+ONCOJ と『日本語歴史コーパス』奈良時代編の形態論・統語論のアノテーションの対照は付録にまとめた：<https://anti-tail.github.io/LexicaJaponesicaAperta/appendix.html>（英語版 <https://anti-tail.github.io/LexicaJaponesicaAperta/en/appendix.html>）
 
 意見・要望・不具合・データの誤りは，画面右上の「意見を送る」から送れる．GitHub の Issue になる．
 
@@ -24,9 +24,9 @@ ONCOJ と『日本語歴史コーパス』奈良時代編の形態論・統語�
 
 ## ONCOJ からの変更
 
-- データは ONCOJ の検索画面から 2026-11-18 に取った作業データ（5,031 歌．TGrep2 で全件を当てて bracket 形式で書き出したもの，辞書は辞書検索で全件を出したもの）．2021.12 リリース（4,992 歌）からは，歌経標式の 40 首（KH）の追加，N-DVB → DVN，NP-PTH-OB1 → NP-OB1-PTH のような機能タグの順序，na…so の na を ADV・so を P-FNL-PHB とする分析，関係節などの痕跡 `*T*` の追加など，注釈が大きく改められている．
+- データは ONCOJ の検索画面から 2026-11-18 に取った作業データ（5,031 首．TGrep2 で全件を当てて bracket 形式で書き出したもの，辞書は辞書検索で全件を出したもの）．2021.12 リリース（4,992 首）からは，歌経標式の 40 首（KH）の追加，N-DVB → DVN，NP-PTH-OB1 → NP-OB1-PTH のような機能タグの順序，na…so の na を ADV・so を P-FNL-PHB とする分析，関係節などの痕跡 `*T*` の追加など，アノテーションが大きく改められている．
 - 構文木は psd 形式から読み，見出し番号のノードを上の品詞ノードにたたみ，PHON・LOG などの表記ノードを語の属性にした．
-  ラベル・見出し・音形・表記といった注釈の中身は変えていない．
+  ラベル・見出し・音形・表記といったアノテーションの中身は変えていない．
 - 有杼 aredo＝LOG are＋PHON do のように一語が表語表記と表音表記にまたがるものは 1 語とし，音形をつないだ．
 - 品詞ノードの下に見出し番号が二つ以上直接並ぶもの（`(N (L050034 (LOG yama)) (L031788b (LOG mori)))` のような，全体の見出しのない複合語など．34 箇所）は，たたまずに，それぞれを品詞のない語 `?` とした．
 - タグの日本語の説明は ONCOJ の凡例，つまり Grep/TGrep2 ページの一覧の訳．凡例にない成分は用例からの推定で，画面でその旨を示す．痕跡 `*T*` はラベル `*T*` の節点とし，木の中でそれがある位置に置いた（構造検索では `*T*` とそのまま書ける．`. .. , ,,` の語順の関係でも前後に数える）．
@@ -34,7 +34,7 @@ ONCOJ と『日本語歴史コーパス』奈良時代編の形態論・統語�
 
 ## 出典とライセンス
 
-ONCOJ の注釈は CC BY 4.0．この画面とデータも CC BY 4.0 とする．
+ONCOJ のアノテーションは CC BY 4.0．この画面とデータも CC BY 4.0 とする．
 
 > Frellesvig, Bjarke, Stephen Wright Horn et al. (eds.) 2026. *Oxford-NINJAL Corpus of Old Japanese*. Available at: http://oncoj.ninjal.ac.jp/ (accessed November 2026)
 
