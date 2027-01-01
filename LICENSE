@@ -21,3 +21,8 @@ https://creativecommons.org/publicdomain/mark/1.0/). Source: Next Digital Librar
 variants unified for searching. This text may be freely reused (自由に二次利用できます); please keep this statement when you
 redistribute it, as the National Diet Library asks. The National Diet Library did not make these changes. The table linking poems to pages,
 the search index and the interface in docs/chushaku/ are licensed under CC BY 4.0. See docs/chushaku/README.md.
+
+Exception: the files in docs/koui/ (variants, authors and subjects of the Man'yoshu) are licensed under the GNU General Public License,
+version 3 or (at your option) any later version (docs/koui/COPYING), because they are adapted from 吉村誠『万葉集テキストデータ』 (2019,
+http://c-able.ne.jp/~y_mura/), which its author distributes "in accordance with the GPL". The original archive is in docs/koui/source/.
+They also include material adapted from the TEI transcription of 『廣瀬本万葉集』 by KU-ORCAS, Kansai University (CC BY 4.0). See docs/koui/README.md.
