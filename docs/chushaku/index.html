@@ -232,5 +232,7 @@ $("#f").onsubmit = ev => { ev.preventDefault(); const q = $("#q").value.trim(); 
 addEventListener("hashchange", () => { lh(); go(); });
 K.lang(EN); K.ready.then(() => { ME = CHULIB.ME; if (K.LOC) foot(); SEL = DEF(); books(); go(); if (!location.hash) $("#q").focus({preventScroll:true}); }).catch(fail);
 </script>
+<script src="../sel.js"></script>
+<script>KNSSEL({EN, home:location.protocol === "file:" ? (EN ? "../KatoNoSima_en.html" : "../KatoNoSima.html") : (EN ? "../en/" : "../"), chuGo:s => { location.hash = "#q=" + encodeURIComponent(s); }});</script>
 </body>
 </html>

@@ -20,32 +20,39 @@ R.forEach((r, i) => r[4].forEach((l, k) => { const g = new Map(); K.wits(l).slic
 /* 手元で開いたときは，フォルダへのリンクを index.html に向ける */
 if (location.protocol === "file:") document.querySelectorAll("header a").forEach(a => { if (/\/$/.test(a.getAttribute("href"))) a.href += "index.html"; });
 document.querySelector("header h1").insertAdjacentHTML("beforeend", K.TK);
-let LAST = [], N = 200;
+let LAST = [], N = 200, ONE = null;   // ONE：番号で開いた歌．左の一覧をその歌の校異だけにする
 /* 作者・主題：三つの画面に共通の絞り込み */
 const J = window.JIKOU; let JF = "", jt = () => true;
-function setJF(s){ if (s && !JF) $("#fv").value = ""; JF = s; jt = s ? J.test(J.parse(s)) : () => true; $("#jks").textContent = J.label(s).join(TT("　", "; ")); const t = document.querySelector("#tabs .on").dataset.t; if (t === "q"){ N = 200; search(); } else if (t === "c") conj(); else if (t === "f"){ FN = 40; faces(); } }
+function setJF(s){ ONE = null; if (s && !JF) $("#fv").value = ""; JF = s; jt = s ? J.test(J.parse(s)) : () => true; $("#jks").textContent = J.label(s).join(TT("　", "; ")); const t = document.querySelector("#tabs .on").dataset.t; if (t === "q"){ N = 200; search(); } else if (t === "c") conj(); else if (t === "f"){ FN = 40; faces(); } }
 function search(){
   const nf = $("#qv").checked ? K.kvf : x => x, A = nf($("#qa").value.trim()), B = nf($("#qb").value.trim()), m = $("#qm").value, ex = $("#qx").checked, rv = $("#qr").checked, vs = volSet($("#qn").value), p = $("#qp").value, ks = new Set([...document.querySelectorAll("#qk input:checked")].map(x => x.value));
   const t = (q, s) => !q || (ex ? nf(s) === q : nf(s).includes(q));
+  if (ONE){ LAST = V.filter(x => ONE.includes(x.i)); drawQ(); return; }
   LAST = V.filter(x => jt(x.i) && ks.has(x.l[7] || "ほか") && (!p || x.l[0] === +p) && (!vs.size || vs.has(x.v)) && (!m || x.ws.some(w => w[0] === "m" && w[1] === m)) && (t(A, x.a) && t(B, x.b) || rv && t(A, x.b) && t(B, x.a)));
   if ((A || B) && !LAST.length && !ks.has("歌") && /[歌謌哥]/.test(A + B)){ $("#rq").innerHTML = `<p>${TT("見つからない．「歌・謌・哥」の種類を選ぶと探せる．", "Nothing found. Tick the kind 歌・謌・哥 to search these.")}</p>`; return; }
   drawQ();
 }
 function drawQ(){
-  const box = $("#rq"); if (!LAST.length){ box.innerHTML = `<p>${TT("当てはまる異同はない．", "No variants meet the conditions.")}</p>`; return; }
-  const np = new Set(LAST.map(x => x.i + ":" + x.k)).size; let h = `<p class="km">${TT(`${fmt(LAST.length)} 件（${fmt(np)} 箇所）`, `${fmt(LAST.length)} variant readings at ${fmt(np)} places`)}</p>`;
+  const box = $("#rq"), one = ONE ? `<p class="one"><b>${esc(K.nameOf(ONE[0]))}</b> ${LAST.length ? TT("の校異だけを出している．", ": only the variants of this poem are shown.") : TT("には校異の記載がない．", ": no variants are recorded for this poem.")} <button type="button" class="b" id="allp">${TT("すべての歌の校異を見る", "Show all poems")}</button></p>` : "";
+  const all = () => { if ($("#allp")) $("#allp").onclick = () => { ONE = null; N = 200; search(); }; };
+  if (!LAST.length){ box.innerHTML = one || `<p>${TT("当てはまる異同はない．", "No variants meet the conditions.")}</p>`; all(); return; }
+  const np = new Set(LAST.map(x => x.i + ":" + x.k)).size; let h = one + `<p class="km">${TT(`${fmt(LAST.length)} 件（${fmt(np)} 箇所）`, `${fmt(LAST.length)} variant readings at ${fmt(np)} places`)}</p>`;
   if ($("#qg").value === "g"){
     const g = new Map(); LAST.forEach(x => { const k = x.a + "\t" + x.b; (g.get(k) || g.set(k, []).get(k)).push(x); });
     const rows = [...g].sort((a, b) => b[1].length - a[1].length);
     h += `<table class="r"><tr><th>${TT("底本", "Base text")}</th><th>${TT("異文", "Variant")}</th><th class="num">${TT("箇所", "Places")}</th><th>${TT("異文をもつ本", "Witnesses")}</th></tr>` + rows.slice(0, 500).map(([k, xs]) => { const [a, b] = k.split("\t"), c = new Map(); xs.forEach(x => new Set(x.ws.map(w => w[1])).forEach(s => c.set(s, (c.get(s) || 0) + 1))); return `<tr data-i="g" data-a="${esc0(a)}" data-b="${esc0(b)}"><td class="cx">${K.show(a)}</td><td class="cx">${K.show(b)}</td><td class="num">${xs.length}</td><td>${[...c].sort((x, y) => y[1] - x[1]).map(x => `<span class="ks">${esc(x[0])} ${x[1]}</span>`).join("")}</td></tr>`; }).join("") + `</table>` + (rows.length > 500 ? `<p class="km">${TT("多い順に 500 組まで．全部は TSV で．", "The 500 most frequent pairs. Save as TSV for all.")}</p>` : "");
-    box.innerHTML = h; box.querySelectorAll("[data-i]").forEach(t => t.onclick = () => { const a = t.dataset.a, b = t.dataset.b; $("#qg").value = "l"; LAST = LAST.filter(x => x.a === a && x.b === b); drawQ(); }); return;
+    box.innerHTML = h; all(); box.querySelectorAll("[data-i]").forEach(t => t.onclick = () => { const a = t.dataset.a, b = t.dataset.b; $("#qg").value = "l"; LAST = LAST.filter(x => x.a === a && x.b === b); drawQ(); }); return;
   }
   h += `<table class="r"><tr><th>${TT("歌", "Poem")}</th><th class="ho">${TT("部分", "Part")}</th><th>${TT("底本の字と前後", "Base text in context")}</th><th>${TT("異文", "Variant")}</th><th>${TT("異文をもつ本", "Witnesses")}</th></tr>` + LAST.slice(0, N).map(x => `<tr data-i="${x.i}:${x.k}" tabindex="0"><td class="id">${esc(K.nameOf(x.i))}</td><td class="ho">${PART[x.l[0]] || ""}</td><td class="cx">${ctx(x.i, x.l, x.a)}</td><td class="cx">${K.show(x.b)}</td><td>${sigs(x.ws)}</td></tr>`).join("") + `</table>` + (LAST.length > N ? `<p><button class="b" id="more">${TT("続きを出す", "Show more")}</button></p>` : "");
-  box.innerHTML = h; rowBind(box); if ($("#more")) $("#more").onclick = () => { N += 400; drawQ(); };
+  box.innerHTML = h; rowBind(box); all(); if ($("#more")) $("#more").onclick = () => { N += 400; drawQ(); };
 }
 function rowBind(box){ box.querySelectorAll("tr[data-i]").forEach(t => { t.onclick = () => { box.querySelectorAll("tr.sel").forEach(x => x.classList.remove("sel")); t.classList.add("sel"); const [i, k] = t.dataset.i.split(":"); open1([+i], k); }; t.onkeydown = e => { if (e.key === "Enter") t.click(); }; }); }
-function open1(is, k){ const r = $("#right"); K.detail(r, is, {pick:s => { $("#jkd").open = true; setJF(J.add(JF, s)); JP(); }}); if (k !== undefined){ const t = r.querySelector(`[data-row="${is[0]}:${k}"]`); if (t) t.classList.add("on"); } r.scrollTop = 0; if (innerWidth <= 800) r.scrollIntoView(); const n = K.numOf(R[is[0]]); if (n) history.replaceState(null, "", `#MYS.${n[0]}.${n[1]}`); }
-$("#fq").onsubmit = e => { e.preventDefault(); N = 200; search(); }; $("#qg").onchange = drawQ;
+/* 訓読のデータは大きいので，歌を開いたときに読む */
+let KUN_P = null; const BASE = document.currentScript.src.replace(/app\.js.*$/, "");
+const kunLoad = () => KUN_P || (KUN_P = new Promise((ok, ng) => { const s = document.createElement("script"); s.src = BASE + "kun.js"; s.onload = () => ok(window.KOUI_KUN); s.onerror = () => { KUN_P = null; ng(Error("kun.js")); }; document.head.append(s); }));
+const pick = (s, add) => { $("#jkd").open = true; setJF(add ? J.add(JF, s) : s); if (!document.querySelector("#t-a").hidden) tab("q"); JP(); }; pick.active = () => !!JF; pick.list = $("#home").href.replace(/#.*$/, "") + "#x=";
+function open1(is, k){ const r = $("#right"); K.detail(r, is, {kun:kunLoad, pick}); if (k !== undefined){ const t = r.querySelector(`[data-row="${is[0]}:${k}"]`); if (t) r.kouiHold(t.dataset.row); } r.scrollTop = 0; if (innerWidth <= 800) r.scrollIntoView(); const n = K.numOf(R[is[0]]); if (n) history.replaceState(null, "", `#MYS.${n[0]}.${n[1]}`); }
+$("#fq").onsubmit = e => { e.preventDefault(); ONE = null; N = 200; search(); }; $("#qg").onchange = drawQ;
 $("#qt").onclick = () => save("koui.tsv", [EN ? ["poem", "part", "context", "base text", "variant", "witnesses", "edited text", "kind", "entry in the source"] : ["歌", "部分", "前後", "底本の字", "異文", "本", "本文の字", "種類", "もとの記載"], ...LAST.map(x => [K.nameOf(x.i), PART[x.l[0]] || "", ctxT(x.i, x.l), x.a, x.b, x.ws.map(w => w[1] + (w[2] ? `（${w[2]}）` : "")).join(" "), x.l[4], x.l[7], x.l[10]])]);
 /* 誤写説 */
 const CJ = []; R.forEach((r, i) => r[4].forEach((l, k) => l[8].forEach(c => CJ.push({i, k, l, c})))); let CL = [];
@@ -112,5 +119,5 @@ function about(){
 }
 function tab(t){ document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); ["q", "c", "f", "a"].forEach(x => $("#t-" + x).hidden = x !== t); if (t === "c") conj(); if (t === "f") faces(); if (t === "a") about(); }
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => tab(b.dataset.t));
-function hash(){ const h = decodeURIComponent(location.hash.slice(1)), is = /^MYS/.test(h) ? K.find(h) : []; if (is.length) open1(is); }
+function hash(){ const h = decodeURIComponent(location.hash.slice(1)), is = /^MYS/.test(h) ? K.find(h) : []; if (!is.length) return; ONE = is; N = 200; tab("q"); search(); open1(is); }
 addEventListener("hashchange", hash); $("#fco").checked = false; const JP = J.panel($("#jkp"), () => JF, setJF, {all:R.map((_, i) => i).filter(i => K.numOf(R[i]))}); search(); hash();

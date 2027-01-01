@@ -25,7 +25,7 @@ table.r{border-collapse:collapse;width:100%;font-size:13px}table.r th{position:s
 table.r td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}table.r tr[data-i]{cursor:pointer}table.r tr[data-i]:hover{background:#fbf6ea}table.r tr.sel{background:#fff3cf}
 .cx{font:16px/1.7 var(--mincho)}.cx mark{background:var(--hit);color:inherit}.num{text-align:right;font-variant-numeric:tabular-nums}.id{white-space:nowrap}
 .poem{border-bottom:1px solid var(--line);padding:6px 0}.poem>button{border:0;background:none;color:var(--accent);font:13px var(--gothic);cursor:pointer;padding:0}
-h2{font:600 17px var(--mincho);margin:4px 0 8px}h3{font:600 15px var(--mincho);margin:14px 0 4px}.txt p,.txt li{max-width:46em}.txt a{color:var(--accent)}.txt table.kt{display:block;overflow-x:auto}
+h2{font:600 17px var(--mincho);margin:4px 0 8px}h3{font:600 15px var(--mincho);margin:14px 0 4px}.txt p,.txt li{max-width:46em}.txt a{color:var(--accent)}.one{background:#fff3cf;border:1px solid var(--line);border-radius:4px;padding:6px 10px;margin:6px 0}.txt table.kt{display:block;overflow-x:auto}
 @media(max-width:800px){body{height:auto}html{height:auto}main{display:block}section{overflow:visible}#right{border-left:0;border-top:3px solid var(--accent)}table.r th{position:static}#right .kt{display:block;overflow-x:auto}.ho{display:none}}
 </style>
 </head>
@@ -47,5 +47,7 @@ h2{font:600 17px var(--mincho);margin:4px 0 8px}h3{font:600 15px var(--mincho);m
 </section><section id="right"><p class="km">Choose a place or a poem number on the left to see the whole poem, the readings of the witnesses and links to the images.</p></section></main>
 <script src="../data.js"></script><script src="../jikou.js"></script><script src="../gloss.js"></script><script src="../facet.js"></script><script src="../lib.js"></script>
 <script src="../app.js"></script>
+<script src="../../sel.js"></script>
+<script>KNSSEL({EN:true, home:location.protocol === "file:" ? "../../KatoNoSima_en.html" : "../../en/", chu:"../../chushaku/" + (location.protocol === "file:" ? "index.html" : "") + "?lang=en"});</script>
 </body>
 </html>

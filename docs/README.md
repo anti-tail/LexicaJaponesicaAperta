@@ -21,6 +21,8 @@ ONCOJ と『日本語歴史コーパス』奈良時代編の形態論・統語�
 - 活用型・自他・地域・関連語つきの見出し語一覧
 
 - 作者・主題で絞る：作者・部立・歌の種類・年・場所・人物・主題・表現で萬葉集の歌を絞り，作者や年ごとに集計できる．歌の詳細の「校異・作者」には，諸本の異同と校本萬葉集・写本の画像へのリンクが出る．データは [`koui/`](koui/) にあり，このフォルダだけ GPL で配布する
+- 項構造，活用と接辞：項や助動詞の枠を埋めて探す．型をまとめて数え，同じ型の語や，英語の語釈から見て意味の近い語を探せる
+- 本文の字や語をなぞって選ぶと，用字・用例・辞書・注釈書の検索へ進める．萬葉集の用例は漢字仮名まじりでも出せる（`koui/kun.js`）
 
 非公開側の言島 `build_corpus_search.py --public` が作る．権利上公開できない資料は，データも画面のコードも含めない．書き出すときに自動で検査し，痕跡があれば書き出さない．
 
@@ -39,5 +41,11 @@ ONCOJ と『日本語歴史コーパス』奈良時代編の形態論・統語�
 ONCOJ のアノテーションは CC BY 4.0．この画面とデータも CC BY 4.0 とする．
 
 > Frellesvig, Bjarke, Stephen Wright Horn et al. (eds.) 2026. *Oxford-NINJAL Corpus of Old Japanese*. Available at: http://oncoj.ninjal.ac.jp/ (accessed November 2026)
+
+意味の近い語（`sem.js`，`build_sem.py`）には，GloVe 6B 100 次元（Pennington, Socher & Manning 2014．PDDL 1.0）を，WordNet（Princeton University）の同義語・上位語で補正したものを使った．
+
+> WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved. THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED.
+
+漢字仮名まじりの表示は吉村誠『万葉集テキストデータ』の訓読により，`koui/` のほかのデータと同じく GPL による．
 
 変体仮名の表示のため，Noto Serif Hentaigana の必要な字だけを画面に埋め込んでいる．このフォントは SIL Open Font License 1.1 で，© The Noto Project Authors．

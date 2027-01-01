@@ -44,12 +44,12 @@ function face(i, pi, ms, corr){
   let out = "", p = 0;
   const plain = s => known ? esc(s) : `<span class="ku">${esc(s)}</span>`;
   for (const [l, k] of L){
-    if (l[1] < p) continue;
-    out += plain(t.slice(p, l[1])); p = l[2];
-    const at = `data-k="${i}:${k}"`;
+    const id = `${i}:${k}`, at = `data-k="${id}"`;
+    if (l[1] < p){ out = out.replace(/ data-h="([^"]*)"(?![\s\S]* data-h=)/, ` data-h="$1 ${id}"`); continue; }   // 前の箇所と重なるときは，同じ字を指す
+    out += plain(t.slice(p, l[1])) + `<span data-h="${id}">`; p = l[2];
     if (ms === "西"){
       const fix = l[5].filter(c => /訂正|消去|削除|補/.test(c[0])), x = corr && fix.length ? fix[fix.length - 1][1] : l[3];
-      if (x === l[4] && !fix.length && !(l[9] & 2)){ out += esc(x); continue; }
+      if (x === l[4] && !fix.length && !(l[9] & 2)){ out += esc(x) + "</span>"; continue; }
       const note = (x !== l[4] ? TT(`本文では「${l[4] || "なし"}」．`, `Edited text: ${l[4] || "nothing"}. `) : "") + l[5].map(c => TT(`${c[0]}「${c[1] || "なし"}」`, `${c[0]}: ${c[1] || "nothing"}`)).join(TT("，", ", ")) + (l[9] & 2 ? TT("　もとの字は読めない", " (original illegible)") : "");
       out += x === "" ? `<span class="kz" ${at} title="${esc0(note)}">‸</span>` : `<span class="${l[9] & 2 && !corr ? "kq" : "kd"}" ${at} title="${esc0(note)}">${esc(x)}</span>`;
     } else {
@@ -58,6 +58,7 @@ function face(i, pi, ms, corr){
       else if (!m) out += `<span class="kh" ${at} title="${TT(`この箇所に異同があるが，${esc0(MSN[ms])}の字は記されていない`, `variants exist here, but ${esc0(MSN[ms])} is not cited`)}">${esc(t.slice(l[1], l[2])) || "‸"}</span>`;
       else out += m[3] === "" ? `<span class="kz" ${at} title="${TT("この字がない", "character absent")}">‸</span>` : `<span class="kd" ${at}>${esc(m[3])}</span>`;
     }
+    out += "</span>";
   }
   return out + plain(t.slice(p));
 }
@@ -94,13 +95,13 @@ function locTable(i){
   return `<table class="kt kl"><tr><th></th><th>${TT("本文", "Edited text")}</th><th>${TT("諸本・諸説", "Witnesses and proposals")}${TK}</th></tr>` + L.map((l, k) => {
     const g = new Map(); wits(l).forEach(w => { const a = g.get(w[3]) || g.set(w[3], []).get(w[3]); a.push(w); });
     const rd = [...g].map(([s, ws]) => `<div class="kr"><b>${show(s)}</b> ${ws.map(w => w[0] === "m" ? `<span class="ks" title="${esc0(MSN[w[1]] || "")}">${esc(w[1])}${w[2] ? `<small>${note(w[2])}</small>` : ""}${w[4] ? `<small>${TT("もとの字は読めない", "original illegible")}</small>` : ""}</span>` : w[0] === "s" ? `<span class="ks kc">${esc(nm(w[1]))}</span>` : `<span class="ks">${esc(w[1])}</span>`).join("")}</div>`).join("");
-    return `<tr data-row="${i}:${k}"><td>${l[0] < 0 ? TT("位置不明", "not located") : PART[l[0]]}${l[9] & 4 ? `<br><small>${TT("位置未確定", "position uncertain")}</small>` : ""}</td><td class="kb">${show(l[4])}</td><td>${rd}${l[8].length ? `<div class="km">${l[8].map(c => EN ? `${show(c[0])}: no manuscript cited here; ${c[3] ? "reading of a modern edition" : "proposed as the original before a scribal error"}${c[1].length ? ` (${esc(c[1].map(nms).join(", "))})` : ""}` : `「${show(c[0])}」は，写本・版本の例が挙がっていない${c[3] ? "校訂" : "誤写説"}${c[1].length ? `．${esc(c[1].join("，"))}` : ""}`).join("．")}</div>` : ""}${l[9] & 32 ? `<div class="km">${TT("広瀬本の翻刻と本文を比べて加えた箇所", "added by comparing the Hirose transcription with the text")}</div>` : ""}${l[9] & 1 ? `<div class="km">${TT("校異欄の書き方が変則的で，読み下しに迷いが残る：", "Irregular entry in the source; our reading of it is uncertain: ")}${esc(l[10])}</div>` : ""}</td></tr>`;
+    return `<tr data-row="${i}:${k}" tabindex="0"><td>${l[0] < 0 ? TT("位置不明", "not located") : PART[l[0]]}${l[9] & 4 ? `<br><small>${TT("位置未確定", "position uncertain")}</small>` : ""}</td><td class="kb">${show(l[4])}</td><td>${rd}${l[8].length ? `<div class="km">${l[8].map(c => EN ? `${show(c[0])}: no manuscript cited here; ${c[3] ? "reading of a modern edition" : "proposed as the original before a scribal error"}${c[1].length ? ` (${esc(c[1].map(nms).join(", "))})` : ""}` : `「${show(c[0])}」は，写本・版本の例が挙がっていない${c[3] ? "校訂" : "誤写説"}${c[1].length ? `．${esc(c[1].join("，"))}` : ""}`).join("．")}</div>` : ""}${l[9] & 32 ? `<div class="km">${TT("広瀬本の翻刻と本文を比べて加えた箇所", "added by comparing the Hirose transcription with the text")}</div>` : ""}${l[9] & 1 ? `<div class="km">${TT("校異欄の書き方が変則的で，読み下しに迷いが残る：", "Irregular entry in the source; our reading of it is uncertain: ")}${esc(l[10])}</div>` : ""}</td></tr>`;
   }).join("") + `</table>`;
 }
 const CSS = `.kt{border-collapse:collapse;margin:6px 0 10px;font-size:13px}.kt th,.kt td{border:1px solid var(--line);padding:3px 8px;text-align:left;vertical-align:top}.kt th{background:var(--paper2);font-weight:600;white-space:nowrap}.kt a{color:var(--accent)}.kt button{background:none;border:0;color:var(--accent);font-size:12px;cursor:pointer;padding:0;text-decoration:underline}
 .kb,.kr b,.kf{font-family:var(--mincho);font-size:17px;font-weight:400}.kr b{display:inline-block;min-width:1.4em;margin-right:6px}.ks{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:0 4px;margin:0 3px 2px 0;background:#fffdf8;font-size:12px}.ks small,.kt small{font-size:10.5px;color:var(--muted);margin-left:2px}.kc{border-style:dashed}
 .km{font-size:12.5px;color:var(--muted);margin:3px 0}.kn{font-size:12px;color:var(--muted)}.kf{line-height:2;margin:2px 0 8px;overflow-wrap:anywhere}.kd{background:var(--hit);cursor:pointer}.kq{background:var(--hit);border-bottom:2px dotted var(--accent);cursor:pointer}.kz{color:var(--accent);font-weight:700;cursor:pointer}.kh{border-bottom:2px dotted var(--accent);color:#7d7468;cursor:pointer}.ku{color:#7d7468}.kp{font-size:12px;color:var(--muted);margin-right:8px;font-family:var(--gothic)}
-.trialtag{display:inline-block;margin-left:4px;padding:0 4px;border:1px solid #c98a2b;border-radius:3px;color:#9a5d00;font-family:var(--gothic);font-size:10px;font-weight:normal;line-height:1.5;vertical-align:1px;white-space:nowrap}header .trialtag{color:inherit;border-color:currentColor}.gaiji{height:1em;vertical-align:-.12em}.kl tr.on td{background:#fff3cf}`;
+.trialtag{display:inline-block;margin-left:4px;padding:0 4px;border:1px solid #c98a2b;border-radius:3px;color:#9a5d00;font-family:var(--gothic);font-size:10px;font-weight:normal;line-height:1.5;vertical-align:1px;white-space:nowrap}header .trialtag{color:inherit;border-color:currentColor}.hv{background:#ffdf7e;box-shadow:0 0 0 2px var(--accent);border-radius:2px}.hv .kd,.hv .kq{background:none}.hv:empty::before{content:"‸";color:var(--accent);font-weight:700}.kl tr.hr td{background:#fff3cf}.kl tr[data-row]{cursor:pointer}.kf rt{font:10.5px var(--gothic);color:var(--muted)}.kf ruby{ruby-align:center}.gaiji{height:1em;vertical-align:-.12em}.kl tr.on td{background:#fff3cf}`;
 if (!document.getElementById("koui-css")){ const s = document.createElement("style"); s.id = "koui-css"; s.textContent = CSS; document.head.append(s); }
 /* 歌の詳細．box に描く */
 function detail(box, is, o = {}){
@@ -108,14 +109,22 @@ function detail(box, is, o = {}){
     if (!is.length){ box.innerHTML = `<p class="km">${TT("この歌の記録がない．", "No record for this poem.")}</p>`; return; }
     const st = detail.st || (detail.st = {ms:"西", corr:false});
     box.innerHTML = `<p class="km">${TT("文字面", "Text of")} <select id="kms">${D.ms.map(m => `<option value="${m[0]}"${m[0] === st.ms ? " selected" : ""}>${esc(nms(m[1]))}</option>`).join("")}</select>${st.ms === "西" ? ` <label><input type="checkbox" id="kco"${st.corr ? " checked" : ""}> ${TT("訂正後の字で出す", "after correction")}</label>` : ""}</p>` + legend(st.ms) +
-      is.map(i => { const v = numOf(R[i]); return `<h3>${esc(nameOf(i))}</h3>` + [0, 1, 2].map(p => R[i][1 + p] ? `<div class="kf"><span class="kp">${PART[p]}</span>${face(i, p, st.ms, st.corr)}</div>` : "").join("") + (st.ms === "広" && HZ.t[i] ? `<div class="kf"><span class="kp">${TT("訓", "Reading")}</span>${esc(HZ.t[i][1])}</div>` : "") + R[i][5].map(x => `<p class="km">${esc(x)}</p>`).join("") + locTable(i) + (v ? links(v[0], v[1]) : ""); }).join("") + (window.JIKOU ? `<h3>${TT("作者・事項", "Author and subject labels")}</h3><div id="kjk"></div>` : "") +
-      `<p class="km">${TT("校異は吉村誠『万葉集テキストデータ』（2019 年）の校異欄から．底本は西本願寺本．広瀬本の翻刻は関西大学 KU-ORCAS の『廣瀬本万葉集』TEI データ（CC BY 4.0）から．", "Variants: Yoshimura Makoto, <i>Man'yōshū tekisuto dēta</i> (2019); base text Nishi-Honganji-bon. Hirose transcription: TEI data by KU-ORCAS, Kansai University (CC BY 4.0).")}${o.page ? ` <a href="${o.page}#MYS.${esc0((numOf(R[is[0]]) || [""]).join("."))}" target="_blank" rel="noopener" style="color:var(--accent)">${TT("校異の画面で開く", "Open in the variants page")}</a>` : ""}</p>`;
+      is.map(i => { const v = numOf(R[i]); return `<h3>${esc(nameOf(i))}</h3>` + [0, 1, 2].map(p => R[i][1 + p] ? `<div class="kf"><span class="kp">${PART[p]}</span>${face(i, p, st.ms, st.corr)}</div>${p === 1 && o.kun ? `<div class="kf" data-kun="${i}" hidden></div>` : ""}` : "").join("") + (st.ms === "広" && HZ.t[i] ? `<div class="kf"><span class="kp">${TT("訓", "Reading")}</span>${esc(HZ.t[i][1])}</div>` : "") + R[i][5].map(x => `<p class="km">${esc(x)}</p>`).join("") + locTable(i) + (v ? links(v[0], v[1]) : ""); }).join("") + (window.JIKOU ? `<h3>${TT("作者・事項", "Author and subject labels")}</h3><div id="kjk"></div>` : "") +
+      `<p class="km">${TT("校異と訓読は吉村誠『万葉集テキストデータ』（2019 年）から．底本は西本願寺本．広瀬本の翻刻は関西大学 KU-ORCAS の『廣瀬本万葉集』TEI データ（CC BY 4.0）から．", "Variants and kundoku: Yoshimura Makoto, <i>Man'yōshū tekisuto dēta</i> (2019); base text Nishi-Honganji-bon. Hirose transcription: TEI data by KU-ORCAS, Kansai University (CC BY 4.0).")}${o.page ? ` <a href="${o.page}#MYS.${esc0((numOf(R[is[0]]) || [""]).join("."))}" target="_blank" rel="noopener" style="color:var(--accent)">${TT("校異の画面で開く", "Open in the variants page")}</a>` : ""}</p>`;
     const J = window.JIKOU, jc = box.querySelector("#kjk"); if (J && jc) is.forEach(i => jc.append(J.card(i, o.pick || (() => {}))));
     box.querySelector("#kms").onchange = e => { st.ms = e.target.value; draw(); };
     const c = box.querySelector("#kco"); if (c) c.onchange = () => { st.corr = c.checked; draw(); };
     bind(box, draw);
+    if (o.kun) o.kun().then(Q => box.querySelectorAll("[data-kun]").forEach(e => { const h = ruby(Q, +e.dataset.kun); if (h){ e.innerHTML = `<span class="kp">${TT("訓読", "Kundoku")}</span>${h}`; e.hidden = false; } })).catch(() => {});
   };
   draw();
+}
+/* 訓読（漢字仮名まじり）に，漢字の読みを仮名で振る */
+function ruby(Q, i){
+  if (!Q.ix) Q.ix = new Map(Q.y.map((y, k) => [y, k])); const x = Q.k[Q.ix.get(i)]; if (!x) return "";
+  const [s, rb] = x; let out = "", p = 0;
+  for (let k = 0; k < rb.length; k += 3){ out += esc(s.slice(p, rb[k])); p = rb[k] + rb[k + 1]; const b = esc(s.slice(rb[k], p)); out += rb[k + 2] ? `<ruby>${b}<rt>${esc(rb[k + 2])}</rt></ruby>` : b; }
+  return out + esc(s.slice(p));
 }
 function legend(ms){
   const k = (c, x) => `<span class="${c}">${x || "字"}</span> `;
@@ -124,7 +133,15 @@ function legend(ms){
     : `<p class="km">${k("kd")}${TT(esc(MSN[ms]) + "の字として記されているもの", "recorded for this manuscript")}　${k("kh")}${TT("異同のある箇所だが，この本の字は記されていない", "variants exist, but this manuscript is not cited")}　${k("ku")}${TT("校異の記載がない．校訂本文の字で，この本がこの歌を伝えるとは限らない", "no variant recorded: the edited text, not evidence for this manuscript")}</p>`;
 }
 function bind(box, redraw){
-  box.querySelectorAll("[data-k]").forEach(e => e.onclick = () => { const t = box.querySelector(`[data-row="${e.dataset.k}"]`); if (!t) return; box.querySelectorAll("tr.on").forEach(x => x.classList.remove("on")); t.classList.add("on"); t.scrollIntoView({block:"nearest"}); });
+  /* 表の行と，題詞・原文の中の箇所を互いに示す．触れているあいだは仮に，押すと押した行に固定する */
+  const spot = k => box.querySelectorAll(`[data-h~="${k}"]`), rows = [...box.querySelectorAll("tr[data-row]")]; let held = "";
+  const light = k => { box.querySelectorAll(".hv").forEach(x => x.classList.remove("hv")); box.querySelectorAll("tr.hr").forEach(x => x.classList.remove("hr")); if (!k) return; spot(k).forEach(x => x.classList.add("hv")); const t = rows.find(x => x.dataset.row === k); if (t) t.classList.add("hr"); };
+  const hold = k => { held = k; box.querySelectorAll("tr.on").forEach(x => x.classList.remove("on")); const t = rows.find(x => x.dataset.row === k); if (t) t.classList.add("on"); light(k); return t; };
+  box.kouiHold = hold;
+  rows.forEach(t => { const k = t.dataset.row; t.onmouseenter = t.onfocus = () => light(k); t.onmouseleave = t.onblur = () => light(held);
+    t.onclick = () => { if (held === k){ hold(""); return; } hold(k); const e = spot(k)[0]; if (e) e.scrollIntoView({block:"nearest"}); }; t.onkeydown = e => { if (e.key === "Enter") t.click(); }; });
+  box.querySelectorAll("[data-h]").forEach(e => { const k = e.dataset.h.split(" ")[0]; e.onmouseenter = () => light(k); e.onmouseleave = () => light(held); });
+  box.querySelectorAll("[data-k]").forEach(e => { if (!e.closest(".kf")) return; e.onclick = () => { const t = hold(e.dataset.k); if (t) t.scrollIntoView({block:"nearest"}); }; });
   box.querySelectorAll("[data-an]").forEach(b => b.onclick = () => { const [e, v, n, f] = b.dataset.an.split("|").map(Number), td = b.parentElement;
     td.innerHTML = `<form><input type="number" min="1" value="${f}" aria-label="${TT("正しいコマ番号", "correct image number")}" style="width:5em"> <button type="submit">${TT("保存", "Save")}</button> <button type="button">${TT("取り消す", "Undo")}</button></form>`;
     const fm = td.firstChild; fm.onsubmit = ev => { ev.preventDefault(); setAnchor(e, v, n, +fm.querySelector("input").value || 0); redraw(); }; fm.querySelector('[type="button"]').onclick = () => { setAnchor(e, v, n, 0); redraw(); }; fm.querySelector("input").select(); });
