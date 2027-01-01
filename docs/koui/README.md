@@ -23,6 +23,9 @@
 | `jikou.js` | 作者と事項 |
 | `kun.js` | 訓読（漢字仮名まじり）と，その字が ONCOJ のどの語に当たるか |
 | `gloss.js` | 英語版で添える，作者・事項の読みと訳．確かなものだけで，ないものは原語のまま出る |
+| `people.js`，`build/people.tsv` | 歌人の読みと生没年．中西進『萬葉集歌人集成』（講談社，1990）から，読みと年だけを取った |
+| `places.js`，`build/places.tsv` | 事項の地名の座標．Wikidata（CC0 1.0，2027-01-02 取得） |
+| `leaflet/` | Leaflet 1.9.4（BSD 2-Clause）．地図の画像は国土地理院の地理院タイル |
 | `index.html`，`en/index.html`，`app.js`，`lib.js`，`facet.js` | 画面 |
 | `build/` | 元の資料から上のデータを作るプログラム．`source/` の zip を `<フォルダ>/40_reference/万葉集_吉村誠/` に展開し，`python build_koui.py <フォルダ> <書き出し先>`，`python build_jikou.py <フォルダ> <書き出し先>`，`python build_gloss.py <書き出し先>`，`python build_kun.py <フォルダ> <書き出し先>` の順に動かす．広瀬本の XML は `build/` に置く |
 | `source/` | 元の資料．`manyou_data2019.zip` は配布されたままのもの |

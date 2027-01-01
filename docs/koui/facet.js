@@ -10,8 +10,14 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const IX = Object.fromEntries(Object.entries(D.v).map(([k, v]) => [k, new Map(v.map((x, i) => [x, i]))]));
 /* 英語版では読みと訳を添える．表にないものは原語のまま */
 const G = window.JIKOU_GLOSS || {}, gl = (k, v) => v === NOAU ? "no author recorded" : (G[k] || {})[v] || "";
+/* 歌人の読みと生没年（people.js）：名 → [読み, 姓を含む読み, 生年, 没年, 注] */
+const PP = window.JIKOU_PEOPLE || {}, ppl = (k, v) => (k === "au" || k === "pe") && Object.prototype.hasOwnProperty.call(PP, v) ? PP[v] : null;
+const life = p => !p || !p[3] ? "" : p[2] ? `${p[2]}–${p[3]}` : EN ? `d. ${p[3]}` : `${p[3]} 年没`;
+const yomi = (k, v) => { const p = ppl(k, v); return !p || EN ? "" : p[0]; };
 const disp = (k, v) => EN && gl(k, v) ? `${v === NOAU ? "" : v + " "}${gl(k, v)}` : v;
-const dispH = (k, v) => EN && gl(k, v) ? `${v === NOAU ? "" : esc(v) + " "}<span class="gl" lang="en">${esc(gl(k, v))}</span>` : esc(v);
+const dispH = (k, v) => EN && gl(k, v) ? `${v === NOAU ? "" : esc(v) + " "}<span class="gl" lang="en">${esc(gl(k, v))}</span>` : esc(v) + (yomi(k, v) ? `<span class="gl">${esc(yomi(k, v))}</span>` : "");
+/* 一首の詳細では，姓を含む読みと生没年も出す */
+const dispL = (k, v) => { const p = ppl(k, v); if (!p) return dispH(k, v); const o = EN ? "" : p[1] && p[1] !== p[0] ? "　" + esc(p[1]) : "", l = life(p); return dispH(k, v) + (o || l || p[4] ? `<span class="gl">${o}${l ? `　<span title="${EN ? "born – died" : "生年–没年"}">${l}</span>` : ""}${p[4] && !EN ? "　" + esc(p[4]) : ""}</span>` : ""); };
 /* 一覧の中を探すときの照合：字体・ローマ字・かなの違いを越える */
 const OLD = {廣:"広", 國:"国", 眞:"真", 嶋:"島", 邊:"辺", 櫻:"桜", 縣:"県", 龍:"竜", 圓:"円", 澤:"沢", 蟲:"虫", 對:"対", 惠:"恵", 靜:"静", 釆:"采", 豐:"豊", 譽:"誉", 戀:"恋", 羇:"羈", 皈:"帰"};
 const KR = (() => { const m = {}, r = (k, c) => [...k].forEach((x, i) => { m[x] = c + "aiueo"[i]; }); r("あいうえお", ""); r("かきくけこ", "k"); r("がぎぐげご", "g"); r("さしすせそ", "s"); r("ざじずぜぞ", "z"); r("たちつてと", "t"); r("だぢづでど", "d"); r("なにぬねの", "n"); r("はひふへほ", "h"); r("ばびぶべぼ", "b"); r("ぱぴぷぺぽ", "p"); r("まみむめも", "m"); r("らりるれろ", "r");
@@ -20,7 +26,7 @@ const rom = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(
 const kan = s => [...s.replace(/麿/g, "麻呂")].map(c => OLD[c] || c).join("");
 const k2r = s => [...s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96))].map(c => KR[c] || c).join("").replace(/(sh|ch|j)i([ゃゅょ])/g, (_, a, b) => a + {ゃ:"a", ゅ:"u", ょ:"o"}[b]).replace(/i([ゃゅょ])/g, (_, b) => "y" + {ゃ:"a", ゅ:"u", ょ:"o"}[b]).replace(/っ(.)/g, "$1$1");
 function finder(q){ const a = kan(q.trim()), h = /[ぁ-ゖァ-ヶ]/.test(a) && !/[\u3400-\u9fff]/.test(a) ? k2r(a) : a, r = /^[\x00-\x7f\u00c0-\u024f\s']+$/.test(h) ? rom(h) : "";
-  return (k, v) => kan(v).includes(a) || r.length > 1 && !!gl(k, v) && v !== NOAU && (rom(gl(k, v)).includes(r) || rom(gl(k, v).replace(/ no /g, " ")).includes(r)); }
+  return (k, v) => kan(v).includes(a) || r.length > 1 && !!ppl(k, v) && [ppl(k, v)[0], ppl(k, v)[1]].some(x => x && (rom(k2r(x)).includes(r) || rom(k2r(x.replace(/の/g, ""))).includes(r))) || r.length > 1 && !!gl(k, v) && v !== NOAU && (rom(gl(k, v)).includes(r) || rom(gl(k, v).replace(/ no /g, " ")).includes(r)); }
 const rec = id => D.on[id];
 /* 条件の書き方：au:大伴家持|笠女郎;th:望郷&宴席;-hy:枕詞;y:730-740　| は「どれか」，& は「すべて」 */
 const allDef = k => k !== "au" && k !== "bu";   // 作者と部立は一首に一つなので「どれか」，ほかは「すべて」から始める
@@ -72,7 +78,7 @@ function panel(box, get, set, o = {}){
         h += `<div class="ls">${L.slice(0, 500).map(([v, n]) => it(S, tab, v, n)).join("") || `<p>${EN ? "No labels for these poems." : "いまの条件に当たる歌には，この欄の記載がない．"}</p>`}</div>`;
       }
     }
-    h += `<details class="jkh"${hlp ? " open" : ""}><summary>${EN ? "About these labels" : "この欄の使い方と出典"}</summary>${EN ? "Click a label to choose it, click again to remove it. Different fields are combined with AND. Numbers are poems under the present conditions. The labels were assigned by Yoshimura Makoto (<i>Man'yōshū tekisuto dēta</i>, 2019) at his discretion and are not exhaustive; labels without an established translation are left in Japanese." : "押すと選び，もう一度押すと外れる．ちがう欄どうしは，両方に当たる歌に絞る．数字は，いまの条件に当たる歌の数．作者と事項は吉村誠『万葉集テキストデータ』（2019 年）による．事項は校訂者の判断で付けたもので，網羅的ではない．"}</details>`;
+    h += `<details class="jkh"${hlp ? " open" : ""}><summary>${EN ? "About these labels" : "この欄の使い方と出典"}</summary>${EN ? "Click a label to choose it, click again to remove it. Different fields are combined with AND. Numbers are poems under the present conditions. The labels were assigned by Yoshimura Makoto (<i>Man'yōshū tekisuto dēta</i>, 2019) at his discretion and are not exhaustive; labels without an established translation are left in Japanese. Dates of poets follow Nakanishi Susumu, <i>Man'yōshū kajin shūsei</i> (1990); years of birth are counted back from the age at death." : "押すと選び，もう一度押すと外れる．ちがう欄どうしは，両方に当たる歌に絞る．数字は，いまの条件に当たる歌の数．作者と事項は吉村誠『万葉集テキストデータ』（2019 年）による．事項は校訂者の判断で付けたもので，網羅的ではない．歌人の読みと没年は中西進『萬葉集歌人集成』（講談社，1990 年）により，生年は享年から逆算した．"}</details>`;
     const sc = box.querySelector(".ls"), top = keep && sc ? sc.scrollTop : 0;
     box.innerHTML = h; box.className = "jk"; if (keep && box.querySelector(".ls")) box.querySelector(".ls").scrollTop = top;
     const on = (s, f) => box.querySelectorAll(s).forEach(b => b.onclick = () => f(b));
@@ -101,7 +107,7 @@ function panel(box, get, set, o = {}){
 function card(n, pick){
   const d = document.createElement("table"); d.className = "kt"; const r = D.r[n] || {}, act = pick.active && pick.active();
   const b = (k, v, h) => { const a = `data-k="${k}" data-v="${esc(v)}"`; return `<span class="jkb"><button type="button" ${a} title="${EN ? "find the poems with this label" : "これに当たる歌を探す"}">${h}</button>${act ? `<button type="button" class="ad" ${a} data-ad="1" title="${EN ? "add to the present conditions" : "いまの条件に足して絞る"}">＋</button>` : ""}${pick.list ? `<a class="ad" href="${esc(pick.list + encodeURIComponent(k + ":" + v))}" title="${EN ? "list the poems in the corpus search" : "言島で歌の一覧を開く"}">${EN ? "poems" : "歌"}</a>` : ""}</span>`; };
-  d.innerHTML = KEY.filter(k => r[k] && r[k].length && k !== "et").map(k => `<tr><th>${NAME[k]}</th><td><div class="jkv">${k === "y" ? r.y.map(y => b("y", y[0], `${esc(y[1])}　${y[0]}`)).join("") : vals(n, k).map(v => b(k, v, dispH(k, v))).join("")}</div></td></tr>`).join("");
+  d.innerHTML = KEY.filter(k => r[k] && r[k].length && k !== "et").map(k => `<tr><th>${NAME[k]}</th><td><div class="jkv">${k === "y" ? r.y.map(y => b("y", y[0], `${esc(y[1])}　${y[0]}`)).join("") : vals(n, k).map(v => b(k, v, dispL(k, v))).join("")}</div></td></tr>`).join("");
   d.querySelectorAll("button").forEach(x => x.onclick = () => pick(`${x.dataset.k}:${x.dataset.v}`, !!x.dataset.ad)); return d;
 }
 /* いまの結果をさらに絞る候補：ids は結果の歌（D.r の番号），S は今の条件．全部には当たらない項目を多い順に */
