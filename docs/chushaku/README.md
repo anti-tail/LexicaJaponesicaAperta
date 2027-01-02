@@ -26,3 +26,4 @@
 It is the full text from the Next Digital Library of the National Diet Library, Japan, with the
 reading order chosen, spaces removed and character variants unified for searching; the NDL did not make these changes.
 The table linking poems to pages, the index and the interface are CC BY 4.0.
+- 萬葉集の歌には，訓読（振り仮名つき）と校異・作者事項を添える．データは隣の `koui/` にあり，要るときに読む．検索結果の「このコマの歌」は，歌とコマの対応を逆に引いたもので，前後にずれることがある．
