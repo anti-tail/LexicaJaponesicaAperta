@@ -1,4 +1,4 @@
-/* 本文の字や語をなぞって選ぶと，用字・用例・辞書・注釈書の検索へ進める小さなメニューを出す．
+/* 本文の字や語をなぞって選ぶと，用字・用例・辞書・注釈書の検索や zi.tools へ進める小さなメニューを出す．
    言島，校異の画面，注釈書の画面が共通に使う．KNSSEL({EN, home, chu, go}) で始める．go があれば同じ画面の中で動かす */
 window.KNSSEL = o => {
   "use strict";
@@ -6,7 +6,7 @@ window.KNSSEL = o => {
   const css = document.createElement("style");
   css.textContent = `#knsel{position:absolute;z-index:70;max-width:min(430px,calc(100vw - 16px));background:#fffdf8;color:#2b2622;border:1px solid #d9cdb6;border-radius:7px;box-shadow:0 4px 16px rgba(0,0,0,.2);padding:6px 8px;font:13px/1.5 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;text-align:left}
 #knsel b{font:600 15px/1.4 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;margin-right:6px}#knsel div{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:3px}#knsel div>span{color:#6f655a;font-size:12px;min-width:3.2em}
-#knsel button{font:inherit;cursor:pointer;background:#f6f1e7;color:#2b2622;border:1px solid #d9cdb6;border-radius:4px;padding:3px 9px}#knsel button:hover,#knsel button:focus-visible{border-color:#8e2b2b;color:#8e2b2b}`;
+#knsel button{font:inherit;cursor:pointer;background:#f6f1e7;color:#2b2622;border:1px solid #d9cdb6;border-radius:4px;padding:3px 9px}#knsel a{background:#f6f1e7;color:#2b2622;border:1px solid #d9cdb6;border-radius:4px;padding:3px 9px;text-decoration:none}#knsel a span{color:inherit;font-size:inherit;min-width:0}#knsel a:hover,#knsel a:focus-visible{border-color:#8e2b2b;color:#8e2b2b}#knsel button:hover,#knsel button:focus-visible{border-color:#8e2b2b;color:#8e2b2b}`;
   document.head.append(css);
   let pop = null, tm = 0, down = null;
   const close = () => { if (pop){ pop.remove(); pop = null; } };
@@ -24,6 +24,7 @@ window.KNSSEL = o => {
     const B = (k, v, t) => `<button type="button" role="menuitem" data-k="${k}" data-v="${v}">${t}</button>`, esc = x => x.replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c])), S = esc(s);
     pop.innerHTML = `<b lang="ja">${S}</b>` + (s.length <= 12 ? `<div><span>${T("語", "Word")}</span>${B("d", S, T("辞書で引く", "Dictionary"))}${B("w", S, T("用例を探す", "Examples"))}${!lat ? B("c", S, T("注釈書の全文から探す", "Commentaries")) : ""}</div>` : "") +
       (kj.length ? `<div><span>${T("用字", "Writing")}</span>${kj.slice(0, 6).map(c => B("g", esc(c), `<span lang="ja">${esc(c)}</span>`)).join("")}${kj.length > 1 && kj.length <= 6 ? B("g", esc(kj.join("")), T("まとめて", "All")) : ""}</div>` : "") +
+      (kj.length ? `<div><span>${T("字典", "Glyph")}</span>${kj.slice(0, 6).map(c => `<a href="https://zi.tools/zi/${encodeURIComponent(c)}" target="_blank" rel="noopener" role="menuitem" title="${T("zi.tools（字統網）で字形・字音・構造を見る", "Glyphs, readings and structure in zi.tools")}"><span lang="ja">${esc(c)}</span> zi.tools</a>`).join("")}</div>` : "") +
       (kj.length && !kana ? `<div><span>${T("原文", "Text")}</span>${B("o", S, T(`「${S}」を含む歌`, `Poems written with “${S}”`))}</div>` : "");
     document.body.append(pop);
     const q = [...r.getClientRects()], a = q[q.length - 1] || r.getBoundingClientRect(), w = pop.offsetWidth, ph = pop.offsetHeight;
